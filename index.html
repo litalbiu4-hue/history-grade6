@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתכוננים למבחן בהיסטוריה</title>
+<meta name="claude:search" content="Hebrew study site for a 6th-grade history test. Students read short explanations on seven topics, move an interactive timeline that compares the Jewish, Christian and Muslim year counts, find the century of a year, place events on a timeline, flip flashcards, answer practice questions and take a shuffled 20-question quiz with feedback and a score out of 100. Bright Aegean blue with an illustrated Greek city.">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#10233f,#eaf2fb);--soft:light-dark(#4a5b73,#a9bbd1);--panel:light-dark(#e6f3ff,#152a43);--line:light-dark(#b9d3ea,#2f4a69);
+--sea:light-dark(#1263b8,#0d4a8c);--link:light-dark(#0f58a5,#8cc4ff);--coral:light-dark(#cf3a1f,#ff8a6e);--btn:#cf3a1f;
+--old:#b5481c;--mid:#6b4596;--new:#1263b8;--ok:light-dark(#0b6b3a,#7fe0a8);--okbg:light-dark(#dcf6e6,#123a29);--no:light-dark(#ad1f2d,#ff9ba3);--nobg:light-dark(#ffe5e4,#47202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Suez One",Assistant,serif;font-weight:400;line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:22px}
+p{margin:0 0 .8em;max-width:66ch}a{color:var(--link)}
+.wrap{max-width:1160px;margin:auto;padding:0 max(16px,3vw)}
+.view{padding-block:clamp(28px,4vw,52px)}[hidden]{display:none!important}
+button,input,select{font:inherit;font-size:17px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:700}
+button:hover{border-color:var(--link)}button.go{background:var(--btn);border-color:var(--btn);color:#fff}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}
+.box{background:var(--panel);border-radius:18px;padding:clamp(16px,3vw,30px);margin-block:20px}
+.fb{border-radius:12px;padding:12px 16px;margin-block:14px}.fb.y{background:var(--okbg)}.fb.n{background:var(--nobg)}.fb p{margin:0}
+.fb.y b:first-child{color:var(--ok)}.fb.n b:first-child{color:var(--no)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;padding:14px 12px 11px;text-decoration:none;color:var(--ink);font-weight:700;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--coral);color:var(--coral)}
+</style>
+<nav aria-label="חלקי האתר"><div class="wrap">
+<a href="#learn">הסברים</a><a href="#years">ציר הספירות</a><a href="#century">מאה ואלף</a><a href="#events">שיבוץ אירועים</a><a href="#cards">כרטיסיות</a><a href="#practice">שאלות תרגול</a><a href="#quiz">מבחן</a>
+</div></nav>
+
+<main>
+<div id="v-learn">
+<style>
+.hero{background:linear-gradient(#0f5cad,#2f8bdc);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;max-width:1400px;margin:auto}
+.hero .t{padding:36px max(16px,3vw)}.hero p{font-size:19px}
+.hero svg{display:block;width:100%;height:auto}
+.hero .row a{color:#fff;font-weight:700;padding:10px 4px}.hero .row a.b{background:var(--btn);border-radius:10px;padding:10px 20px;text-decoration:none}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .t{padding-bottom:0}}
+</style>
+<header class="hero"><div class="in">
+<div class="t"><h1>מתכוננים למבחן בהיסטוריה</h1>
+<p>שבעה נושאים, מהשאלה מהי היסטוריה ועד כיכר השוק של הפוליס היוונית. קוראים, מתרגלים, ואז נבחנים.</p>
+<div class="row"><a class="b" href="#quiz">למבחן של 20 שאלות</a><a href="#t0">להתחיל מההסברים</a></div></div>
+<svg viewBox="0 0 800 560" role="img" aria-label="איור של פוליס יוונית: אקרופוליס על גבעה, אגורה למרגלותיה וספינה בים">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e79a4d"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa3b8"/><stop offset="1" stop-color="#0c5c94"/></linearGradient></defs>
+<circle cx="80" cy="104" r="46" fill="#ffe9a8"/>
+<path d="M0 330Q120 250 250 310T520 290T800 320V460H0Z" fill="#6fb2e6"/>
+<path d="M200 470Q240 300 330 262L360 222H690L722 268Q770 330 800 350V470Z" fill="url(#g1)"/>
+<path d="M590 222H690L722 268Q770 330 800 350V470H640Q600 340 590 222Z" fill="#c9743a"/>
+<path d="M352 300q60-14 110 4M300 370q70-20 120 2M480 340q50-12 90 6" stroke="#b9682f" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g><path d="M372 222h300v-14H372zM384 208h276v-12H384z" fill="#e9eef4"/><path d="M392 196h260V98H392z" fill="#5d7ea3"/>
+<g id="col" fill="#fff"></g>
+<path d="M382 98h280V80H382zM376 80L522 28L668 80Z" fill="#fff"/><path d="M420 74L522 40L624 74Z" fill="#cf3a1f"/><path d="M522 28L668 80H624L522 40Z" fill="#d5dfea"/></g>
+<path d="M150 470Q400 415 800 440V560H0V478Z" fill="#f4c878"/>
+<g>
+<path d="M330 500V440H440V500" fill="#8a4a22"/><path d="M318 446L336 408H434L452 446Z" fill="#cf3a1f"/><path d="M346 408h22l-6 38h-24zM390 408h22l10 38h-24z" fill="#fff"/><path d="M326 474h118v30H326z" fill="#b9682f"/><g fill="#ffb52e"><circle cx="346" cy="470" r="9"/><circle cx="364" cy="470" r="9"/><circle cx="382" cy="470" r="9"/></g><g fill="#7a3f97"><circle cx="408" cy="470" r="8"/><circle cx="424" cy="470" r="8"/></g>
+<path d="M610 510V446H730V510" fill="#8a4a22"/><path d="M598 452L618 412H722L742 452Z" fill="#1263b8"/><path d="M630 412h22l-6 40h-24zM676 412h22l8 40h-24z" fill="#fff"/><path d="M604 482h130v32H604z" fill="#b9682f"/><path d="M626 482q-10-16 0-28h12q10 12 0 28zM664 482q-10-16 0-28h12q10 12 0 28zM700 482q-10-16 0-28h12q10 12 0 28z" fill="#e2703a"/>
+<g id="ppl"></g></g>
+<path d="M0 470Q110 455 190 500T330 560H0Z" fill="url(#g2)"/>
+<path d="M30 500h130q-12 34-44 34H70q-32 0-40-34z" fill="#7b3d1c"/><path d="M92 500V392" stroke="#5a2c14" stroke-width="7"/><path d="M50 402h84q14 38 0 74H50q14-38 0-74z" fill="#fff"/><path d="M57 424h84v14H58z" fill="#cf3a1f"/>
+<g font-family="Assistant,Arial" font-weight="800" font-size="34" text-anchor="middle"><text x="238" y="150" fill="#fff">אקרופוליס</text><path d="M316 140h52" stroke="#fff" stroke-width="5"/><text x="530" y="548" fill="#10233f">אגורה</text></g>
+</svg></div></header>
+
+<style>
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.idx a{padding:9px 14px;border-radius:10px;background:var(--panel);text-decoration:none;font-weight:700}
+.top{padding-block:34px;border-bottom:2px solid var(--line)}.top:last-child{border:0}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 34px}dt{font-weight:800;font-size:19px}dd{margin:0}
+.tip{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:18px;max-width:none}
+ol.six{list-style:none;margin:0;padding:0;counter-reset:a;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px}
+ol.six li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr)}ol.six li::before{content:counter(a);font:34px/1.1 "Suez One";color:var(--coral)}
+.per{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr);color:#fff;border-radius:14px;overflow:hidden}.per div{padding:16px}.per div:nth-child(1){background:var(--old)}.per div:nth-child(2){background:var(--mid)}.per div:nth-child(3){background:var(--new)}.per b{display:block;font:400 21px/1.2 "Suez One"}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}.vs h3{padding:12px 16px;color:#fff;border-radius:12px;margin:0}.vs h3:nth-of-type(1){background:var(--old)}.vs h3:nth-of-type(2){background:var(--new)}
+.vs h4{grid-column:1/-1;margin:20px 0 2px;color:var(--coral);font-size:18px}
+@media(max-width:600px){.per{grid-template-columns:minmax(0,1fr)}.vs{gap:0 14px;font-size:16px}}
+</style>
+<div class="wrap" id="topics" style="padding-top:28px">
+<div class="idx" id="idx"></div>
+<section class="top" id="t0"><h2>מושגי בסיס</h2><dl>
+<div><dt>היסטוריה</dt><dd>חקר אירועי העבר שיש להם חשיבות לחיי האנושות.</dd></div>
+<div><dt>היסטוריון</dt><dd>האדם שחוקר את העבר. הוא אוסף מידע, בודק אותו, מפרש אותו ומסיק מסקנות.</dd></div>
+<div><dt>ציר זמן</dt><dd>קו דמיוני שמציג את המאורעות שקרו בעבר לפי סדר התרחשותם.</dd></div>
+<div><dt>מקורות היסטוריים</dt><dd>עדויות שמספקות מידע על אירועים מתקופות שונות: מכתבים, יומנים, תצלומים, מבנים, מטבעות, שרידים ארכאולוגיים ועוד.</dd></div>
+<div><dt>לפני הספירה (לפנה״ס)</dt><dd>כל המאורעות שקדמו להולדת ישו.</dd></div>
+<div><dt>לספירה</dt><dd>כל המאורעות שקרו אחרי הולדת ישו.</dd></div></dl>
+<p class="tip"><b>איך זוכרים?</b> ההיסטוריון דומה לבלש: המקורות ההיסטוריים הם הרמזים, והמסקנות הן פתרון התעלומה.</p></section>
+<section class="top" id="t1"><h2>מאפייני אירוע היסטורי</h2><p>לא כל דבר שקרה הוא אירוע היסטורי. אלה ששת המאפיינים:</p><ol class="six">
+<li><span><b>התרחש בעבר.</b></span></li><li><span><b>חשוב</b> בחייה של קבוצת אנשים.</span></li><li><span><b>יש לו תיעוד:</b> נמצאו עליו מקורות מידע כמו מסמכים, עדויות וחפצים.</span></li><li><span><b>גרם לשינוי</b> במצב שהיה לפניו.</span></li><li><span><b>חד־פעמי:</b> אי אפשר לחזור עליו בדיוק כמו שהיה.</span></li><li><span><b>ניתן לחקור אותו:</b> היסטוריונים מפרשים אותו ומציגים אותו מנקודות מבט שונות.</span></li></ol>
+<p class="tip"><b>דוגמה: הקמת מדינת ישראל, 1948.</b> קרתה בעבר, חשובה לעם שלם, מתועדת במגילת העצמאות ובתצלומים, שינתה את המצב, קרתה פעם אחת, וחוקרים אותה עד היום.</p></section>
+<section class="top" id="t2"><h2>תקופות בהיסטוריה</h2><p>ההיסטוריונים חילקו את העבר לתקופות. לכל תקופה מאפיינים משלה, והמעבר בין תקופות נקבע לפי שינויים מהותיים שהשפיעו מאוד על החברה.</p>
+<div class="per"><div><b>העת העתיקה</b>בערך 4000 לפנה״ס עד 476 לספירה<br>מסתיימת בנפילת רומא</div><div><b>ימי הביניים</b>476 עד 1492<br>מנפילת רומא עד גילוי אמריקה</div><div><b>העת החדשה</b>1492 ועד ימינו<br>מתחילה בגילוי אמריקה</div></div>
+<p class="tip"><b>שימו לב:</b> בציר שבספר הגבולות מעוגלים ל־500 ול־1500, והציר מתחיל ב־800 לפנה״ס. במחברת מופיעות השנים המדויקות 476 ו־1492.</p></section>
+<section class="top" id="t3"><h2>איך סופרים שנים בכל דת</h2><p>ההבדל בין הספירות הוא <b>נקודת המוצא</b>, כלומר האירוע שממנו מתחילים לספור.</p><dl>
+<div><dt>הספירה היהודית</dt><dd>מתחילה בבריאת העולם לפי המסורת. אנחנו בשנת 5787 (תשפ״ז).</dd></div>
+<div><dt>הספירה הנוצרית</dt><dd>מתחילה בהולדת ישו. זו הספירה המקובלת בעולם המערבי ובחלקים נרחבים של העולם.</dd></div>
+<div><dt>הספירה המוסלמית</dt><dd>מתחילה בהגירת מוחמד ממכה למדינה, בשנת 622 לספירה הנוצרית.</dd></div></dl>
+<p class="tip"><b>לפני הספירה סופרים ״אחורה״:</b> ככל שהמספר גדול יותר, האירוע קדום יותר. שנת 800 לפנה״ס קדמה לשנת 300 לפנה״ס. <a href="#years">לציר האינטרקטיבי</a></p></section>
+<section class="top" id="t4"><h2>מזהים מאה ואלף לפי שנה</h2><dl>
+<div><dt>מאה = 100 שנים</dt><dd>מכסים את שתי הספרות האחרונות ומוסיפים 1. למשל <b>1948</b>: נשאר 19, ועוד 1, כלומר המאה ה־20.</dd></div>
+<div><dt>אלף = 1,000 שנים</dt><dd>מכסים את שלוש הספרות האחרונות ומוסיפים 1. למשל <b>1948</b>: נשאר 1, ועוד 1, כלומר האלף השני.</dd></div>
+<div><dt>שנה קטנה מ־100</dt><dd>לא נשאר כלום, כלומר 0, ועוד 1. שנת 70 היא במאה הראשונה.</dd></div>
+<div><dt>לפני הספירה</dt><dd>אותו חישוב, ומוסיפים ״לפנה״ס״. שנת 586 לפנה״ס היא במאה ה־6 לפנה״ס.</dd></div></dl>
+<p class="tip"><b>שנה עגולה היא יוצאת דופן:</b> שנת 300 סוגרת את המאה ה־3 ושנת 2000 סוגרת את המאה ה־20, ולכן בשנה עגולה לא מוסיפים 1. <a href="#century">לתרגול מאות</a></p></section>
+<section class="top" id="t5"><h2>הפוליס ומאפייניה</h2><p><b>פוליס</b> היא עיר־מדינה: יחידה מדינית קטנה ועצמאית, שניהלה בעצמה את הכלכלה, החברה, הדת ויחסי החוץ שלה.</p><dl>
+<div><dt>למה יוון הייתה מפוצלת?</dt><dd>רכסי הרים גבוהים הקשו על המעבר ועל הקשר בין התושבים. לכן קמו ערי־מדינה רבות ולא מדינה אחת מאוחדת.</dd></div>
+<div><dt>אקרופוליס, ״העיר העליונה״</dt><dd>המקום הגבוה והמבוצר בפוליס. מרכז דתי ושלטוני, ובו מצודה ומקדשים לאלים. באתונה עמד שם הפרתנון.</dd></div>
+<div><dt>אגורה</dt><dd>כיכר השוק, מרכז המסחר והמפגש הציבורי.</dd></div>
+<div><dt>עיסוק התושבים</dt><dd>בעיקר חקלאות. הם גרו סביב האקרופוליס.</dd></div></dl>
+<h3 style="margin-top:30px">המעמדות בחברה</h3><dl>
+<div><dt>אזרחים</dt><dd>רק גברים ממשפחות המייסדים.</dd></div><div><dt>תושבים זרים</dt><dd>בעלי זכויות מעטות.</dd></div><div><dt>נשים</dt><dd>לא נחשבו לאזרחיות.</dd></div><div><dt>עבדים</dt><dd>נחשבו לרכוש, ללא זכויות כלל.</dd></div></dl>
+<h3 style="margin-top:34px">שתי ערי־מדינה, שתי דרכי חיים</h3>
+<div class="vs"><h3>ספרטה</h3><h3>אתונה</h3>
+<h4>שלטון</h4><div><b>אוליגרכיה,</b> שלטון המעטים. שני מלכים שפיקדו על הצבא ומועצת זקנים.</div><div><b>דמוקרטיה,</b> שלטון העם (דמוס = עם, קרטיה = שלטון). אספת העם, מועצה, שופטים ואסטרטגים.</div>
+<h4>חינוך</h4><div>קשוח וצבאי. מגיל 7 חיו הילדים במחנה צבאי, כדי לגדול לחיילים ממושמעים ונאמנים.</div><div>למצוינות אישית: פילוסופיה, אומנות וספורט, כדי לגדל אזרחים מעורבים שתורמים לפוליס.</div>
+<h4>כוח צבאי</h4><div>צבא היבשה החזק והמקצועי ביוון.</div><div>צי ימי אדיר, שהגן גם על ספינות המסחר.</div>
+<h4>כלכלה</h4><div>חקלאות. את העבודה עשו תושבים משועבדים, והאזרחים התאמנו.</div><div>עיר עשירה שהתבססה על דיג ועל מסחר ימי נרחב.</div></div></section>
+<section class="top" id="t6"><h2>האגורה</h2><p><b>האגורה</b> היא כיכר השוק של הפוליס, הלב הפועם של חיי המסחר והחברה. בכל פוליס הייתה אגורה.</p><dl>
+<div><dt>בהתחלה</dt><dd>מקום הכינוס של האזרחים.</dd></div><div><dt>מאוחר יותר</dt><dd>המרכז המסחרי, שאליו באו לקנות ולמכור סחורה.</dd></div>
+<div><dt>סחר חליפין</dt><dd>מחליפים סחורה בסחורה בלי כסף, למשל כד שמן תמורת שק חיטה.</dd></div><div><dt>באתונה</dt><dd>אספת העם התכנסה באגורה, חוקקה חוקים והצביעה על מלחמה ושלום.</dd></div></dl>
+<p class="tip"><b>לא להתבלבל:</b> האקרופוליס נמצא למעלה ובו מקדשים ומצודה. האגורה היא הכיכר, ובה שוק ומפגשים.</p></section>
+</div></div>
+
+<div id="v-years" class="view wrap" hidden>
+<style>
+.tr{position:relative;display:grid;gap:14px;padding:0 14px;margin-top:22px}
+.tr .r{position:relative}.tr .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tr .l b{font-size:18px}.tr .l output{font:26px/1.2 "Suez One";color:var(--coral);text-align:left}
+.bar{position:relative;height:38px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px dashed var(--soft)}.bar i{position:absolute;inset-block:0;inset-inline-end:0;color:#fff;font-style:normal;font-weight:700;padding:5px 10px;white-space:nowrap;overflow:hidden}
+.bar span{position:absolute;inset-block:0;inset-inline-start:0;text-align:end;padding:5px 10px;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:600px){.tr .l b{font-size:16px}.tr .l output{font-size:20px;white-space:nowrap}}
+.bar s{position:absolute;inset-block:0;width:4px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translateX(50%)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--sea)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--sea)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--btn);border:3px solid #fff;box-shadow:0 1px 5px #0006}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--btn);border:3px solid #fff}
+.big{font:clamp(30px,6vw,46px)/1.1 "Suez One";margin:0}
+</style>
+<h2>שנה אחת, שלוש ספירות</h2><p>גוררים את העיגול על הציר ורואים איך אותה שנה נקראת בכל דת. הזמן מתקדם מימין לשמאל, כמו בספר.</p>
+<div class="box"><p class="big" id="yBig"></p><p class="soft" id="yPer" style="margin:4px 0 0"></p>
+<div class="tr" id="tr"></div>
+<input type="range" id="yr" min="-3760" max="2030" step="1" aria-label="בחירת שנה">
+<div class="row" id="yBtns"></div><p id="yNote" class="tip" style="background:var(--bg)"></p></div>
+<div class="box"><h3>מתאימים דת לנקודת המוצא</h3><p>לוחצים על ספירה ואז על האירוע שממנו היא מתחילה.</p><div id="match"></div></div>
+</div>
+
+<div id="v-century" class="view wrap" hidden>
+<style>
+.dig{font:clamp(44px,11vw,84px)/1.1 "Suez One";direction:ltr;text-align:right;margin:8px 0}.dig span{opacity:.3;text-decoration:line-through}
+input[type=number],select{height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;width:130px}select{width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}.two .box{margin:0}
+.opt{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+</style>
+<h2>באיזו מאה? באיזה אלף?</h2>
+<div class="two"><div class="box"><h3>מחשבון המאות</h3><p>כותבים שנה ורואים את הדרך.</p><div class="row"><label>שנה <input type="number" id="cY" min="1" max="4000" value="1948" inputmode="numeric"></label><select id="cE" aria-label="לספירה או לפני הספירה"><option value="1">לספירה</option><option value="-1">לפנה״ס</option></select></div><div class="dig" id="cD"></div><div id="cR" aria-live="polite"></div></div>
+<div class="box"><h3>עכשיו אתם</h3><p class="soft" id="dS"></p><div id="dr"></div></div></div>
+</div>
+
+<div id="v-events" class="view wrap" hidden>
+<style>
+.ax{position:relative;margin:18px 14px 0;padding-bottom:30px}.ax .b{display:flex;height:54px;border-radius:8px;overflow:hidden;color:#fff;font-weight:700}.ax .b span{display:grid;place-items:center;text-align:center;line-height:1.15;padding:2px;font-size:15px}
+.ax em{position:absolute;bottom:0;font-style:normal;font-size:14px;transform:translateX(50%);white-space:nowrap}
+.ax u{position:absolute;top:-6px;height:66px;width:4px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translateX(50%)}.ax u.t{background:#13a05a}
+@media(max-width:600px){.ax{padding-bottom:50px}.ax em{bottom:22px}.ax em.z{bottom:0}.ax .b span{font-size:13px}}
+.sl{display:grid;gap:8px;margin:0;padding:0;list-style:none}.sl button{width:100%;text-align:start;display:flex;justify-content:space-between;gap:10px}
+.sl .e{border-style:dashed;color:var(--soft);font-weight:400}.sl .y{background:var(--okbg);border-color:var(--ok)}.sl .n{background:var(--nobg);border-color:var(--no)}
+</style>
+<h2>שיבוץ אירועים על ציר הזמן</h2>
+<div class="row" id="eTabs"></div><div class="box" id="ev"></div>
+</div>
+
+<div id="v-cards" class="view wrap" hidden>
+<style>
+.card{display:grid;place-content:center;justify-items:center;text-align:center;width:100%;min-height:270px;border:0;border-radius:20px;background:var(--sea);color:#fff;padding:24px;gap:12px}.card.b{background:var(--panel);color:var(--ink)}.card strong{font:400 clamp(28px,5vw,40px)/1.15 "Suez One"}.card.b strong{font:700 21px/1.5 Assistant;max-width:46ch}.card small{font-size:15px;font-weight:400}
+</style>
+<h2>כרטיסיות</h2><p>קוראים את המושג, אומרים את ההגדרה בקול, והופכים לבדיקה. כרטיסייה שלא ידעתם תחזור בסוף.</p>
+<div class="row" id="kF"></div><div id="kd" style="max-width:720px;margin-top:18px"></div>
+</div>
+
+<style>
+.q{max-width:760px}.q h3{font:700 22px/1.4 Assistant,Arial;margin-bottom:14px}
+.ans{display:grid;gap:10px}.ans button{text-align:start;display:grid;grid-template-columns:30px minmax(0,1fr);font-weight:600;padding:11px 14px;opacity:1;color:var(--ink)}.ans .y{background:var(--okbg);border-color:var(--ok)}.ans .n{background:var(--nobg);border-color:var(--no)}
+.pg{height:10px;background:var(--panel);border-radius:5px;overflow:hidden;margin:8px 0 22px}.pg i{display:block;height:100%;background:var(--sea)}
+summary{cursor:pointer;min-height:32px}.score{font:clamp(60px,14vw,110px)/1 "Suez One";color:var(--coral)}
+.tb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 60px;gap:12px;align-items:center;margin-block:10px}.tb .pg{margin:0;height:16px;background:var(--bg)}
+.rv{border-top:2px solid var(--line);padding-block:14px}.rv p{margin:0}
+@media(max-width:500px){.tb{grid-template-columns:minmax(0,1fr) 50px}.tb .pg{grid-column:1/-1;grid-row:2}}
+</style>
+<div id="v-practice" class="view wrap" hidden><h2>שאלות תרגול</h2><p>בוחרים נושא ועונים. אחרי כל תשובה מופיע הסבר.</p><div class="row" id="pF"></div><div id="pr" style="margin-top:24px"></div></div>
+<div id="v-quiz" class="view wrap" hidden><div id="qz"></div></div>
+</main>
+<style>footer{background:var(--sea);color:#fff;margin-top:40px;padding-block:26px}footer p{margin:0}</style>
+<footer><div class="wrap"><p>לפי המחברת, דפי הספר והודעת המורה. אירועים שאינם במחברת נוספו לתרגול בלבד. בהצלחה במבחן!</p></div></footer>
+
+<script id="data">
+const TOPICS=['הגדרות','מאפייני אירוע היסטורי','תקופות בהיסטוריה','ספירת השנים בדתות','מאה ואלף','הפוליס','האגורה'];
+/* [נושא, שאלה, תשובה נכונה, [שגויות], הסבר] */
+const QUIZ=[
+[0,'מהי היסטוריה?','חקר אירועי העבר שיש להם חשיבות לחיי האנושות',['אוסף של אגדות ומיתוסים שעברו במשפחה מדור לדור','חקר תופעות טבע כמו רעידות אדמה, הרי געש וסופות','רשימה של כל מה שקרה אתמול'],'היסטוריה עוסקת באירועי העבר שחשובים לאנושות, ולא באגדות, בתופעות טבע או בכל פרט שקרה.'],
+[0,'מה עושה ההיסטוריון בעבודתו?','אוסף מידע, בודק ומפרש אותו ומסיק ממנו מסקנות',['מנחש מה יקרה בעתיד לפי תחושת הבטן שלו','כותב סיפורים דמיוניים על גיבורים מן העבר','בונה מחדש ערים עתיקות'],'תפקיד ההיסטוריון הוא איסוף מידע, בדיקה, פרשנות והסקת מסקנות. הוא מסתמך על מקורות ולא על ניחוש או דמיון.'],
+[0,'מהו ציר זמן?','קו דמיוני שמציג מאורעות לפי סדר התרחשותם',['קו על המפה שמפריד בין מדינות שונות בכל תקופה','שעון עתיק שבו מדדו היוונים את שעות היום והלילה','רשימת היסטוריונים לפי האלף־בית'],'ציר זמן הוא קו דמיוני שעליו מסדרים מאורעות לפי סדר התרחשותם, מהקדום למאוחר.'],
+[0,'איזה מהדברים הבאים הוא מקור היסטורי?','מטבע עתיק שנמצא בחפירה',['סרט מדע בדיוני על חלליות','ניחוש של תלמיד על העבר','תחזית מזג אוויר למחר'],'מקור היסטורי הוא עדות שמספקת מידע על העבר. מטבע עתיק יכול ללמד על שליטים, על מסחר ועל התקופה שבה נוצר.'],
+[1,'מדוע טיול משפחתי לכנרת אינו נחשב בדרך כלל לאירוע היסטורי?','הוא לא היה חשוב לקבוצת אנשים רחבה',['הוא התרחש בעבר ולא בזמן הווה','אי אפשר לתעד אותו בתמונות, ביומן או במכתבים','הוא קרה רק פעם אחת'],'אירוע היסטורי חשוב בחייה של קבוצת אנשים וגורם לשינוי. טיול משפחתי אכן קרה בעבר, היה חד־פעמי ואפשר לתעד אותו, אבל הוא חשוב רק למשפחה.'],
+[1,'מה הכוונה בכך שאירוע היסטורי הוא חד־פעמי?','אי אפשר לחזור עליו בדיוק כפי שהיה',['הוא נמשך יום אחד בלבד, מהזריחה ועד השקיעה','רק היסטוריון אחד רשאי לחקור אותו ולכתוב עליו','לומדים עליו רק פעם אחת'],'חד־פעמי פירושו שהאירוע לא יחזור בדיוק כמו שהיה. אירוע כזה יכול להימשך גם שנים.'],
+[1,'אחרי נפילת רומא השתנה השלטון באזורים רבים. איזה מאפיין של אירוע היסטורי מודגם כאן?','האירוע גרם לשינוי במצב שלפניו',['האירוע מתועד במסמכים ובחפצים שונים','יש לאירוע פירושים מנקודות מבט שונות','האירוע קרה בעבר הרחוק'],'המשפט מתאר שוני בין המצב שלפני האירוע למצב שאחריו, וזה המאפיין ״גרם לשינוי״.'],
+[1,'שני היסטוריונים חקרו אותה מלחמה וכתבו עליה דברים שונים. מה אפשר ללמוד מכך?','אפשר לפרש אירוע מנקודות מבט שונות',['אחד מהם בהכרח שיקר לקוראים שלו בכוונה','המלחמה כנראה לא התרחשה כלל במציאות','אין שום מקורות על המלחמה'],'היסטוריונים חוקרים, מפרשים ומציגים אירוע מנקודות מבט שונות. הבדל בפירוש אינו שקר ואינו מוכיח שהאירוע לא קרה.'],
+[2,'מהו הסדר הנכון של התקופות, מהקדומה למאוחרת?','העת העתיקה, ימי הביניים, העת החדשה',['ימי הביניים, העת העתיקה, העת החדשה','העת החדשה, ימי הביניים, העת העתיקה','העת העתיקה, העת החדשה, ימי הביניים'],'ימי הביניים נמצאים באמצע, בין העת העתיקה לעת החדשה. השם עצמו עוזר לזכור.'],
+[2,'איזה אירוע מסמן את סוף העת העתיקה?','נפילת רומא',['גילוי אמריקה','הולדת ישו','הגירת מוחמד'],'העת העתיקה הסתיימה בנפילת רומא בשנת 476. גילוי אמריקה ב־1492 מסמן את סוף ימי הביניים.'],
+[2,'לאיזו תקופה שייכת שנת 1090?','ימי הביניים',['העת העתיקה','העת החדשה','לפני הספירה'],'ימי הביניים נמשכו מ־476 עד 1492, ושנת 1090 נמצאת ביניהן.'],
+[2,'לפי מה נקבע המעבר מתקופה לתקופה?','לפי שינויים מהותיים שהשפיעו מאוד על החברה',['לפי חלוקה שווה של אלף שנים לתקופה','לפי תאריך הלידה של ההיסטוריון שחקר אותה','לפי מספר המלכים שמלכו בה'],'התקופות אינן שוות באורכן. המעבר נקבע לפי שינויים גדולים שהשפיעו מאוד על החברה.'],
+[3,'מהי נקודת המוצא של הספירה היהודית?','בריאת העולם',['יציאת מצרים','הולדת ישו','חורבן בית המקדש'],'הספירה היהודית מתחילה בבריאת העולם לפי המסורת.'],
+[3,'מאיזה אירוע מתחילה הספירה המוסלמית?','הגירתו של מוחמד מהעיר מכה למדינה',['הולדתו של מוחמד בעיר מכה','מותו של מוחמד בעיר מדינה','הגירת אברהם מאור לכנען'],'המוסלמים מתחילים לספור מהגירת מוחמד ממכה למדינה בשנת 622, ולא מהולדתו או ממותו.'],
+[3,'מה פירוש שנת 500 לפני הספירה?','500 שנה לפני הולדת ישו',['500 שנה אחרי הולדת ישו','500 שנה לפני ימינו אנו','500 שנה מבריאת העולם'],'״הספירה״ מתחילה בהולדת ישו, ולכן ״לפני הספירה״ פירושו לפני הולדת ישו.'],
+[3,'שנת 2000 בספירה הנוצרית היא שנת תש״ס. איזה מספר מתאים לה בספירה היהודית?','5760',['3760','2622','1378'],'הספירה היהודית גדולה מהנוצרית ב־3,760 בערך: 2000 ועוד 3760 הם 5760.'],
+[4,'באיזו מאה הייתה שנת 1948?','המאה ה־20',['המאה ה־19','המאה ה־18','המאה ה־21'],'מכסים את שתי הספרות האחרונות: נשאר 19. מוסיפים 1 ומקבלים את המאה ה־20.'],
+[4,'באיזו מאה הייתה שנת 586 לפנה״ס?','המאה ה־6 לפנה״ס',['המאה ה־5 לפנה״ס','המאה ה־6 לספירה','המאה ה־5 לספירה'],'ב־586 נשאר 5, ועוד 1 הם 6. השנה היא לפני הספירה, ולכן זו המאה ה־6 לפנה״ס.'],
+[4,'באיזו מאה הייתה שנת 70 לספירה?','המאה ה־1',['המאה ה־7','המאה ה־2','המאה ה־8'],'בשנה קטנה מ־100 לא נשאר דבר אחרי הכיסוי: 0 ועוד 1 הם 1, המאה הראשונה.'],
+[4,'באיזה אלף הייתה שנת 1492?','האלף השני',['האלף הראשון','האלף השלישי','האלף הרביעי'],'מכסים שלוש ספרות: נשאר 1. מוסיפים 1 ומקבלים את האלף השני.'],
+[4,'איזו מהשנים הבאות היא הקדומה ביותר?','490 לפנה״ס',['323 לפנה״ס','70 לספירה','476 לספירה'],'שנים לפני הספירה קדומות לשנים שאחריה, וביניהן המספר הגדול יותר הוא הקדום יותר.'],
+[5,'מהי פוליס?','עיר־מדינה קטנה ועצמאית',['מקדש יווני על ראש הר','כיכר השוק של העיר','שליט שתפס שלטון בכוח'],'פוליס היא עיר־מדינה שמנהלת את ענייניה בעצמה. כיכר השוק היא האגורה, ושליט שתפס שלטון בכוח הוא טירן.'],
+[5,'מדוע לא הייתה יוון העתיקה מדינה אחת מאוחדת?','הרים גבוהים הקשו על הקשר בין התושבים',['מלך אחד חילק את יוון בין בניו הרבים לפני מותו','מדבר גדול הפריד בין הערים','כל התושבים היו נוודים שעברו ממקום למקום'],'התנאים הגאוגרפיים, ובעיקר רכסי ההרים, הקשו על המעבר ועל הקשר. לכן קמו ערי־מדינה נפרדות.'],
+[5,'מה היה באקרופוליס?','מצודה ומקדשים לאלים',['דוכנים למכירת סחורות','נמל גדול לספינות מסחר','מחנה לחינוך ילדי ספרטה'],'האקרופוליס הוא המקום הגבוה והמבוצר, ובו מצודה ומקדשים. דוכני השוק היו באגורה.'],
+[5,'איזו צורת שלטון הייתה בספרטה?','אוליגרכיה, שלטון המעטים',['דמוקרטיה, שלטון העם כולו','טירניה, שלטון של שליט יחיד','שלטון של נשיא נבחר'],'בספרטה קבעו מעטים את ענייני המדינה, וזו אוליגרכיה. הדמוקרטיה התפתחה באתונה.'],
+[5,'מה הייתה מטרת החינוך באתונה?','לגדל אזרחים שתורמים לפוליס',['להכין את כל הילדים לחיים במחנה צבאי','לגדל חיילים קשוחים, ממושמעים ונאמנים','ללמד את הילדים רק חקלאות'],'באתונה חינכו למצוינות אישית: פילוסופיה, אומנות וספורט, כדי לגדל אזרחים מעורבים. החינוך הצבאי היה בספרטה.'],
+[6,'מהי האגורה?','כיכר השוק ומקום המפגש של הפוליס',['המקום הגבוה והמבוצר שבו עמדו המקדשים','מחנה האימונים של ילדי ספרטה','צי הספינות הגדול שהגן על אתונה'],'האגורה היא כיכר השוק. המקום הגבוה והמבוצר הוא האקרופוליס.'],
+[6,'מהו ״סחר חליפין״ שהתקיים באגורה?','החלפת סחורה בסחורה אחרת',['קניית סחורה במטבעות','הובלת סחורה בספינות','חלוקת מזון לעניים'],'בסחר חליפין מחליפים דבר בדבר בלי כסף, למשל שמן תמורת חיטה.'],
+[6,'כיצד השתנה תפקידה של האגורה עם הזמן?','ממקום כינוס למרכז מסחרי',['ממרכז מסחרי למחנה צבאי','ממקדש גדול לארמון המלך','מנמל קטן לעיר הבירה'],'בתחילה התכנסו האזרחים באגורה, ומאוחר יותר היא נעשתה המרכז המסחרי של הפוליס.'],
+[6,'מי נהגו להתכנס באגורה של אתונה כדי לחוקק חוקים?','חברי אספת העם',['חברי מועצת הזקנים','שני המלכים והצבא','הנשים והעבדים בעיר'],'אספת העם של אתונה התכנסה באגורה. מועצת הזקנים ושני המלכים היו בספרטה, ונשים ועבדים לא נחשבו לאזרחים.']];
+const PRACTICE=[
+[0,'איך נקרא האדם שחוקר את העבר?','היסטוריון',['אסטרטג','ארכיטקט','טירן'],'היסטוריון חוקר את העבר. אסטרטג היה מפקד צבא באתונה, וטירן הוא שליט שתפס שלטון בכוח.'],
+[0,'מה הכוונה במילה ״לספירה״?','אחרי הולדת ישו',['אחרי בריאת העולם','אחרי הגירת מוחמד','אחרי נפילת רומא'],'״לספירה״ הם המאורעות שקרו אחרי הולדת ישו.'],
+[0,'מה מהבאים אינו מקור היסטורי על יוון העתיקה?','ציור דמיוני של יוון בשנת 3000',['כד מצויר מהמאה ה־5 לפנה״ס','שרידי מקדש על האקרופוליס','מטבע יווני שנמצא באדמה'],'ציור דמיוני של העתיד אינו עדות מן העבר. כד, מקדש ומטבע הם שרידים מהתקופה עצמה.'],
+[1,'איזה מהבאים הוא אירוע היסטורי?','הקמת מדינת ישראל',['שיעור חשבון ביום שלישי שעבר','יום ההולדת של השכנה מלמעלה','ארוחת הצהריים של אתמול'],'הקמת המדינה חשובה לקבוצה גדולה, גרמה לשינוי ומתועדת.'],
+[1,'איך אפשר לדעת שאירוע מן העבר באמת קרה?','בעזרת מסמכים, עדויות וחפצים',['לפי מספר האנשים שמאמינים בכך היום','לפי סרט הקולנוע שנעשה עליו','לפי אורך הסיפור'],'לאירוע היסטורי יש תיעוד: מקורות מידע כמו מסמכים, עדויות וחפצים.'],
+[1,'מה מהבאים הוא מאפיין של אירוע היסטורי?','אפשר לחקור אותו',['הוא חוזר על עצמו בכל שנה באותו היום','הוא קרה לפני אלף שנים לפחות','הוא תמיד אירוע משמח'],'אירוע היסטורי ניתן למחקר ולפירוש. הוא חד־פעמי, יכול להיות מהמאה האחרונה, ויכול להיות גם עצוב.'],
+[2,'באיזו שנה נפלה רומא והסתיימה העת העתיקה?','476',['622','1492','586'],'רומא נפלה בשנת 476. בשנת 622 הייתה הגירת מוחמד, וב־1492 התגלתה אמריקה.'],
+[2,'איזה אירוע פותח את העת החדשה?','גילוי אמריקה',['נפילת רומא','הקמת מדינת ישראל','הולדת ישו'],'העת החדשה מתחילה ב־1492, בגילוי אמריקה.'],
+[2,'לאיזו תקופה שייכת שנת 160 לספירה?','העת העתיקה',['ימי הביניים','העת החדשה','לפני הספירה'],'שנת 160 היא לפני 476, ולכן היא עדיין בעת העתיקה, אף שהיא אחרי הולדת ישו.'],
+[3,'איזו ספירה מקובלת בעולם המערבי?','הספירה הנוצרית',['הספירה היהודית','הספירה המוסלמית','הספירה היוונית'],'הספירה המקובלת היא הנוצרית, שמתחילה בהולדת ישו.'],
+[3,'מה קרה בשנת 622 לספירה?','מוחמד היגר ממכה למדינה',['ישו נולד ומתחילה הספירה הנוצרית','הברברים כבשו את העיר רומא','קולומבוס הגיע לאמריקה'],'הגירת מוחמד ב־622 היא נקודת המוצא של הספירה המוסלמית.'],
+[3,'איזה אירוע קדום יותר: משנת 800 לפנה״ס או משנת 300 לפנה״ס?','זה משנת 800 לפנה״ס',['זה משנת 300 לפנה״ס','שניהם קרו יחד','אי אפשר לדעת בלי שמות האירועים'],'לפני הספירה המספרים הולכים וקטנים עד הולדת ישו, ולכן 800 לפנה״ס קדומה יותר.'],
+[4,'באיזו מאה הייתה שנת 1187?','המאה ה־12',['המאה ה־11','המאה ה־13','המאה ה־2'],'ב־1187 נשאר 11, ועוד 1 הם 12.'],
+[4,'באיזו מאה הייתה שנת 323 לפנה״ס?','המאה ה־4 לפנה״ס',['המאה ה־3 לפנה״ס','המאה ה־4 לספירה','המאה ה־3 לספירה'],'ב־323 נשאר 3, ועוד 1 הם 4, לפני הספירה.'],
+[4,'באיזה אלף נמצאת שנת 2027?','האלף השלישי',['האלף השני','האלף הראשון','האלף העשרים'],'מכסים שלוש ספרות: נשאר 2, ועוד 1 הם 3. ה־20 שייך לחישוב המאה.'],
+[5,'מי נחשבו לאזרחים בפוליס?','גברים ממשפחות המייסדים',['כל מי שגר בתוך חומות העיר','נשים וגברים מעל גיל 18','תושבים זרים שעבדו בעיר'],'רק גברים ממשפחות המייסדים היו אזרחים. נשים, תושבים זרים ועבדים לא נחשבו לאזרחים.'],
+[5,'מה קרה לילדים בספרטה בגיל 7?','נלקחו למחנה צבאי',['התחילו ללמוד פילוסופיה ואומנות','הצטרפו לאספת העם והצביעו','יצאו לדוג עם אביהם'],'החינוך בספרטה היה צבאי וקשוח, והחל במחנה מגיל 7.'],
+[5,'במה התבלט הכוח הצבאי של אתונה?','בצי ימי חזק',['בצבא היבשה החזק ביותר ביוון','בחומה סביב כל יוון','בחיילים בני 7'],'אתונה פיתחה צי ימי אדיר. צבא היבשה החזק ביותר היה של ספרטה.'],
+[6,'לשם מה באו תושבי הפוליס לאגורה?','לקנות, למכור ולהיפגש',['להקריב קורבנות במקדש הראשי','להתחבא מפני אויבים במצודה','ללמוד לחתור בספינות מלחמה'],'האגורה הייתה כיכר השוק ומרכז החיים החברתיים. המצודה והמקדשים היו באקרופוליס.'],
+[6,'מה ההבדל בין האגורה לאקרופוליס?','האגורה היא שוק, האקרופוליס הוא מצודה ומקדשים',['האגורה נמצאת רק בספרטה, והאקרופוליס נמצא רק באתונה','האגורה היא מקדש, האקרופוליס הוא שוק','אין הבדל, אלה שני שמות לאותו מקום'],'באגורה סחרו ונפגשו. באקרופוליס, במקום הגבוה, היו מצודה ומקדשים.'],
+[6,'איזו עסקה היא סחר חליפין?','כד שמן תמורת שק חיטה',['כד שמן תמורת שלושה מטבעות','כד שמן שניתן במתנה לחבר','כד שמן שנשלח בספינה'],'בסחר חליפין מחליפים סחורה בסחורה, בלי כסף.']];
+const CARDS=[[0,'היסטוריה','חקר אירועי העבר שיש להם חשיבות לחיי האנושות'],[0,'היסטוריון','אדם שחוקר את העבר: אוסף מידע, בודק, מפרש ומסיק מסקנות'],[0,'ציר זמן','קו דמיוני שמציג מאורעות לפי סדר התרחשותם'],[0,'מקורות היסטוריים','עדויות שמספקות מידע על העבר: מכתבים, יומנים, תצלומים, מבנים, מטבעות ושרידים'],[0,'לפני הספירה','כל המאורעות שקדמו להולדת ישו'],[0,'לספירה','כל המאורעות שקרו אחרי הולדת ישו'],
+[1,'ששת המאפיינים של אירוע היסטורי','התרחש בעבר, חשוב לקבוצת אנשים, מתועד, גרם לשינוי, חד־פעמי, ניתן לחקור אותו'],[1,'אירוע חד־פעמי','אירוע שאי אפשר לחזור עליו בדיוק כמו שהיה'],[1,'תיעוד של אירוע','מקורות מידע שנמצאו עליו, כמו מסמכים, עדויות וחפצים'],
+[2,'העת העתיקה','מ־4000 לפנה״ס בערך ועד 476 לספירה, נפילת רומא'],[2,'ימי הביניים','מ־476, נפילת רומא, ועד 1492, גילוי אמריקה'],[2,'העת החדשה','מ־1492, גילוי אמריקה, ועד ימינו'],
+[3,'נקודת המוצא של הספירה היהודית','בריאת העולם'],[3,'נקודת המוצא של הספירה הנוצרית','הולדת ישו'],[3,'נקודת המוצא של הספירה המוסלמית','הגירת מוחמד ממכה למדינה, בשנת 622 לספירה'],
+[4,'איך מוצאים מאה?','מכסים את שתי הספרות האחרונות ומוסיפים 1. בשנה עגולה לא מוסיפים.'],[4,'איך מוצאים אלף?','מכסים את שלוש הספרות האחרונות ומוסיפים 1. בשנה עגולה לא מוסיפים.'],[4,'באיזו מאה שנת 1099?','המאה ה־11'],
+[5,'פוליס','עיר־מדינה יוונית קטנה ועצמאית'],[5,'אקרופוליס','״העיר העליונה״: המקום הגבוה והמבוצר, ובו מצודה ומקדשים'],[5,'אוליגרכיה','שלטון המעטים, כמו בספרטה'],[5,'דמוקרטיה','שלטון העם, כמו באתונה'],[5,'טירן','שליט יחיד שתפס את השלטון בכוח'],[5,'ארבעת המעמדות בפוליס','אזרחים, תושבים זרים, נשים, עבדים'],
+[6,'אגורה','כיכר השוק, מרכז המסחר והמפגש הציבורי בפוליס'],[6,'סחר חליפין','החלפת סחורה בסחורה, בלי כסף']];
+const EVENTS=[[-776,'האולימפיאדה הראשונה'],[-586,'חורבן בית המקדש הראשון'],[-490,'קרב מרתון'],[-323,'מות אלכסנדר מוקדון'],[70,'חורבן בית המקדש השני'],[476,'נפילת רומא'],[622,'הגירת מוחמד למדינה'],[1099,'הצלבנים כובשים את ירושלים'],[1187,'קרב חיטין'],[1492,'גילוי אמריקה'],[1789,'המהפכה הצרפתית'],[1948,'הקמת מדינת ישראל'],[1969,'האדם הראשון על הירח']];
+const century=y=>Math.ceil(Math.abs(y)/100),millen=y=>Math.ceil(Math.abs(y)/1000),jewish=v=>v>0?v+3760:v+3761,muslim=v=>v<622?0:Math.floor((v-622)*1.0307)+1;
+const period=y=>y<476?0:y<1492?1:2;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* מיקום התשובה הנכונה: חלוקה שווה בין א-ד, בלי שלוש ברצף */
+function places(n){let p;do p=shuffle([...Array(n)].map((_,i)=>i%4));while(p.some((x,i)=>i>1&&x===p[i-1]&&x===p[i-2]));return p}
+function build(list){const p=places(list.length);return list.map((q,i)=>{const o=shuffle(q[3]);o.splice(p[i],0,q[2]);return{t:q[0],q:q[1],o,c:p[i],e:q[4],a:null}})}
+function draw20(){const by=TOPICS.map((_,t)=>shuffle(QUIZ.filter(q=>q[0]===t)));const pick=by.flatMap(b=>b.slice(0,2)),rest=shuffle(by.flatMap(b=>b.slice(2)));return build(shuffle([...pick,...rest.slice(0,6)]))}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),ERA=y=>Math.abs(y)+(y<0?' לפנה״ס':' לספירה'),PN=['העת העתיקה','ימי הביניים','העת החדשה'],L=['א','ב','ג','ד'],CN=['var(--old)','var(--mid)','var(--new)'];
+const MIL=['','הראשון','השני','השלישי','הרביעי'];
+/* איור */
+$('col').innerHTML=[0,1,2,3,4,5].map(i=>`<path d="M${396+i*46} 98h22v98h-22z"/><path d="M${411+i*46} 98h7v98h-7z" fill="#c9d6e4"/>`).join('');
+$('ppl').innerHTML=[[490,488,'#1263b8'],[524,494,'#fff'],[566,486,'#cf3a1f']].map(([x,y,c])=>`<circle cx="${x}" cy="${y-52}" r="9" fill="#8a4a22"/><path d="M${x-10} ${y-42}h20l7 46h-34z" fill="${c}"/>`).join('');
+$('idx').innerHTML=TOPICS.map((t,i)=>`<a href="#t${i}">${t}</a>`).join('');
+
+/* ניווט */
+const V=['learn','years','century','events','cards','practice','quiz'];
+function route(first){let h=location.hash.slice(1),v=V.includes(h)?h:'learn';V.forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current'));
+ if(/^t\d$/.test(h))$(h).scrollIntoView();else if(first!==true)scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ציר הספירות */
+const MIN=-3760,MAX=2030,pc=v=>(v-MIN)/(MAX-MIN)*100,NOW=new Date().getFullYear(),HNOW=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-hebrew',{year:'numeric'}).format(new Date()).match(/\d{4}/)[0]}catch{return NOW+3760}})()+' עכשיו';
+const TR=[['הספירה היהודית',MIN,'מבריאת העולם','var(--mid)'],['הספירה הנוצרית',0,'מהולדת ישו','var(--new)'],['הספירה המוסלמית',622,'מהגירת מוחמד','var(--old)']];
+$('tr').innerHTML=TR.map((t,i)=>`<div class="r"><div class="l"><b>${t[0]}</b><output id="o${i}" for="yr"></output></div><div class="bar"><i style="inset-inline-start:${pc(t[1])}%;background:${t[3]}">${i?'':t[2]}</i>${i?`<span style="width:${pc(t[1])}%">${t[2]}</span>`:''}<s></s></div></div>`).join('');
+const JB=[[-3760,'תחילת הספירה היהודית'],[-586,'586 לפנה״ס'],[1,'הולדת ישו'],[622,'הגירת מוחמד'],[1492,'גילוי אמריקה'],[2000,'2000'],[NOW,'השנה']];
+$('yBtns').innerHTML=JB.map(b=>`<button data-y="${b[0]}">${b[1]}</button>`).join('');
+$('yBtns').onclick=e=>{const y=e.target.dataset.y;if(y){$('yr').value=y;years()}};
+function years(){const v=+$('yr').value||1,j=jewish(v),m=muslim(v);$('yBig').textContent='שנת '+ERA(v);$('yPer').textContent=PN[period(v)]+', המאה ה־'+century(v)+(v<0?' לפנה״ס':'');
+ $('o0').textContent=v===NOW?HNOW:j;$('o1').textContent=ERA(v);$('o2').textContent=m?m+' בערך':'עוד לא התחילה';
+ document.querySelectorAll('#tr s').forEach(s=>s.style.insetInlineStart=pc(v)+'%');
+ $('yNote').innerHTML=v<0?`<b>לפני הספירה:</b> עד הולדת ישו נשארו בערך ${-v} שנים. ככל שמתקרבים אליה, המספר קטן.`:v<622?`<b>אחרי הולדת ישו:</b> ${v} ועוד 3760 הם ${j} בספירה היהודית. עד הגירת מוחמד נשארו ${622-v} שנים.`:`<b>כך מחשבים:</b> ${v} ועוד 3760 הם ${j}, ומראש השנה מתחלפת השנה היהודית ל־${j+1}. השנה המוסלמית הולכת לפי הירח וקצרה בכ־11 ימים, ולכן המספר המוסלמי מקורב.`}
+$('yr').oninput=years;$('yr').value=NOW;years();
+/* התאמה */
+const MT=[['הספירה היהודית','בריאת העולם'],['הספירה הנוצרית','הולדת ישו'],['הספירה המוסלמית','הגירת מוחמד ממכה למדינה']];let mr,ms,md,mm;
+function matchNew(){mr=shuffle([0,1,2]);ms=null;md=[];mm='';matchDraw()}
+function matchDraw(){$('match').innerHTML=`<div class="opt">${MT.map((m,i)=>`<button data-a="${i}" ${md.includes(i)?'disabled':''} aria-pressed="${ms===i}">${m[0]}</button>`).join('')}</div><div class="opt">${mr.map(i=>`<button data-b="${i}" ${md.includes(i)?'disabled':''}>${MT[i][1]}</button>`).join('')}</div><div aria-live="polite">${mm}</div>${md.length===3?'<button data-n>שוב</button>':''}`}
+$('match').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('n'in d)return matchNew();if(d.a)ms=+d.a;else if(ms===null)mm='<p>קודם בוחרים ספירה בשורה העליונה.</p>';else{const b=+d.b;if(b===ms){md.push(b);mm=fb(1,`${MT[b][0]} מתחילה באירוע: ${MT[b][1]}.`);ms=null}else mm=fb(0,`${MT[b][1]} היא נקודת המוצא של ${MT[b][0]}. נסו שוב.`)}matchDraw()};
+function fb(ok,t){return`<div class="fb ${ok?'y':'n'}"><p><b>${ok?'נכון!':'לא נכון.'}</b> ${t}</p></div>`}
+matchNew();
+
+/* מאות */
+function how(y){const a=Math.abs(y),c=century(y),m=millen(y),E=y<0?' לפנה״ס':'',f=Math.floor(a/100),g=Math.floor(a/1000);
+ return`<p><b>מאה:</b> ${a%100?`נשאר ${f}, ועוד 1 הם ${c}`:`שנה עגולה, לא מוסיפים 1`}. <b>המאה ה־${c}${E}</b>.</p><p><b>אלף:</b> ${a%1000?`נשאר ${g}, ועוד 1 הם ${m}`:`שנה עגולה, לא מוסיפים 1`}. <b>האלף ${MIL[m]}${E}</b>.</p>`}
+function calc(){const a=Math.floor(+$('cY').value);if(!(a>=1&&a<=4000)){$('cD').textContent='';$('cR').textContent='כתבו שנה בין 1 ל־4000.';return}
+ const y=a*+$('cE').value,s=String(a);$('cD').innerHTML=s.slice(0,-2)+`<span>${s.slice(-2)}</span>`;$('cR').innerHTML=how(y)+`<p class="soft">המאה הזאת: השנים ${(century(y)-1)*100+1} עד ${century(y)*100}${y<0?' לפנה״ס':''}</p>`}
+$('cY').oninput=$('cE').onchange=calc;calc();
+let D={ok:0,n:0};
+function drill(){const near=c=>{const s=new Set([c]);for(const x of shuffle([c-1,c+1,c+2,c-2,c+3]))if(x>0&&s.size<4)s.add(x);return shuffle([...s])};
+ let y;do y=Math.random()<.35?-(1+Math.floor(Math.random()*999)):1+Math.floor(Math.random()*2026);while(y%100===0);
+ D.y=y;D.a=D.b=null;D.co=near(century(y));D.mo=[1,2,3];drillDraw()}
+function drillDraw(){const{y,a,b}=D,c=century(y),m=millen(y),E=y<0?' לפנה״ס':'';$('dS').textContent=D.n?`${D.ok} נכונות מתוך ${D.n}`:'בוחרים מאה ואלף לשנה שמופיעה כאן.';
+ const btn=(k,x,sel,cor,t)=>`<button data-${k}="${x}" ${sel!==null?'disabled':''} style="${sel!==null&&x===cor?'background:var(--okbg);border-color:var(--ok);color:var(--ink)':sel===x?'background:var(--nobg);border-color:var(--no);color:var(--ink)':''}">${t}</button>`;
+ $('dr').innerHTML=`<p class="big" style="margin-bottom:14px">${ERA(y)}</p><b>באיזו מאה?</b><div class="opt">${D.co.map(x=>btn('c',x,a,c,'המאה ה־'+x+E)).join('')}</div><b>באיזה אלף?</b><div class="opt">${D.mo.map(x=>btn('m',x,b,m,'האלף '+MIL[x]+E)).join('')}</div><div aria-live="polite">${a!==null&&b!==null?`<div class="fb ${a===c&&b===m?'y':'n'}"><p><b>${a===c&&b===m?'נכון!':'לא נכון.'}</b></p>${how(y)}</div>`:''}</div><button class="go" data-n>${a!==null&&b!==null?'שנה נוספת':'דלגו לשנה אחרת'}</button>`}
+$('dr').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('n'in d)return drill();if(d.c){D.a=+d.c;D.n++;D.ok+=D.a===century(D.y)}else{D.b=+d.m;D.n++;D.ok+=D.b===millen(D.y)}drillDraw()};
+drill();
+
+/* אירועים */
+const A0=-800,A1=2000,ap=v=>(v-A0)/(A1-A0)*100,ET=['מניחים על הציר','מסדרים לפי הסדר','ממיינים לתקופות'];let et=0,E={};
+const axis=(marks='')=>`<div class="ax"><div class="b">${[[A0,476],[476,1492],[1492,A1]].map((p,i)=>`<span style="width:${ap(p[1])-ap(p[0])}%;background:${CN[i]}">${PN[i]}</span>`).join('')}</div>${[[-800,'800 לפנה״ס'],[0,'הולדת ישו'],[1000,'1000'],[2000,'2000']].map(([v,t],i)=>`<em class="${v?'':'z'}" style="inset-inline-start:${ap(v)}%;${i===0?'transform:none':i===3?'transform:translateX(100%)':''}">${t}</em>`).join('')}${marks}</div>`;
+const mark=(v,c='')=>`<u class="${c}" style="inset-inline-start:${ap(v)}%"></u>`;
+function tabs(){$('eTabs').innerHTML=ET.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===et}">${t}</button>`).join('')}
+$('eTabs').onclick=e=>{if(e.target.dataset.i){et=+e.target.dataset.i;evNew()}};
+function evNew(){tabs();if(et===0)E={q:shuffle([[160,'שנת 160'],[1090,'שנת 1090'],...EVENTS]),i:0,ok:0,v:600,d:0};
+ if(et===1){let p;do p=shuffle(EVENTS).slice(0,6);while(p.filter(x=>x[0]<0).length<2);E={p,s:Array(6).fill(null),sel:null,d:0}}
+ if(et===2)E={q:shuffle(EVENTS.filter(x=>x[0]!==476&&x[0]!==1492)),i:0,ok:0,a:null};evDraw()}
+function evDraw(){const x=$('ev'),done=E.q&&E.i>=E.q.length;
+ if(done){x.innerHTML=`<h3>סיימתם</h3><p class="big">${E.ok} מתוך ${E.q.length}</p><br><button class="go" data-r>סיבוב נוסף</button>`;return}
+ if(et===0){const[y,n]=E.q[E.i],hit=Math.abs(E.v-y)<=100;x.innerHTML=`<p class="soft">${E.i+1} מתוך ${E.q.length}. גוררים את העיגול למקום המתאים. מותר לטעות עד 100 שנה.</p><h3>${/^שנת/.test(n)?ERA(y):n+', '+ERA(y)}</h3>${axis(`<u id="mk" style="inset-inline-start:${ap(E.v)}%"></u>`+(E.d?mark(y,'t'):''))}<input type="range" id="ex" min="${A0}" max="${A1}" step="10" value="${E.v}" ${E.d?'disabled':''} aria-label="מיקום על הציר"><div aria-live="polite">${E.d?fb(hit,(hit?'':`בחרתם בערך ${ERA(E.v||1)}. הקו הירוק מראה את המקום. `)+`${ERA(y)} היא ב${PN[period(y)].replace(/^העת/,'עת')}${y<0?', לפני הולדת ישו ולכן מימין לה':''}.`):''}</div><button class="go" ${E.d?'data-x':'data-k'}>${E.d?'הבא':'בדיקה'}</button>`;
+  const r=$('ex');r.oninput=()=>{E.v=+r.value;$('mk').style.insetInlineStart=ap(E.v)+'%'}}
+ if(et===1){const left=E.p.filter(p=>!E.s.includes(p)),right=[...E.p].sort((a,b)=>a[0]-b[0]),all=!left.length;
+  x.innerHTML=`<p>לוחצים על אירוע ואז על המקום שלו, מהקדום ביותר למאוחר ביותר. לחיצה על אירוע ששובץ מחזירה אותו.</p><div class="two"><div><h3>אירועים</h3><ul class="sl">${left.map(p=>`<li><button data-p="${E.p.indexOf(p)}" aria-pressed="${E.sel===p}"><span>${p[1]}</span><span>${ERA(p[0])}</span></button></li>`).join('')||'<li>כל האירועים שובצו.</li>'}</ul></div><div><h3>הציר</h3><ol class="sl">${E.s.map((p,i)=>`<li><button data-s="${i}" ${E.d?'disabled':''} class="${p?(E.d?(p===right[i]?'y':'n'):''):'e'}" style="color:var(--ink)"><span>${p?p[1]:i===0?'הקדום ביותר':i===5?'המאוחר ביותר':'מקום '+(i+1)}</span><span>${p?ERA(p[0]):''}</span></button></li>`).join('')}</ol></div></div><div aria-live="polite">${E.d?(right.every((p,i)=>p===E.s[i])?fb(1,'כל האירועים בסדר הנכון.'):fb(0,'הסדר הנכון: '+right.map(p=>`${p[1]} (${ERA(p[0])})`).join(' ← ')+'. זכרו: לפני הספירה המספר הגדול הוא הקדום.')):''}</div><br><button class="go" ${E.d?'data-r':'data-k'} ${all?'':'disabled style="opacity:.5"'}>${E.d?'אירועים חדשים':'בדיקה'}</button>`}
+ if(et===2){const[y,n]=E.q[E.i],c=period(y);x.innerHTML=`<p class="soft">${E.i+1} מתוך ${E.q.length}. לאיזו תקופה שייך האירוע?</p><h3>${n}, ${ERA(y)}</h3><div class="opt">${PN.map((t,i)=>`<button data-t="${i}" ${E.a!==null?'disabled':''} style="background:${CN[i]};color:#fff;border-color:${CN[i]};min-height:64px;${E.a!==null&&i!==c?'opacity:.35':''}">${t}</button>`).join('')}</div><div aria-live="polite">${E.a!==null?fb(E.a===c,`${ERA(y)}: ${['לפני נפילת רומא ב־476','בין נפילת רומא ב־476 לגילוי אמריקה ב־1492','אחרי גילוי אמריקה ב־1492'][c]}, ולכן ${PN[c]}.`):''}</div>${E.a!==null?'<button class="go" data-x>הבא</button>':''}`}}
+$('ev').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+ if('r'in d)return evNew();if('x'in d){E.i++;E.d=0;E.a=null;E.v=600}
+ if('k'in d){E.d=1;if(et===0)E.ok+=Math.abs(E.v-E.q[E.i][0])<=100}
+ if(d.p)E.sel=E.p[d.p];if(d.s){if(E.s[d.s]&&!E.sel)E.s[d.s]=null;else if(E.sel){E.s[d.s]=E.sel;E.sel=null}}
+ if(d.t){E.a=+d.t;E.ok+=E.a===period(E.q[E.i][0])}evDraw()};
+evNew();
+
+/* כרטיסיות */
+let K;const chips=(sel)=>['הכול',...TOPICS].map((t,i)=>`<button data-f="${i-1}" aria-pressed="${i-1===sel}">${t}</button>`).join('');
+function cardsNew(f){K={f,q:shuffle(CARDS.map((_,i)=>i).filter(i=>f<0||CARDS[i][0]===f)),b:0,k:0};K.n=K.q.length;cardsDraw()}
+function cardsDraw(){$('kF').innerHTML=chips(K.f);if(!K.q.length){$('kd').innerHTML=`<div class="box"><h3>ידעתם את כל ${K.n} הכרטיסיות</h3><button class="go" data-r>שוב מההתחלה</button></div>`;return}
+ const c=CARDS[K.q[0]];$('kd').innerHTML=`<p class="soft">${K.k} מתוך ${K.n} כבר ידעתם</p><button class="card ${K.b?'b':''}" data-b><small>${TOPICS[c[0]]}</small><strong>${c[1+K.b]}</strong><small>${K.b?'לחיצה חוזרת למושג':'לחיצה הופכת'}</small></button><div class="row" style="margin-top:14px">${K.b?'<button class="go" data-y>ידעתי</button><button data-z>עוד לא, תחזירו לי</button>':'<button data-z>לדלג, תחזירו לי</button>'}</div>`}
+$('kF').onclick=e=>{if(e.target.dataset.f)cardsNew(+e.target.dataset.f)};
+$('kd').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('r'in d)return cardsNew(K.f);if('b'in d)K.b=1-K.b;if('y'in d){K.q.shift();K.k++;K.b=0}if('z'in d){K.q.push(K.q.shift());K.b=0}cardsDraw()};
+cardsNew(-1);
+
+/* שאלות: תצוגה משותפת */
+function qHTML(q,always){const x=q.a!==null;return`<h3>${q.q}</h3><div class="ans">${q.o.map((o,i)=>`<button data-o="${i}" ${x?'disabled':''} class="${x&&i===q.c?'y':x&&i===q.a?'n':''}"><span>${L[i]}.</span><span>${o}</span></button>`).join('')}</div><div aria-live="polite">${x?(q.a===q.c?fb(1,always?q.e:''):`<div class="fb n"><p><b>לא נכון.</b> התשובה הנכונה: <b>${q.o[q.c]}</b></p><p>${q.e}</p></div>`):''}</div>`}
+let P;function pNew(f){const l=shuffle(PRACTICE.filter(q=>f<0||q[0]===f));P={f,q:build(l),i:0};pDraw()}
+function pDraw(){$('pF').innerHTML=chips(P.f);const n=P.q.length,r=P.q.filter(q=>q.a===q.c).length;
+ $('pr').innerHTML=P.i>=n?`<div class="box"><h3>עניתם נכון על ${r} מתוך ${n}</h3><div class="row"><button class="go" data-r>שוב, בסדר אחר</button><a href="#quiz">למבחן</a></div></div>`:`<div class="q"><p class="soft">שאלה ${P.i+1} מתוך ${n}, ${TOPICS[P.q[P.i].t]}</p>${qHTML(P.q[P.i],1)}${P.q[P.i].a!==null?'<button class="go" data-n>הבא</button>':''}</div>`}
+$('pF').onclick=e=>{if(e.target.dataset.f)pNew(+e.target.dataset.f)};
+$('pr').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('r'in d)return pNew(P.f);if(d.o){P.q[P.i].a=+d.o;pDraw();$('pr').querySelector('[data-n]').focus();return}if('n'in d)P.i++;pDraw()};
+pNew(-1);
+
+/* מבחן */
+let T=null,ro='bad';
+function tNew(q){T={q:q||draw20(),i:0,re:!!q};ro='bad';tDraw()}
+function tDraw(){const z=$('qz');if(!T){let b=0;try{b=+localStorage.getItem('hist6-best')||0}catch{}
+  z.innerHTML=`<h2>מבחן של 20 שאלות</h2><p>שאלות מכל שבעת הנושאים, 5 נקודות לשאלה. אחרי כל תשובה רואים אם היא נכונה, ואם לא, מופיע הסבר. בסוף מקבלים ציון מ־0 עד 100. בכל מבחן השאלות והתשובות מתערבבות מחדש.</p>${b?`<p>הציון הגבוה ביותר שלכם עד עכשיו: <b>${b}</b></p>`:''}<button class="go" data-s>מתחילים</button>`;return}
+ const n=T.q.length,q=T.q[T.i];if(q){const a=T.q.filter(x=>x.a!==null).length;z.innerHTML=`<div class="q"><p class="soft" style="margin:0">שאלה ${T.i+1} מתוך ${n}</p><div class="pg"><i style="width:${a/n*100}%"></i></div>${qHTML(q)}${q.a!==null?`<button class="go" data-n>${T.i+1<n?'לשאלה הבאה':'לציון'}</button>`:''}</div>`;return}
+ const good=T.q.filter(x=>x.a===x.c),bad=T.q.filter(x=>x.a!==x.c),s=Math.round(good.length/n*100);
+ const by=TOPICS.map((t,i)=>{const l=T.q.filter(x=>x.t===i);return{t,i,n:l.length,g:l.filter(x=>x.a===x.c).length}}).filter(x=>x.n).sort((a,b)=>a.g/a.n-b.g/b.n);
+ const list=ro==='bad'?bad:ro==='good'?good:T.q;
+ z.innerHTML=`<h2>${T.re?'סיימתם את החזרה':'הציון שלכם'}</h2><div class="score">${s}</div><p>${good.length} תשובות נכונות מתוך ${n}. ${s===100?'מושלם, אתם מוכנים.':s>=80?'מצוין. חזרו על הטעויות ואתם מוכנים.':s>=60?'בסיס טוב. כדאי לחזור על הטעויות ולנסות שוב.':'כדאי לחזור להסברים ואז לנסות שוב.'}</p>
+ <div class="row"><button class="go" data-s>מבחן חדש</button>${bad.length?'<button data-w>לתרגל רק את הטעויות</button>':''}</div>
+ <details class="box"><summary><b>פירוט לפי נושאים</b></summary>${by.map(b=>`<div class="tb"><a href="#t${b.i}">${b.t}</a><div class="pg"><i style="width:${b.g/b.n*100}%"></i></div><b>${b.g} מ־${b.n}</b></div>`).join('')}<p class="soft" style="margin:12px 0 0">לחיצה על נושא פותחת את ההסבר שלו.</p></details>
+ <h3>התשובות שלכם</h3><div class="row" style="margin-bottom:14px"><button data-v="bad" aria-pressed="${ro==='bad'}">טעויות (${bad.length})</button><button data-v="good" aria-pressed="${ro==='good'}">נכונות (${good.length})</button><button data-v="all" aria-pressed="${ro==='all'}">כל השאלות (${n})</button></div>
+ ${list.map(x=>`<div class="rv"><p class="soft">${TOPICS[x.t]}</p><p><b>${x.q}</b></p>${x.a!==x.c?`<p style="color:var(--no)">עניתם: ${x.o[x.a]}</p>`:''}<p style="color:var(--ok)">התשובה הנכונה: ${x.o[x.c]}</p>${x.a!==x.c?`<p>${x.e}</p>`:''}</div>`).join('')||'<p>אין שאלות ברשימה הזאת.</p>'}`;}
+$('qz').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('s'in d)tNew();else if('w'in d)tNew(build(shuffle(T.q.filter(x=>x.a!==x.c).map(x=>[...QUIZ].find(q=>q[1]===x.q)))));
+ else if(d.o){T.q[T.i].a=+d.o;tDraw();$('qz').querySelector('[data-n]').focus();return}
+ else if('n'in d){T.i++;if(T.i===T.q.length&&!T.re)try{const s=T.q.filter(x=>x.a===x.c).length*5;if(s>(+localStorage.getItem('hist6-best')||0))localStorage.setItem('hist6-best',s)}catch{}}
+ else if(d.v){ro=d.v;tDraw();return}tDraw();scrollTo(0,0)};
+tDraw();route(true);
+
+/* שומר מבחן באמצע אם הדף מתעדכן */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({T,P,K,y:$('yr').value,c:$('cY').value,e:$('cE').value}));
+hot?.ready?.(d=>{if(!d?.P)return;T=d.T;P=d.P;K=d.K;$('yr').value=d.y;$('cY').value=d.c;$('cE').value=d.e;years();calc();tDraw();pDraw();cardsDraw()});
+}
+</script>
+</body>
+</html>
