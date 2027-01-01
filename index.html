@@ -1,705 +1,427 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מבחן 2 באנגלית – כיתה ו'</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתכוננים למבחן בהיסטוריה</title>
+<meta name="claude:search" content="Hebrew study site for a 6th-grade history test. Students read short explanations on seven topics, move an interactive timeline that compares the Jewish, Christian and Muslim year counts, find the century of a year, complete century ranges, judge true or false sentences, place events on a timeline, flip flashcards, answer practice questions and take a shuffled 20-question quiz with feedback and a score out of 100. Bright Aegean blue with an illustrated Greek city.">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f1f4f0; --card:#fffefb; --ink:#1f2433; --muted:#646b78; --line:#dfe4da;
-  --brand:#1f6f8b; --brand-soft:#dfeff4; --ok:#1f8a4c; --ok-soft:#dff3e6;
-  --bad:#c0392b; --bad-soft:#fbe3df; --warn-soft:#fdf0d5;
-  --easy:#2f9e6b; --mid:#d98a1c; --hard:#c4453a; --all:#6b4fbb; --radius:16px;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:"Rubik",system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
-.wrap{max-width:880px;margin:0 auto;padding:20px 14px 60px}
-.en{direction:ltr;unicode-bidi:isolate}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-h1{font-size:28px;margin:0;font-weight:800}
-.sub{color:var(--muted);margin:4px 0 0;font-size:16px}
-.chip-date{background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;white-space:nowrap}
-.howto{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:16px}
-.section-title{font-size:15px;font-weight:700;color:var(--muted);margin:22px 4px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
-.topic .t-head{display:flex;gap:10px;align-items:center}
-.topic .icon{font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--brand-soft);border-radius:12px;flex:none}
-.topic h3{margin:0;font-size:19px;line-height:1.25}
-.topic p{margin:0;color:var(--muted);font-size:14.5px}
-.levels{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.levels.book .lvl{flex:1 1 30%;background:#1f6f8b;font-size:14px}
-.bookbar{background:#fff7d6;border:2px dashed #e0b84a;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:700}
-.cols{width:100%;border-collapse:collapse;margin:6px 0}
-.cols th,.cols td{border:1px solid var(--line);padding:8px;text-align:center}
-.cols td.e{direction:ltr;text-align:left}
-.cols th{background:var(--brand-soft);direction:ltr}
-.cols input{width:22px;height:22px;accent-color:var(--brand)}
-.cols td.ok{background:var(--ok-soft)}.cols td.bad{background:var(--bad-soft)}
-.olist{display:grid;gap:8px}
-.oitem{border:2px solid #c9d6ee;background:#f4f7fd;border-radius:12px;padding:10px 14px;font:inherit;font-size:17px;cursor:pointer;text-align:left;direction:ltr}
-.oitem.used{display:none}
-.ozone{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:grid;gap:8px;margin-bottom:10px;background:#fff}
-.ozone .oitem{background:#fff}.ozone .oitem.ok{border-color:var(--ok);background:var(--ok-soft)}.ozone .oitem.bad{border-color:var(--bad);background:var(--bad-soft)}
-.ozone .n{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;width:24px;height:24px;text-align:center;font-size:14px;line-height:24px;margin-right:8px}
-.lvl{flex:1;border:0;border-radius:12px;padding:9px 4px 7px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.lvl.l0{background:var(--easy)} .lvl.l1{background:var(--mid)} .lvl.l2{background:var(--hard)}
-.lvl .stars{font-size:12px;letter-spacing:1px;min-height:16px}
-.exbtn{border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:7px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.exbtn:hover{background:var(--brand-soft)}
-.wstat{font-size:13px;color:var(--muted)}
-.wbar{height:7px;background:#e3e7dd;border-radius:999px;overflow:hidden;margin-bottom:3px}.wbar>div{height:100%;background:var(--all)}
-.allrow{display:flex;gap:8px}
-.allbtn{flex:1;border:2px solid var(--all);background:#fff;color:var(--all);border-radius:12px;padding:7px 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.bigbtn{display:block;width:100%;border:0;border-radius:var(--radius);padding:16px;font:inherit;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1f6f8b,#6b4fbb);cursor:pointer;margin-bottom:10px}
-.resetall{margin-top:26px;text-align:center}
-.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
-.qbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
-.qtitle{font-weight:700;font-size:17px;flex:1}
-.badge{white-space:nowrap;display:inline-block;border-radius:999px;padding:3px 10px;color:#fff;font-size:13px;font-weight:700;margin-inline-start:6px;background:var(--all)}
-.badge.l0{background:var(--easy)} .badge.l1{background:var(--mid)} .badge.l2{background:var(--hard)}
-.progress{height:10px;background:#dde3d6;border-radius:999px;overflow:hidden;margin-bottom:16px}
-.progress>div{height:100%;background:var(--brand);transition:width .3s}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.qnum{color:var(--muted);font-size:14px;margin-bottom:6px}
-.qtext{font-size:21px;font-weight:500;margin-bottom:14px}
-.qtext .big{font-size:28px;font-weight:800}
-.hint{color:var(--muted);font-size:15px;margin:-6px 0 12px}
-.opts{display:grid;gap:10px}
-.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font:inherit;font-size:19px;cursor:pointer;text-align:start}
-.opt.en-opt{direction:ltr;text-align:left}
-.opt:hover:not(:disabled){border-color:var(--brand)}
-.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
-.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.opt:disabled{cursor:default}
-.speak{border:0;background:var(--brand-soft);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:18px;vertical-align:middle;margin-inline-start:6px}
-.bigspeak{display:block;margin:4px auto 14px;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:14px 26px;font:inherit;font-size:22px;font-weight:800;cursor:pointer}
-input.ans,textarea.ans{width:100%;font:inherit;font-size:22px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;direction:ltr;text-align:left}
-textarea.ans{min-height:100px;resize:vertical;font-size:19px}
-input.ans:focus,textarea.ans:focus{outline:none;border-color:var(--brand)}
-.mask{direction:ltr;text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;margin:4px 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.btn{border:0;border-radius:12px;padding:11px 20px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
-.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:default}
-.fb{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:17px}
-.fb.ok{background:var(--ok-soft);color:#14532d}
-.fb.bad{background:var(--bad-soft);color:#7f1d1d}
-.fb.warn{background:var(--warn-soft);color:#713f12}
-.fb .model{margin-top:6px}
-.fb ul{margin:6px 0 0;padding-inline-start:20px}
-.reading{background:#fbfaf5;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;direction:ltr;text-align:left;font-size:18px;line-height:1.7}
-.reading h4{margin:0 0 6px;font-size:20px}
-.reading .sec{font-weight:700;margin-top:10px}
-.reading p{margin:6px 0}
-.reading .s{border-radius:6px;padding:1px 2px}
-.reading.picking .s{cursor:pointer;background:#eef4fb;box-shadow:inset 0 -2px 0 #c9d6f3}
-.reading .s.ok{background:var(--ok-soft);box-shadow:inset 0 -2px 0 var(--ok)}
-.reading .s.bad{background:var(--bad-soft);box-shadow:inset 0 -2px 0 var(--bad)}
-details.rtg summary{cursor:pointer;color:var(--brand);font-weight:700;margin-bottom:8px}
-.tf{display:flex;gap:10px}.tf .opt{flex:1;text-align:center;direction:ltr}
-.step{font-weight:700;margin:16px 0 8px}
-.ex-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
-.ex-head h2{margin:0;font-size:24px;flex:1}
-.ex-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0}
-.ex-sec h3{margin:0 0 8px;font-size:19px;color:var(--brand)}
-.ex-sec p{margin:6px 0}
-.ex-sec ul,.ex-sec ol{margin:6px 0;padding-inline-start:22px}
-.ex-sec li{margin:4px 0}
-.key{background:var(--warn-soft);border-right:4px solid var(--mid);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
-table.rt{width:100%;border-collapse:collapse;margin:8px 0;font-size:16.5px}
-table.rt th,table.rt td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
-table.rt th{background:var(--brand-soft)}
-table.rt td.e{direction:ltr;text-align:left;font-weight:700}
-.wordlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:6px}
-.wordlist div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f7f8f3;border-radius:10px;padding:6px 10px}
-.wordlist .w{direction:ltr;font-weight:700}
-.wordlist .w.star{color:#b0400f}
-.ex-start{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;background:rgba(20,24,35,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto;z-index:50}
-.modal .inner{background:var(--bg);border-radius:18px;max-width:860px;width:100%;padding:18px}
-.sum{text-align:center}
-.sum .score{font-size:56px;font-weight:800;margin:6px 0}
-.sum .bigstars{font-size:40px;letter-spacing:6px}
-.mist{text-align:start;margin-top:18px}
-.mist li{margin-bottom:6px}
-@media (max-width:520px){ body{font-size:17px} h1{font-size:23px} .qtext{font-size:19px} .card{padding:15px} .mask{font-size:28px;letter-spacing:4px} }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#10233f,#eaf2fb);--soft:light-dark(#4a5b73,#a9bbd1);--panel:light-dark(#e6f3ff,#152a43);--line:light-dark(#b9d3ea,#2f4a69);
+--sea:light-dark(#1263b8,#0d4a8c);--link:light-dark(#0f58a5,#8cc4ff);--coral:light-dark(#cf3a1f,#ff8a6e);--btn:#cf3a1f;
+--old:#b5481c;--mid:#6b4596;--new:#1263b8;--ok:light-dark(#0b6b3a,#7fe0a8);--okbg:light-dark(#dcf6e6,#123a29);--no:light-dark(#ad1f2d,#ff9ba3);--nobg:light-dark(#ffe5e4,#47202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Suez One",Assistant,serif;font-weight:400;line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:22px}
+p{margin:0 0 .8em;max-width:66ch}a{color:var(--link)}
+.wrap{max-width:1160px;margin:auto;padding:0 max(16px,3vw)}
+.view{padding-block:clamp(28px,4vw,52px)}[hidden]{display:none!important}
+button,input,select{font:inherit;font-size:17px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:700}
+button:hover{border-color:var(--link)}button.go{background:var(--btn);border-color:var(--btn);color:#fff}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}
+.box{background:var(--panel);border-radius:18px;padding:clamp(16px,3vw,30px);margin-block:20px}
+.fb{border-radius:12px;padding:12px 16px;margin-block:14px}.fb.y{background:var(--okbg)}.fb.n{background:var(--nobg)}.fb p{margin:0}
+.fb.y b:first-child{color:var(--ok)}.fb.n b:first-child{color:var(--no)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;padding:14px 12px 11px;text-decoration:none;color:var(--ink);font-weight:700;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--coral);color:var(--coral)}
+</style>
+<nav aria-label="חלקי האתר"><div class="wrap">
+<a href="#learn">הסברים</a><a href="#years">ציר הספירות</a><a href="#century">מאה ואלף</a><a href="#events">שיבוץ אירועים</a><a href="#cards">כרטיסיות</a><a href="#practice">שאלות תרגול</a><a href="#quiz">מבחן</a>
+</div></nav>
+
+<main>
+<div id="v-learn">
+<style>
+.hero{background:linear-gradient(#0f5cad,#2f8bdc);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;max-width:1400px;margin:auto}
+.hero .t{padding:36px max(16px,3vw)}.hero p{font-size:19px}
+.hero svg{display:block;width:100%;height:auto}
+.hero .row a{color:#fff;font-weight:700;padding:10px 4px}.hero .row a.b{background:var(--btn);border-radius:10px;padding:10px 20px;text-decoration:none}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .t{padding-bottom:0}}
+</style>
+<header class="hero"><div class="in">
+<div class="t"><h1>מתכוננים למבחן בהיסטוריה</h1>
+<p>שבעה נושאים, מהשאלה מהי היסטוריה ועד כיכר השוק של הפוליס היוונית. קוראים, מתרגלים, ואז נבחנים.</p>
+<div class="row"><a class="b" href="#quiz">למבחן של 20 שאלות</a><a href="#t0">להתחיל מההסברים</a></div></div>
+<svg viewBox="0 0 800 560" role="img" aria-label="איור של פוליס יוונית: אקרופוליס על גבעה, אגורה למרגלותיה וספינה בים">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e79a4d"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa3b8"/><stop offset="1" stop-color="#0c5c94"/></linearGradient></defs>
+<circle cx="80" cy="104" r="46" fill="#ffe9a8"/>
+<path d="M0 330Q120 250 250 310T520 290T800 320V460H0Z" fill="#6fb2e6"/>
+<path d="M200 470Q240 300 330 262L360 222H690L722 268Q770 330 800 350V470Z" fill="url(#g1)"/>
+<path d="M590 222H690L722 268Q770 330 800 350V470H640Q600 340 590 222Z" fill="#c9743a"/>
+<path d="M352 300q60-14 110 4M300 370q70-20 120 2M480 340q50-12 90 6" stroke="#b9682f" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g><path d="M372 222h300v-14H372zM384 208h276v-12H384z" fill="#e9eef4"/><path d="M392 196h260V98H392z" fill="#5d7ea3"/>
+<g id="col" fill="#fff"></g>
+<path d="M382 98h280V80H382zM376 80L522 28L668 80Z" fill="#fff"/><path d="M420 74L522 40L624 74Z" fill="#cf3a1f"/><path d="M522 28L668 80H624L522 40Z" fill="#d5dfea"/></g>
+<path d="M150 470Q400 415 800 440V560H0V478Z" fill="#f4c878"/>
+<g>
+<path d="M330 500V440H440V500" fill="#8a4a22"/><path d="M318 446L336 408H434L452 446Z" fill="#cf3a1f"/><path d="M346 408h22l-6 38h-24zM390 408h22l10 38h-24z" fill="#fff"/><path d="M326 474h118v30H326z" fill="#b9682f"/><g fill="#ffb52e"><circle cx="346" cy="470" r="9"/><circle cx="364" cy="470" r="9"/><circle cx="382" cy="470" r="9"/></g><g fill="#7a3f97"><circle cx="408" cy="470" r="8"/><circle cx="424" cy="470" r="8"/></g>
+<path d="M610 510V446H730V510" fill="#8a4a22"/><path d="M598 452L618 412H722L742 452Z" fill="#1263b8"/><path d="M630 412h22l-6 40h-24zM676 412h22l8 40h-24z" fill="#fff"/><path d="M604 482h130v32H604z" fill="#b9682f"/><path d="M626 482q-10-16 0-28h12q10 12 0 28zM664 482q-10-16 0-28h12q10 12 0 28zM700 482q-10-16 0-28h12q10 12 0 28z" fill="#e2703a"/>
+<g id="ppl"></g></g>
+<path d="M0 470Q110 455 190 500T330 560H0Z" fill="url(#g2)"/>
+<path d="M30 500h130q-12 34-44 34H70q-32 0-40-34z" fill="#7b3d1c"/><path d="M92 500V392" stroke="#5a2c14" stroke-width="7"/><path d="M50 402h84q14 38 0 74H50q14-38 0-74z" fill="#fff"/><path d="M57 424h84v14H58z" fill="#cf3a1f"/>
+<g font-family="Assistant,Arial" font-weight="800" font-size="34" text-anchor="middle"><text x="238" y="150" fill="#fff">אקרופוליס</text><path d="M316 140h52" stroke="#fff" stroke-width="5"/><text x="530" y="548" fill="#10233f">אגורה</text></g>
+</svg></div></header>
+
+<style>
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.idx a{padding:9px 14px;border-radius:10px;background:var(--panel);text-decoration:none;font-weight:700}
+.top{padding-block:34px;border-bottom:2px solid var(--line)}.top:last-child{border:0}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 34px}dt{font-weight:800;font-size:19px}dd{margin:0}
+.tip{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:18px;max-width:none}
+ol.six{list-style:none;margin:0;padding:0;counter-reset:a;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px}
+ol.six li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr)}ol.six li::before{content:counter(a);font:34px/1.1 "Suez One";color:var(--coral)}
+.per{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr);color:#fff;border-radius:14px;overflow:hidden}.per div{padding:16px}.per div:nth-child(1){background:var(--old)}.per div:nth-child(2){background:var(--mid)}.per div:nth-child(3){background:var(--new)}.per b{display:block;font:400 21px/1.2 "Suez One"}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}.vs h3{padding:12px 16px;color:#fff;border-radius:12px;margin:0}.vs h3:nth-of-type(1){background:var(--old)}.vs h3:nth-of-type(2){background:var(--new)}
+.vs h4{grid-column:1/-1;margin:20px 0 2px;color:var(--coral);font-size:18px}
+@media(max-width:600px){.per{grid-template-columns:minmax(0,1fr)}.vs{gap:0 14px;font-size:16px}}
+</style>
+<div class="wrap" id="topics" style="padding-top:28px">
+<div class="idx" id="idx"></div>
+<section class="top" id="t0"><h2>מושגי בסיס</h2><dl>
+<div><dt>היסטוריה</dt><dd>חקר אירועי העבר שיש להם חשיבות לחיי האנושות.</dd></div>
+<div><dt>היסטוריון</dt><dd>האדם שחוקר את העבר. הוא אוסף מידע, בודק אותו, מפרש אותו ומסיק מסקנות.</dd></div>
+<div><dt>ציר זמן</dt><dd>קו דמיוני שמציג את המאורעות שקרו בעבר לפי סדר התרחשותם.</dd></div>
+<div><dt>מקורות היסטוריים</dt><dd>עדויות שמספקות מידע על אירועים מתקופות שונות: מכתבים, יומנים, תצלומים, מבנים, מטבעות, שרידים ארכאולוגיים ועוד.</dd></div>
+<div><dt>לפני הספירה (לפנה״ס)</dt><dd>כל המאורעות שקדמו להולדת ישו.</dd></div>
+<div><dt>לספירה</dt><dd>כל המאורעות שקרו אחרי הולדת ישו.</dd></div></dl>
+<p class="tip"><b>איך זוכרים?</b> ההיסטוריון דומה לבלש: המקורות ההיסטוריים הם הרמזים, והמסקנות הן פתרון התעלומה.</p></section>
+<section class="top" id="t1"><h2>מאפייני אירוע היסטורי</h2><p>לא כל דבר שקרה הוא אירוע היסטורי. אלה ששת המאפיינים:</p><ol class="six">
+<li><span><b>התרחש בעבר.</b></span></li><li><span><b>חשוב</b> בחייה של קבוצת אנשים.</span></li><li><span><b>יש לו תיעוד:</b> נמצאו עליו מקורות מידע כמו מסמכים, עדויות וחפצים.</span></li><li><span><b>גרם לשינוי</b> במצב שהיה לפניו.</span></li><li><span><b>חד־פעמי:</b> אי אפשר לחזור עליו בדיוק כמו שהיה.</span></li><li><span><b>ניתן לחקור אותו:</b> היסטוריונים מפרשים אותו ומציגים אותו מנקודות מבט שונות.</span></li></ol>
+<p class="tip"><b>דוגמה: הקמת מדינת ישראל, 1948.</b> קרתה בעבר, חשובה לעם שלם, מתועדת במגילת העצמאות ובתצלומים, שינתה את המצב, קרתה פעם אחת, וחוקרים אותה עד היום.</p></section>
+<section class="top" id="t2"><h2>תקופות בהיסטוריה</h2><p>ההיסטוריונים חילקו את העבר לתקופות. לכל תקופה מאפיינים משלה, והמעבר בין תקופות נקבע לפי שינויים מהותיים שהשפיעו מאוד על החברה.</p>
+<div class="per"><div><b>העת העתיקה</b>בערך 4000 לפנה״ס עד 476 לספירה<br>מסתיימת בנפילת רומא</div><div><b>ימי הביניים</b>476 עד 1492<br>מנפילת רומא עד גילוי אמריקה</div><div><b>העת החדשה</b>1492 ועד ימינו<br>מתחילה בגילוי אמריקה</div></div>
+<p class="tip"><b>שימו לב:</b> בציר שבספר הגבולות מעוגלים ל־500 ול־1500, והציר מתחיל ב־800 לפנה״ס. במחברת מופיעות השנים המדויקות 476 ו־1492.</p></section>
+<section class="top" id="t3"><h2>איך סופרים שנים בכל דת</h2><p>ההבדל בין הספירות הוא <b>נקודת המוצא</b>, כלומר האירוע שממנו מתחילים לספור.</p><dl>
+<div><dt>הספירה היהודית</dt><dd>מתחילה בבריאת העולם לפי המסורת. אנחנו בשנת 5787 (תשפ״ז).</dd></div>
+<div><dt>הספירה הנוצרית</dt><dd>מתחילה בהולדת ישו. זו הספירה המקובלת בעולם המערבי ובחלקים נרחבים של העולם.</dd></div>
+<div><dt>הספירה המוסלמית</dt><dd>מתחילה בהגירת מוחמד ממכה למדינה, בשנת 622 לספירה הנוצרית.</dd></div></dl>
+<p class="tip"><b>לפני הספירה סופרים ״אחורה״:</b> ככל שהמספר גדול יותר, האירוע קדום יותר. שנת 800 לפנה״ס קדמה לשנת 300 לפנה״ס. <a href="#years">לציר האינטרקטיבי</a></p></section>
+<section class="top" id="t4"><h2>מזהים מאה ואלף לפי שנה</h2><dl>
+<div><dt>מאה = 100 שנים</dt><dd>מכסים את שתי הספרות האחרונות ומוסיפים 1. למשל <b>1948</b>: נשאר 19, ועוד 1, כלומר המאה ה־20.</dd></div>
+<div><dt>אלף = 1,000 שנים</dt><dd>מכסים את שלוש הספרות האחרונות ומוסיפים 1. למשל <b>1948</b>: נשאר 1, ועוד 1, כלומר האלף השני.</dd></div>
+<div><dt>טווח של מאה</dt><dd>מתחילה בשנה שמסתיימת ב־01 ונגמרת בשנה עגולה. המאה ה־5: <b>401 עד 500</b>.</dd></div>
+<div><dt>טווח של אלף</dt><dd>האלף הראשון: <b>1 עד 1000</b>. האלף השני: <b>1001 עד 2000</b>.</dd></div>
+<div><dt>שנה קטנה מ־100</dt><dd>לא נשאר כלום, כלומר 0, ועוד 1. שנת 70 היא במאה הראשונה.</dd></div>
+<div><dt>לפני הספירה</dt><dd>אותו חישוב, ומוסיפים ״לפנה״ס״. שנת 586 לפנה״ס היא במאה ה־6 לפנה״ס.</dd></div></dl>
+<p class="tip"><b>הטעות הנפוצה ביותר:</b> בשנה עגולה לא מוסיפים 1! שנת 1200 היא במאה ה־12, כי היא השנה האחרונה שלה. שנת 2000 היא במאה ה־20 ובאלף השני. <a href="#century">לתרגול מאות</a></p></section>
+<section class="top" id="t5"><h2>הפוליס ומאפייניה</h2><p><b>פוליס</b> היא עיר־מדינה: יחידה מדינית קטנה ועצמאית, שניהלה בעצמה את הכלכלה, החברה, הדת ויחסי החוץ שלה.</p><dl>
+<div><dt>למה יוון הייתה מפוצלת?</dt><dd>רכסי הרים גבוהים הקשו על המעבר ועל הקשר בין התושבים. לכן קמו ערי־מדינה רבות ולא מדינה אחת מאוחדת.</dd></div>
+<div><dt>אקרופוליס, ״העיר העליונה״</dt><dd>המקום הגבוה והמבוצר בפוליס. מרכז דתי ושלטוני, ובו מצודה ומקדשים לאלים. באתונה עמד שם הפרתנון.</dd></div>
+<div><dt>אגורה</dt><dd>כיכר השוק, מרכז המסחר והמפגש הציבורי.</dd></div>
+<div><dt>עיסוק התושבים</dt><dd>בעיקר חקלאות. הם גרו סביב האקרופוליס.</dd></div></dl>
+<h3 style="margin-top:30px">המעמדות בחברה</h3><dl>
+<div><dt>אזרחים</dt><dd>רק גברים ממשפחות המייסדים.</dd></div><div><dt>תושבים זרים</dt><dd>בעלי זכויות מעטות.</dd></div><div><dt>נשים</dt><dd>לא נחשבו לאזרחיות.</dd></div><div><dt>עבדים</dt><dd>נחשבו לרכוש, ללא זכויות כלל.</dd></div></dl>
+<h3 style="margin-top:34px">שתי ערי־מדינה, שתי דרכי חיים</h3>
+<div class="vs"><h3>ספרטה</h3><h3>אתונה</h3>
+<h4>שלטון</h4><div><b>אוליגרכיה,</b> שלטון המעטים. שני מלכים שפיקדו על הצבא ומועצת זקנים.</div><div><b>דמוקרטיה,</b> שלטון העם (דמוס = עם, קרטיה = שלטון). אספת העם, מועצה, שופטים ואסטרטגים.</div>
+<h4>חינוך</h4><div>קשוח וצבאי. מגיל 7 חיו הילדים במחנה צבאי, כדי לגדול לחיילים ממושמעים ונאמנים.</div><div>למצוינות אישית: פילוסופיה, אומנות וספורט, כדי לגדל אזרחים מעורבים שתורמים לפוליס.</div>
+<h4>כוח צבאי</h4><div>צבא היבשה החזק והמקצועי ביוון.</div><div>צי ימי אדיר, שהגן גם על ספינות המסחר.</div>
+<h4>כלכלה</h4><div>חקלאות. את העבודה עשו תושבים משועבדים, והאזרחים התאמנו.</div><div>עיר עשירה שהתבססה על דיג ועל מסחר ימי נרחב.</div></div></section>
+<section class="top" id="t6"><h2>האגורה</h2><p><b>האגורה</b> היא כיכר השוק של הפוליס, הלב הפועם של חיי המסחר והחברה. בכל פוליס הייתה אגורה.</p><dl>
+<div><dt>בהתחלה</dt><dd>מקום הכינוס של האזרחים.</dd></div><div><dt>מאוחר יותר</dt><dd>המרכז המסחרי, שאליו באו לקנות ולמכור סחורה.</dd></div>
+<div><dt>סחר חליפין</dt><dd>מחליפים סחורה בסחורה בלי כסף, למשל כד שמן תמורת שק חיטה.</dd></div><div><dt>באתונה</dt><dd>אספת העם התכנסה באגורה, חוקקה חוקים והצביעה על מלחמה ושלום.</dd></div></dl>
+<p class="tip"><b>לא להתבלבל:</b> האקרופוליס נמצא למעלה ובו מקדשים ומצודה. האגורה היא הכיכר, ובה שוק ומפגשים.</p></section>
+</div></div>
+
+<div id="v-years" class="view wrap" hidden>
+<style>
+.tr{position:relative;display:grid;gap:14px;padding:0 14px;margin-top:22px}
+.tr .r{position:relative}.tr .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tr .l b{font-size:18px}.tr .l output{font:26px/1.2 "Suez One";color:var(--coral);text-align:left}
+.bar{position:relative;height:38px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px dashed var(--soft)}.bar i{position:absolute;inset-block:0;inset-inline-end:0;color:#fff;font-style:normal;font-weight:700;padding:5px 10px;white-space:nowrap;overflow:hidden}
+.bar span{position:absolute;inset-block:0;inset-inline-start:0;text-align:end;padding:5px 10px;font-weight:700;font-size:15px;white-space:nowrap}@media(max-width:600px){.tr .l b{font-size:16px}.tr .l output{font-size:20px;white-space:nowrap}}
+.bar s{position:absolute;inset-block:0;width:4px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translateX(50%)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--sea)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--sea)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--btn);border:3px solid #fff;box-shadow:0 1px 5px #0006}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--btn);border:3px solid #fff}
+.big{font:clamp(30px,6vw,46px)/1.1 "Suez One";margin:0}
+</style>
+<h2>שנה אחת, שלוש ספירות</h2><p>גוררים את העיגול על הציר ורואים איך אותה שנה נקראת בכל דת. הזמן מתקדם מימין לשמאל, כמו בספר.</p>
+<div class="box"><p class="big" id="yBig"></p><p class="soft" id="yPer" style="margin:4px 0 0"></p>
+<div class="tr" id="tr"></div>
+<input type="range" id="yr" min="-3760" max="2030" step="1" aria-label="בחירת שנה">
+<div class="row" id="yBtns"></div><p id="yNote" class="tip" style="background:var(--bg)"></p></div>
+<div class="box"><h3>מתאימים דת לנקודת המוצא</h3><p>לוחצים על ספירה ואז על האירוע שממנו היא מתחילה.</p><div id="match"></div></div>
+</div>
+
+<div id="v-century" class="view wrap" hidden>
+<style>
+.dig{font:clamp(44px,11vw,84px)/1.1 "Suez One";direction:ltr;text-align:right;margin:8px 0}.dig span{opacity:.3;text-decoration:line-through}
+input[type=number],select{height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;width:130px}select{width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}.two .box{margin:0}
+.opt{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+</style>
+<h2>באיזו מאה? באיזה אלף?</h2>
+<div class="two"><div class="box"><h3>מחשבון המאות</h3><p>כותבים שנה ורואים את הדרך.</p><div class="row"><label>שנה <input type="number" id="cY" min="1" max="4000" value="1948" inputmode="numeric"></label><select id="cE" aria-label="לספירה או לפני הספירה"><option value="1">לספירה</option><option value="-1">לפנה״ס</option></select></div><div class="dig" id="cD"></div><div id="cR" aria-live="polite"></div></div>
+<div class="box"><h3>עכשיו אתם</h3><p class="soft" id="dS"></p><div id="dr"></div></div>
+<div class="box"><h3>משלימים את הטווח</h3><p>כותבים את השנה הראשונה ואת השנה האחרונה, כמו בדף העבודה.</p><div id="rg"></div></div>
+<div class="box"><h3>נכון או לא נכון?</h3><p>אם המשפט לא נכון, גם מתקנים אותו.</p><div id="tf"></div></div></div>
+</div>
+
+<div id="v-events" class="view wrap" hidden>
+<style>
+.ax{position:relative;margin:18px 14px 0;padding-bottom:36px}.ax .b{display:flex;height:54px;border-radius:8px;overflow:hidden;color:#fff;font-weight:700}.ax .b span{display:grid;place-items:center;text-align:center;line-height:1.15;padding:2px;font-size:15px}
+.ax em{position:absolute;bottom:0;font-style:normal;font-size:14px;transform:translateX(50%);white-space:nowrap}
+.ax u{position:absolute;top:-6px;height:66px;width:4px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translateX(50%)}.ax u.t{background:#13a05a}
+@media(max-width:600px){.ax{padding-bottom:50px}.ax em{bottom:22px}.ax em.z{bottom:0}.ax .b span{font-size:13px}}
+.ax i{position:absolute;top:46px;height:16px;width:2px;background:var(--ink);transform:translateX(50%)}.ax .b .sm{display:none}@media(max-width:600px){.ax .b .lg{display:none}.ax .b .sm{display:grid}.ax .b span{padding:0}}
+.sl{display:grid;gap:8px;margin:0;padding:0;list-style:none}.sl button{width:100%;text-align:start;display:flex;justify-content:space-between;gap:10px}
+.sl .e{border-style:dashed;color:var(--soft);font-weight:400}.sl .y{background:var(--okbg);border-color:var(--ok)}.sl .n{background:var(--nobg);border-color:var(--no)}
+</style>
+<h2>שיבוץ אירועים על ציר הזמן</h2>
+<div class="row" id="eTabs"></div><div class="box" id="ev"></div>
+</div>
+
+<div id="v-cards" class="view wrap" hidden>
+<style>
+.card{display:grid;place-content:center;justify-items:center;text-align:center;width:100%;min-height:270px;border:0;border-radius:20px;background:var(--sea);color:#fff;padding:24px;gap:12px}.card.b{background:var(--panel);color:var(--ink)}.card strong{font:400 clamp(28px,5vw,40px)/1.15 "Suez One"}.card.b strong{font:700 21px/1.5 Assistant;max-width:46ch}.card small{font-size:15px;font-weight:400}
+</style>
+<h2>כרטיסיות</h2><p>קוראים את המושג, אומרים את ההגדרה בקול, והופכים לבדיקה. כרטיסייה שלא ידעתם תחזור בסוף.</p>
+<div class="row" id="kF"></div><div id="kd" style="max-width:720px;margin-top:18px"></div>
+</div>
+
+<style>
+.q{max-width:760px}.q h3{font:700 22px/1.4 Assistant,Arial;margin-bottom:14px}
+.ans{display:grid;gap:10px}.ans button{text-align:start;display:grid;grid-template-columns:30px minmax(0,1fr);font-weight:600;padding:11px 14px;opacity:1;color:var(--ink)}.ans .y{background:var(--okbg);border-color:var(--ok)}.ans .n{background:var(--nobg);border-color:var(--no)}
+.pg{height:10px;background:var(--panel);border-radius:5px;overflow:hidden;margin:8px 0 22px}.pg i{display:block;height:100%;background:var(--sea)}
+summary{cursor:pointer;min-height:32px}.score{font:clamp(60px,14vw,110px)/1 "Suez One";color:var(--coral)}
+.tb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 60px;gap:12px;align-items:center;margin-block:10px}.tb .pg{margin:0;height:16px;background:var(--bg)}
+.rv{border-top:2px solid var(--line);padding-block:14px}.rv p{margin:0}
+@media(max-width:500px){.tb{grid-template-columns:minmax(0,1fr) 50px}.tb .pg{grid-column:1/-1;grid-row:2}}
+</style>
+<div id="v-practice" class="view wrap" hidden><h2>שאלות תרגול</h2><p>בוחרים נושא ועונים. אחרי כל תשובה מופיע הסבר.</p><div class="row" id="pF"></div><div id="pr" style="margin-top:24px"></div></div>
+<div id="v-quiz" class="view wrap" hidden><div id="qz"></div></div>
+</main>
+<style>footer{background:var(--sea);color:#fff;margin-top:40px;padding-block:26px}footer p{margin:0}</style>
+<footer><div class="wrap"><p>לפי המחברת, דפי הספר, דף העבודה והודעת המורה. אירועים שאינם בהם נוספו לתרגול בלבד. בהצלחה במבחן!</p></div></footer>
+
+<script id="data">
+const TOPICS=['הגדרות','מאפייני אירוע היסטורי','תקופות בהיסטוריה','ספירת השנים בדתות','מאה ואלף','הפוליס','האגורה'];
+/* [נושא, שאלה, תשובה נכונה, [שגויות], הסבר] */
+const QUIZ=[
+[0,'מהי היסטוריה?','חקר אירועי העבר שיש להם חשיבות לחיי האנושות',['אוסף של אגדות ומיתוסים שעברו במשפחה מדור לדור','חקר תופעות טבע כמו רעידות אדמה, הרי געש וסופות','רשימה של כל מה שקרה אתמול'],'היסטוריה עוסקת באירועי העבר שחשובים לאנושות, ולא באגדות, בתופעות טבע או בכל פרט שקרה.'],
+[0,'מה עושה ההיסטוריון בעבודתו?','אוסף מידע, בודק ומפרש אותו ומסיק ממנו מסקנות',['מנחש מה יקרה בעתיד לפי תחושת הבטן שלו','כותב סיפורים דמיוניים על גיבורים מן העבר','בונה מחדש ערים עתיקות'],'תפקיד ההיסטוריון הוא איסוף מידע, בדיקה, פרשנות והסקת מסקנות. הוא מסתמך על מקורות ולא על ניחוש או דמיון.'],
+[0,'מהו ציר זמן?','קו דמיוני שמציג מאורעות לפי סדר התרחשותם',['קו על המפה שמפריד בין מדינות שונות בכל תקופה','שעון עתיק שבו מדדו היוונים את שעות היום והלילה','רשימת היסטוריונים לפי האלף־בית'],'ציר זמן הוא קו דמיוני שעליו מסדרים מאורעות לפי סדר התרחשותם, מהקדום למאוחר.'],
+[0,'איזה מהדברים הבאים הוא מקור היסטורי?','מטבע עתיק שנמצא בחפירה',['סרט מדע בדיוני על חלליות','ניחוש של תלמיד על העבר','תחזית מזג אוויר למחר'],'מקור היסטורי הוא עדות שמספקת מידע על העבר. מטבע עתיק יכול ללמד על שליטים, על מסחר ועל התקופה שבה נוצר.'],
+[1,'מדוע טיול משפחתי לכנרת אינו נחשב בדרך כלל לאירוע היסטורי?','הוא לא היה חשוב לקבוצת אנשים רחבה',['הוא התרחש בעבר ולא בזמן הווה','אי אפשר לתעד אותו בתמונות, ביומן או במכתבים','הוא קרה רק פעם אחת'],'אירוע היסטורי חשוב בחייה של קבוצת אנשים וגורם לשינוי. טיול משפחתי אכן קרה בעבר, היה חד־פעמי ואפשר לתעד אותו, אבל הוא חשוב רק למשפחה.'],
+[1,'מה הכוונה בכך שאירוע היסטורי הוא חד־פעמי?','אי אפשר לחזור עליו בדיוק כפי שהיה',['הוא נמשך יום אחד בלבד, מהזריחה ועד השקיעה','רק היסטוריון אחד רשאי לחקור אותו ולכתוב עליו','לומדים עליו רק פעם אחת'],'חד־פעמי פירושו שהאירוע לא יחזור בדיוק כמו שהיה. אירוע כזה יכול להימשך גם שנים.'],
+[1,'אחרי נפילת רומא השתנה השלטון באזורים רבים. איזה מאפיין של אירוע היסטורי מודגם כאן?','האירוע גרם לשינוי במצב שלפניו',['האירוע מתועד במסמכים ובחפצים שונים','יש לאירוע פירושים מנקודות מבט שונות','האירוע קרה בעבר הרחוק'],'המשפט מתאר שוני בין המצב שלפני האירוע למצב שאחריו, וזה המאפיין ״גרם לשינוי״.'],
+[1,'שני היסטוריונים חקרו אותה מלחמה וכתבו עליה דברים שונים. מה אפשר ללמוד מכך?','אפשר לפרש אירוע מנקודות מבט שונות',['אחד מהם בהכרח שיקר לקוראים שלו בכוונה','המלחמה כנראה לא התרחשה כלל במציאות','אין שום מקורות על המלחמה'],'היסטוריונים חוקרים, מפרשים ומציגים אירוע מנקודות מבט שונות. הבדל בפירוש אינו שקר ואינו מוכיח שהאירוע לא קרה.'],
+[2,'מהו הסדר הנכון של התקופות, מהקדומה למאוחרת?','העת העתיקה, ימי הביניים, העת החדשה',['ימי הביניים, העת העתיקה, העת החדשה','העת החדשה, ימי הביניים, העת העתיקה','העת העתיקה, העת החדשה, ימי הביניים'],'ימי הביניים נמצאים באמצע, בין העת העתיקה לעת החדשה. השם עצמו עוזר לזכור.'],
+[2,'איזה אירוע מסמן את סוף העת העתיקה?','נפילת רומא',['גילוי אמריקה','הולדת ישו','הגירת מוחמד'],'העת העתיקה הסתיימה בנפילת רומא בשנת 476. גילוי אמריקה ב־1492 מסמן את סוף ימי הביניים.'],
+[2,'לאיזו תקופה שייכת שנת 1090?','ימי הביניים',['העת העתיקה','העת החדשה','לפני הספירה'],'ימי הביניים נמשכו מ־476 עד 1492, ושנת 1090 נמצאת ביניהן.'],
+[2,'לפי מה נקבע המעבר מתקופה לתקופה?','לפי שינויים מהותיים שהשפיעו מאוד על החברה',['לפי חלוקה שווה של אלף שנים לתקופה','לפי תאריך הלידה של ההיסטוריון שחקר אותה','לפי מספר המלכים שמלכו בה'],'התקופות אינן שוות באורכן. המעבר נקבע לפי שינויים גדולים שהשפיעו מאוד על החברה.'],
+[3,'מהי נקודת המוצא של הספירה היהודית?','בריאת העולם',['יציאת מצרים','הולדת ישו','חורבן בית המקדש'],'הספירה היהודית מתחילה בבריאת העולם לפי המסורת.'],
+[3,'מאיזה אירוע מתחילה הספירה המוסלמית?','הגירתו של מוחמד מהעיר מכה למדינה',['הולדתו של מוחמד בעיר מכה','מותו של מוחמד בעיר מדינה','הגירת אברהם מאור לכנען'],'המוסלמים מתחילים לספור מהגירת מוחמד ממכה למדינה בשנת 622, ולא מהולדתו או ממותו.'],
+[3,'מה פירוש שנת 500 לפני הספירה?','500 שנה לפני הולדת ישו',['500 שנה אחרי הולדת ישו','500 שנה לפני ימינו אנו','500 שנה מבריאת העולם'],'״הספירה״ מתחילה בהולדת ישו, ולכן ״לפני הספירה״ פירושו לפני הולדת ישו.'],
+[3,'שנת 2000 בספירה הנוצרית היא שנת תש״ס. איזה מספר מתאים לה בספירה היהודית?','5760',['3760','2622','1378'],'הספירה היהודית גדולה מהנוצרית ב־3,760 בערך: 2000 ועוד 3760 הם 5760.'],
+[4,'באיזו מאה הייתה שנת 1948?','המאה ה־20',['המאה ה־19','המאה ה־18','המאה ה־21'],'מכסים את שתי הספרות האחרונות: נשאר 19. מוסיפים 1 ומקבלים את המאה ה־20.'],
+[4,'באיזו מאה הייתה שנת 586 לפנה״ס?','המאה ה־6 לפנה״ס',['המאה ה־5 לפנה״ס','המאה ה־6 לספירה','המאה ה־5 לספירה'],'ב־586 נשאר 5, ועוד 1 הם 6. השנה היא לפני הספירה, ולכן זו המאה ה־6 לפנה״ס.'],
+[4,'באיזו מאה הייתה שנת 70 לספירה?','המאה ה־1',['המאה ה־7','המאה ה־2','המאה ה־8'],'בשנה קטנה מ־100 לא נשאר דבר אחרי הכיסוי: 0 ועוד 1 הם 1, המאה הראשונה.'],
+[4,'באיזה אלף הייתה שנת 1492?','האלף השני',['האלף הראשון','האלף השלישי','האלף הרביעי'],'מכסים שלוש ספרות: נשאר 1. מוסיפים 1 ומקבלים את האלף השני.'],
+[4,'איזו מהשנים הבאות היא הקדומה ביותר?','490 לפנה״ס',['323 לפנה״ס','70 לספירה','476 לספירה'],'שנים לפני הספירה קדומות לשנים שאחריה, וביניהן המספר הגדול יותר הוא הקדום יותר.'],
+[4,'באיזו מאה הייתה שנת 1200?','המאה ה־12',['המאה ה־13','המאה ה־11','המאה ה־2'],'1200 היא שנה עגולה, ולכן לא מוסיפים 1. היא השנה האחרונה של המאה ה־12.',1],
+[4,'באיזו מאה הייתה שנת 1500 לפנה״ס?','המאה ה־15 לפנה״ס',['המאה ה־16 לפנה״ס','המאה ה־15 לספירה','המאה ה־14 לפנה״ס'],'גם לפני הספירה, בשנה עגולה לא מוסיפים 1. לכן זו המאה ה־15 לפנה״ס.',1],
+[4,'באיזה אלף הייתה שנת 2000?','האלף השני',['האלף השלישי','האלף הראשון','האלף העשרים'],'2000 מסתיימת בשלושה אפסים, ולכן לא מוסיפים 1. היא סוגרת את האלף השני, והשלישי מתחיל ב־2001.',1],
+[4,'בין אילו שנים הייתה המאה ה־5?','בין 401 ל־500',['בין 400 ל־499','בין 501 ל־600','בין 500 ל־599'],'מאה מתחילה בשנה שמסתיימת ב־01 ונגמרת בשנה עגולה, ולכן המאה ה־5 היא 401 עד 500.'],
+[3,'היכן על ציר הזמן נמצאת הצהרת כורש, 538 לפנה״ס?','מימין ל־0, לפני הולדת ישו',['משמאל ל־0, אחרי הולדת ישו','בדיוק על ה־0, בהולדת ישו עצמה','משמאל ל־0, בתוך ימי הביניים'],'בציר שלנו הזמן מתקדם מימין לשמאל, ולכן כל השנים לפנה״ס נמצאות מימין ל־0.'],
+[5,'מהי פוליס?','עיר־מדינה קטנה ועצמאית',['מקדש יווני על ראש הר','כיכר השוק של העיר','שליט שתפס שלטון בכוח'],'פוליס היא עיר־מדינה שמנהלת את ענייניה בעצמה. כיכר השוק היא האגורה, ושליט שתפס שלטון בכוח הוא טירן.'],
+[5,'מדוע לא הייתה יוון העתיקה מדינה אחת מאוחדת?','הרים גבוהים הקשו על הקשר בין התושבים',['מלך אחד חילק את יוון בין בניו הרבים לפני מותו','מדבר גדול הפריד בין הערים','כל התושבים היו נוודים שעברו ממקום למקום'],'התנאים הגאוגרפיים, ובעיקר רכסי ההרים, הקשו על המעבר ועל הקשר. לכן קמו ערי־מדינה נפרדות.'],
+[5,'מה היה באקרופוליס?','מצודה ומקדשים לאלים',['דוכנים למכירת סחורות','נמל גדול לספינות מסחר','מחנה לחינוך ילדי ספרטה'],'האקרופוליס הוא המקום הגבוה והמבוצר, ובו מצודה ומקדשים. דוכני השוק היו באגורה.'],
+[5,'איזו צורת שלטון הייתה בספרטה?','אוליגרכיה, שלטון המעטים',['דמוקרטיה, שלטון העם כולו','טירניה, שלטון של שליט יחיד','שלטון של נשיא נבחר'],'בספרטה קבעו מעטים את ענייני המדינה, וזו אוליגרכיה. הדמוקרטיה התפתחה באתונה.'],
+[5,'מה הייתה מטרת החינוך באתונה?','לגדל אזרחים שתורמים לפוליס',['להכין את כל הילדים לחיים במחנה צבאי','לגדל חיילים קשוחים, ממושמעים ונאמנים','ללמד את הילדים רק חקלאות'],'באתונה חינכו למצוינות אישית: פילוסופיה, אומנות וספורט, כדי לגדל אזרחים מעורבים. החינוך הצבאי היה בספרטה.'],
+[6,'מהי האגורה?','כיכר השוק ומקום המפגש של הפוליס',['המקום הגבוה והמבוצר שבו עמדו המקדשים','מחנה האימונים של ילדי ספרטה','צי הספינות הגדול שהגן על אתונה'],'האגורה היא כיכר השוק. המקום הגבוה והמבוצר הוא האקרופוליס.'],
+[6,'מהו ״סחר חליפין״ שהתקיים באגורה?','החלפת סחורה בסחורה אחרת',['קניית סחורה במטבעות','הובלת סחורה בספינות','חלוקת מזון לעניים'],'בסחר חליפין מחליפים דבר בדבר בלי כסף, למשל שמן תמורת חיטה.'],
+[6,'כיצד השתנה תפקידה של האגורה עם הזמן?','ממקום כינוס למרכז מסחרי',['ממרכז מסחרי למחנה צבאי','ממקדש גדול לארמון המלך','מנמל קטן לעיר הבירה'],'בתחילה התכנסו האזרחים באגורה, ומאוחר יותר היא נעשתה המרכז המסחרי של הפוליס.'],
+[6,'מי נהגו להתכנס באגורה של אתונה כדי לחוקק חוקים?','חברי אספת העם',['חברי מועצת הזקנים','שני המלכים והצבא','הנשים והעבדים בעיר'],'אספת העם של אתונה התכנסה באגורה. מועצת הזקנים ושני המלכים היו בספרטה, ונשים ועבדים לא נחשבו לאזרחים.']];
+const PRACTICE=[
+[0,'איך נקרא האדם שחוקר את העבר?','היסטוריון',['אסטרטג','ארכיטקט','טירן'],'היסטוריון חוקר את העבר. אסטרטג היה מפקד צבא באתונה, וטירן הוא שליט שתפס שלטון בכוח.'],
+[0,'מה הכוונה במילה ״לספירה״?','אחרי הולדת ישו',['אחרי בריאת העולם','אחרי הגירת מוחמד','אחרי נפילת רומא'],'״לספירה״ הם המאורעות שקרו אחרי הולדת ישו.'],
+[0,'מה מהבאים אינו מקור היסטורי על יוון העתיקה?','ציור דמיוני של יוון בשנת 3000',['כד מצויר מהמאה ה־5 לפנה״ס','שרידי מקדש על האקרופוליס','מטבע יווני שנמצא באדמה'],'ציור דמיוני של העתיד אינו עדות מן העבר. כד, מקדש ומטבע הם שרידים מהתקופה עצמה.'],
+[1,'איזה מהבאים הוא אירוע היסטורי?','הקמת מדינת ישראל',['שיעור חשבון ביום שלישי שעבר','יום ההולדת של השכנה מלמעלה','ארוחת הצהריים של אתמול'],'הקמת המדינה חשובה לקבוצה גדולה, גרמה לשינוי ומתועדת.'],
+[1,'איך אפשר לדעת שאירוע מן העבר באמת קרה?','בעזרת מסמכים, עדויות וחפצים',['לפי מספר האנשים שמאמינים בכך היום','לפי סרט הקולנוע שנעשה עליו','לפי אורך הסיפור'],'לאירוע היסטורי יש תיעוד: מקורות מידע כמו מסמכים, עדויות וחפצים.'],
+[1,'מה מהבאים הוא מאפיין של אירוע היסטורי?','אפשר לחקור אותו',['הוא חוזר על עצמו בכל שנה באותו היום','הוא קרה לפני אלף שנים לפחות','הוא תמיד אירוע משמח'],'אירוע היסטורי ניתן למחקר ולפירוש. הוא חד־פעמי, יכול להיות מהמאה האחרונה, ויכול להיות גם עצוב.'],
+[2,'באיזו שנה נפלה רומא והסתיימה העת העתיקה?','476',['622','1492','586'],'רומא נפלה בשנת 476. בשנת 622 הייתה הגירת מוחמד, וב־1492 התגלתה אמריקה.'],
+[2,'איזה אירוע פותח את העת החדשה?','גילוי אמריקה',['נפילת רומא','הקמת מדינת ישראל','הולדת ישו'],'העת החדשה מתחילה ב־1492, בגילוי אמריקה.'],
+[2,'לאיזו תקופה שייכת שנת 160 לספירה?','העת העתיקה',['ימי הביניים','העת החדשה','לפני הספירה'],'שנת 160 היא לפני 476, ולכן היא עדיין בעת העתיקה, אף שהיא אחרי הולדת ישו.'],
+[3,'איזו ספירה מקובלת בעולם המערבי?','הספירה הנוצרית',['הספירה היהודית','הספירה המוסלמית','הספירה היוונית'],'הספירה המקובלת היא הנוצרית, שמתחילה בהולדת ישו.'],
+[3,'מה קרה בשנת 622 לספירה?','מוחמד היגר ממכה למדינה',['ישו נולד ומתחילה הספירה הנוצרית','הברברים כבשו את העיר רומא','קולומבוס הגיע לאמריקה'],'הגירת מוחמד ב־622 היא נקודת המוצא של הספירה המוסלמית.'],
+[3,'איזה אירוע קדום יותר: משנת 800 לפנה״ס או משנת 300 לפנה״ס?','זה משנת 800 לפנה״ס',['זה משנת 300 לפנה״ס','שניהם קרו יחד','אי אפשר לדעת בלי שמות האירועים'],'לפני הספירה המספרים הולכים וקטנים עד הולדת ישו, ולכן 800 לפנה״ס קדומה יותר.'],
+[4,'באיזו מאה הייתה שנת 1187?','המאה ה־12',['המאה ה־11','המאה ה־13','המאה ה־2'],'ב־1187 נשאר 11, ועוד 1 הם 12.'],
+[4,'באיזו מאה הייתה שנת 323 לפנה״ס?','המאה ה־4 לפנה״ס',['המאה ה־3 לפנה״ס','המאה ה־4 לספירה','המאה ה־3 לספירה'],'ב־323 נשאר 3, ועוד 1 הם 4, לפני הספירה.'],
+[4,'באיזה אלף נמצאת שנת 2027?','האלף השלישי',['האלף השני','האלף הראשון','האלף העשרים'],'מכסים שלוש ספרות: נשאר 2, ועוד 1 הם 3. ה־20 שייך לחישוב המאה.'],
+[4,'באיזו מאה הייתה שנת 1900?','המאה ה־19',['המאה ה־20','המאה ה־18','המאה ה־9'],'1900 היא שנה עגולה, ולכן לא מוסיפים 1. המאה ה־20 מתחילה ב־1901.'],
+[4,'באיזו מאה הייתה שנת 800 לפנה״ס?','המאה ה־8 לפנה״ס',['המאה ה־9 לפנה״ס','המאה ה־8 לספירה','המאה ה־7 לפנה״ס'],'שנה עגולה: לא מוסיפים 1, גם לפני הספירה.'],
+[4,'באיזה אלף הייתה שנת 1000?','האלף הראשון',['האלף השני','האלף העשירי','האלף השלישי'],'1000 מסתיימת בשלושה אפסים, ולכן היא סוגרת את האלף הראשון. השני מתחיל ב־1001.'],
+[4,'בין אילו שנים הייתה המאה ה־12?','בין 1101 ל־1200',['בין 1100 ל־1199','בין 1201 ל־1300','בין 1200 ל־1299'],'מאה מתחילה בשנה שמסתיימת ב־01 ונגמרת בשנה עגולה.'],
+[5,'מי נחשבו לאזרחים בפוליס?','גברים ממשפחות המייסדים',['כל מי שגר בתוך חומות העיר','נשים וגברים מעל גיל 18','תושבים זרים שעבדו בעיר'],'רק גברים ממשפחות המייסדים היו אזרחים. נשים, תושבים זרים ועבדים לא נחשבו לאזרחים.'],
+[5,'מה קרה לילדים בספרטה בגיל 7?','נלקחו למחנה צבאי',['התחילו ללמוד פילוסופיה ואומנות','הצטרפו לאספת העם והצביעו','יצאו לדוג עם אביהם'],'החינוך בספרטה היה צבאי וקשוח, והחל במחנה מגיל 7.'],
+[5,'במה התבלט הכוח הצבאי של אתונה?','בצי ימי חזק',['בצבא היבשה החזק ביותר ביוון','בחומה סביב כל יוון','בחיילים בני 7'],'אתונה פיתחה צי ימי אדיר. צבא היבשה החזק ביותר היה של ספרטה.'],
+[6,'לשם מה באו תושבי הפוליס לאגורה?','לקנות, למכור ולהיפגש',['להקריב קורבנות במקדש הראשי','להתחבא מפני אויבים במצודה','ללמוד לחתור בספינות מלחמה'],'האגורה הייתה כיכר השוק ומרכז החיים החברתיים. המצודה והמקדשים היו באקרופוליס.'],
+[6,'מה ההבדל בין האגורה לאקרופוליס?','האגורה היא שוק, האקרופוליס הוא מצודה ומקדשים',['האגורה נמצאת רק בספרטה, והאקרופוליס נמצא רק באתונה','האגורה היא מקדש, האקרופוליס הוא שוק','אין הבדל, אלה שני שמות לאותו מקום'],'באגורה סחרו ונפגשו. באקרופוליס, במקום הגבוה, היו מצודה ומקדשים.'],
+[6,'איזו עסקה היא סחר חליפין?','כד שמן תמורת שק חיטה',['כד שמן תמורת שלושה מטבעות','כד שמן שניתן במתנה לחבר','כד שמן שנשלח בספינה'],'בסחר חליפין מחליפים סחורה בסחורה, בלי כסף.']];
+const CARDS=[[0,'היסטוריה','חקר אירועי העבר שיש להם חשיבות לחיי האנושות'],[0,'היסטוריון','אדם שחוקר את העבר: אוסף מידע, בודק, מפרש ומסיק מסקנות'],[0,'ציר זמן','קו דמיוני שמציג מאורעות לפי סדר התרחשותם'],[0,'מקורות היסטוריים','עדויות שמספקות מידע על העבר: מכתבים, יומנים, תצלומים, מבנים, מטבעות ושרידים'],[0,'לפני הספירה','כל המאורעות שקדמו להולדת ישו'],[0,'לספירה','כל המאורעות שקרו אחרי הולדת ישו'],
+[1,'ששת המאפיינים של אירוע היסטורי','התרחש בעבר, חשוב לקבוצת אנשים, מתועד, גרם לשינוי, חד־פעמי, ניתן לחקור אותו'],[1,'אירוע חד־פעמי','אירוע שאי אפשר לחזור עליו בדיוק כמו שהיה'],[1,'תיעוד של אירוע','מקורות מידע שנמצאו עליו, כמו מסמכים, עדויות וחפצים'],
+[2,'העת העתיקה','מ־4000 לפנה״ס בערך ועד 476 לספירה, נפילת רומא'],[2,'ימי הביניים','מ־476, נפילת רומא, ועד 1492, גילוי אמריקה'],[2,'העת החדשה','מ־1492, גילוי אמריקה, ועד ימינו'],
+[3,'נקודת המוצא של הספירה היהודית','בריאת העולם'],[3,'נקודת המוצא של הספירה הנוצרית','הולדת ישו'],[3,'נקודת המוצא של הספירה המוסלמית','הגירת מוחמד ממכה למדינה, בשנת 622 לספירה'],
+[4,'איך מוצאים מאה?','מכסים את שתי הספרות האחרונות ומוסיפים 1. בשנה עגולה לא מוסיפים.'],[4,'איך מוצאים אלף?','מכסים את שלוש הספרות האחרונות ומוסיפים 1. בשנה עגולה לא מוסיפים.'],[4,'באיזו מאה שנת 1099?','המאה ה־11'],[4,'באיזו מאה שנת 1700?','המאה ה־17. שנה עגולה, לא מוסיפים 1.'],[4,'בין אילו שנים המאה ה־20?','1901 עד 2000'],
+[5,'פוליס','עיר־מדינה יוונית קטנה ועצמאית'],[5,'אקרופוליס','״העיר העליונה״: המקום הגבוה והמבוצר, ובו מצודה ומקדשים'],[5,'אוליגרכיה','שלטון המעטים, כמו בספרטה'],[5,'דמוקרטיה','שלטון העם, כמו באתונה'],[5,'טירן','שליט יחיד שתפס את השלטון בכוח'],[5,'ארבעת המעמדות בפוליס','אזרחים, תושבים זרים, נשים, עבדים'],
+[6,'אגורה','כיכר השוק, מרכז המסחר והמפגש הציבורי בפוליס'],[6,'סחר חליפין','החלפת סחורה בסחורה, בלי כסף']];
+const EVENTS=[[-776,'האולימפיאדה הראשונה'],[-586,'חורבן בית המקדש הראשון'],[-538,'הצהרת כורש'],[-490,'קרב מרתון'],[-323,'מות אלכסנדר מוקדון'],[70,'חורבן בית המקדש השני'],[476,'נפילת רומא'],[622,'הגירת מוחמד למדינה'],[1099,'הצלבנים כובשים את ירושלים'],[1187,'קרב חיטין'],[1450,'המצאת הדפוס'],[1492,'גילוי אמריקה'],[1789,'המהפכה הצרפתית'],[1948,'הקמת מדינת ישראל'],[1969,'האדם הראשון על הירח']];
+const century=y=>Math.ceil(Math.abs(y)/100),millen=y=>Math.ceil(Math.abs(y)/1000),jewish=v=>v>0?v+3760:v+3761,muslim=v=>v<622?0:Math.floor((v-622)*1.0307)+1;
+const period=y=>y<476?0:y<1492?1:2;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* מיקום התשובה הנכונה: חלוקה שווה בין א-ד, בלי שלוש ברצף */
+function places(n){let p;do p=shuffle([...Array(n)].map((_,i)=>i%4));while(p.some((x,i)=>i>1&&x===p[i-1]&&x===p[i-2]));return p}
+function build(list){const p=places(list.length);return list.map((q,i)=>{const o=shuffle(q[3]);o.splice(p[i],0,q[2]);return{t:q[0],q:q[1],o,c:p[i],e:q[4],a:null}})}
+function draw20(){/* q[5] מסמן שנה עגולה: תמיד אחת כזאת לפחות במבחן */const by=TOPICS.map((_,t)=>{const b=shuffle(QUIZ.filter(q=>q[0]===t)),i=b.findIndex(q=>q[5]);if(i>0)b.unshift(...b.splice(i,1));return b});const pick=by.flatMap(b=>b.slice(0,2)),rest=shuffle(by.flatMap(b=>b.slice(2)));return build(shuffle([...pick,...rest.slice(0,6)]))}
+</script>
 <script>
-/* ================= עזרים ================= */
-const $=(s,el=document)=>el.querySelector(s);
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function sample(a,n){return shuffle(a).slice(0,n);}
-function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-const en=s=>`<span class="en">${s}</span>`;
-let EN_VOICE=null;
-function findVoice(){try{const v=speechSynthesis.getVoices();EN_VOICE=v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}catch(e){}}
-if(typeof speechSynthesis!=="undefined"){findVoice();speechSynthesis.onvoiceschanged=findVoice;}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(EN_VOICE)u.voice=EN_VOICE;u.lang=EN_VOICE?EN_VOICE.lang:"en-US";u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
-const canSpeak=typeof window!=="undefined"&&"speechSynthesis" in window;
-const spk=t=>canSpeak?`<button class="speak" title="השמע" onclick="speak(${esc(JSON.stringify(t))})">🔊</button>`:"";
-const LS="eng6t2_progress_v1", WK="eng6t2_words_v1";
-function loadProg(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return {};}}
-function saveProg(p){try{localStorage.setItem(LS,JSON.stringify(p));}catch(e){}}
-function loadW(){try{return JSON.parse(localStorage.getItem(WK))||{};}catch(e){return {};}}
-function markWord(k,ok){const m=loadW();if(ok)m[k]=1;else delete m[k];try{localStorage.setItem(WK,JSON.stringify(m));}catch(e){}}
+{
+const $=i=>document.getElementById(i),ERA=y=>Math.abs(y)+(y<0?' לפנה״ס':' לספירה'),PN=['העת העתיקה','ימי הביניים','העת החדשה'],L=['א','ב','ג','ד'],CN=['var(--old)','var(--mid)','var(--new)'];
+const MIL=['','הראשון','השני','השלישי','הרביעי'];
+/* איור */
+$('col').innerHTML=[0,1,2,3,4,5].map(i=>`<path d="M${396+i*46} 98h22v98h-22z"/><path d="M${411+i*46} 98h7v98h-7z" fill="#c9d6e4"/>`).join('');
+$('ppl').innerHTML=[[490,488,'#1263b8'],[524,494,'#fff'],[566,486,'#cf3a1f']].map(([x,y,c])=>`<circle cx="${x}" cy="${y-52}" r="9" fill="#8a4a22"/><path d="M${x-10} ${y-42}h20l7 46h-34z" fill="${c}"/>`).join('');
+$('idx').innerHTML=TOPICS.map((t,i)=>`<a href="#t${i}">${t}</a>`).join('');
 
-/* ================= רשימות המילים (לפי דף החומר) – * = צריך לדעת לכתוב ================= */
-const W12=[["afraid*","מפחד"],["anything","משהו / שום דבר"],["Dear","יקר/ה (בפתיחת מכתב)"],["glad","שמח"],["to hit","להכות, לפגוע"],["an island","אי"],
- ["to leave*","לעזוב, לצאת"],["to love","לאהוב"],["million","מיליון"],["to order (pizza)","להזמין (פיצה)"],["to pick","לבחור, לקטוף"],["popular","פופולרי, אהוב"],["a team*","קבוצה"],
- ["about*","בערך / על"],["clever","חכם"],["to decide","להחליט"],["famous*","מפורסם"],["a mountain","הר"],["nature","טבע"],["a reason*","סיבה"],
- ["to return","לחזור, להחזיר"],["saw","ראה (עבר של see)"],["several","כמה, אחדים"],["still","עדיין"],["the cold","הקור"],["thousand*","אלף"]];
-const W22=[["beautiful*","יפה"],["big","גדול"],["busy","עסוק"],["careful*","זהיר"],["clean*","נקי"],["dirty*","מלוכלך"],["fat","שמן"],["friendly","ידידותי"],["funny","מצחיק"],
- ["happy","שמח"],["interesting*","מעניין"],["nice","נחמד"],["quiet*","שקט"],["quick*","מהיר"],["sad","עצוב"],["strong*","חזק"],["thin","רזה"]];
-const W34=[["against","נגד"],["all the time","כל הזמן"],["to collect","לאסוף"],["a competition*","תחרות"],["could","יכול היה, יכולתי"],["instead*","במקום"],["to mean","להתכוון, פירושו"],
- ["a message","הודעה"],["only","רק"],["perfect*","מושלם"],["a pocket","כיס"],["so","אז, לכן / כל כך"],["tasty*","טעים"]];
-const W54=[["all sorts of","כל מיני"],["alone*","לבד"],["except for","חוץ מ..."],["to grow up","לגדול, להתבגר"],["a job","עבודה, משרה"],["to join","להצטרף"],["most*","רוב / הכי"],
- ["online*","ברשת, באינטרנט"],["to pick... up","להרים / לאסוף (מישהו)"],["reading (n)","קריאה"],["to remind*","להזכיר"],["soap*","סבון"],["a walk (n)","הליכה, טיול רגלי"],["while*","בזמן ש..."]];
-const W62=[["as... as","...כמו (as tall as = גבוה כמו)"],["a dream","חלום"],["during*","במהלך, במשך"],["each*","כל אחד"],["a helicopter","מסוק"],["huge*","ענק"],["to imagine","לדמיין"],
- ["a model","דגם, מודל"],["a piece","חתיכה, חלק"],["a police officer","שוטר, שוטרת"],["a project*","פרויקט"],["a size*","גודל, מידה"],["spare time","זמן פנוי"],["very much","מאוד"]];
-const ALLW=[...W12,...W22,...W34,...W54,...W62];
-const clean=w=>w.replace("*","");
-const STAR=ALLW.filter(w=>w[0].includes("*")).map(([e,h])=>[clean(e),h]);
-const bare=w=>clean(w).replace(/^(to|a|an|the) /,"").replace(/ \(.*\)$/,"");   // afraid, competition...
+/* ניווט */
+const V=['learn','years','century','events','cards','practice','quiz'];
+function route(first){let h=location.hash.slice(1),v=V.includes(h)?h:'learn';V.forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current'));
+ if(/^t\d$/.test(h))$(h).scrollIntoView();else if(first!==true)scrollTo(0,0)}
+addEventListener('hashchange',route);
 
-/* ================= מחולל שאלות אוצר מילים ================= */
-function pickWords(list,n,dir){const m=loadW();const un=shuffle(list.filter(w=>!m[dir+":"+clean(w[0])])),dn=shuffle(list.filter(w=>m[dir+":"+clean(w[0])]));return [...un,...dn].slice(0,n);}
-function genEnHe(list,n){return pickWords(list,n,"eh").map(([e,h])=>{const E=clean(e);const wrong=sample(list.filter(x=>x[0]!==e&&x[1]!==h),3).map(x=>x[1]);
-  return {t:"mc",q:`מה הפירוש של ${en(`<span class="big">${esc(E)}</span>`)}? ${spk(E)}`,o:[h,...wrong],ans:`${E} = ${h}`,mkey:"eh:"+E};});}
-function genHeEn(list,n){return pickWords(list,n,"he").map(([e,h])=>{const E=clean(e);const wrong=sample(list.filter(x=>x[0]!==e&&x[1]!==h),3).map(x=>clean(x[0]));
-  return {t:"mc",q:`איך אומרים באנגלית: <span class="big">${esc(h)}</span>?`,o:[E,...wrong],enOpts:true,ans:`${h} = ${E}`,mkey:"he:"+E};});}
-const mcEn=(q,o,ex)=>({t:"mc",q:en(esc(q)),o,enOpts:true,ex,ans:q.replace(/_{3}/,o[0])});
+/* ציר הספירות */
+const MIN=-3760,MAX=2030,pc=v=>(v-MIN)/(MAX-MIN)*100,NOW=new Date().getFullYear(),HNOW=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-hebrew',{year:'numeric'}).format(new Date()).match(/\d{4}/)[0]}catch{return NOW+3760}})()+' עכשיו';
+const TR=[['הספירה היהודית',MIN,'מבריאת העולם','var(--mid)'],['הספירה הנוצרית',0,'מהולדת ישו','var(--new)'],['הספירה המוסלמית',622,'מהגירת מוחמד','var(--old)']];
+$('tr').innerHTML=TR.map((t,i)=>`<div class="r"><div class="l"><b>${t[0]}</b><output id="o${i}" for="yr"></output></div><div class="bar"><i style="inset-inline-start:${pc(t[1])}%;background:${t[3]}">${i?'':t[2]}</i>${i?`<span style="width:${pc(t[1])}%">${t[2]}</span>`:''}<s></s></div></div>`).join('');
+const JB=[[-3760,'תחילת הספירה היהודית'],[-586,'586 לפנה״ס'],[1,'הולדת ישו'],[622,'הגירת מוחמד'],[1492,'גילוי אמריקה'],[2000,'2000'],[NOW,'השנה']];
+$('yBtns').innerHTML=JB.map(b=>`<button data-y="${b[0]}">${b[1]}</button>`).join('');
+$('yBtns').onclick=e=>{const y=e.target.dataset.y;if(y){$('yr').value=y;years()}};
+function years(){const v=+$('yr').value||1,j=jewish(v),m=muslim(v);$('yBig').textContent='שנת '+ERA(v);$('yPer').textContent=PN[period(v)]+', המאה ה־'+century(v)+(v<0?' לפנה״ס':'');
+ $('o0').textContent=v===NOW?HNOW:j;$('o1').textContent=ERA(v);$('o2').textContent=m?m+' בערך':'עוד לא התחילה';
+ document.querySelectorAll('#tr s').forEach(s=>s.style.insetInlineStart=pc(v)+'%');
+ $('yNote').innerHTML=v<0?`<b>לפני הספירה:</b> עד הולדת ישו נשארו בערך ${-v} שנים. ככל שמתקרבים אליה, המספר קטן.`:v<622?`<b>אחרי הולדת ישו:</b> ${v} ועוד 3760 הם ${j} בספירה היהודית. עד הגירת מוחמד נשארו ${622-v} שנים.`:`<b>כך מחשבים:</b> ${v} ועוד 3760 הם ${j}, ומראש השנה מתחלפת השנה היהודית ל־${j+1}. השנה המוסלמית הולכת לפי הירח וקצרה בכ־11 ימים, ולכן המספר המוסלמי מקורב.`}
+$('yr').oninput=years;$('yr').value=NOW;years();
+/* התאמה */
+const MT=[['הספירה היהודית','בריאת העולם'],['הספירה הנוצרית','הולדת ישו'],['הספירה המוסלמית','הגירת מוחמד ממכה למדינה']];let mr,ms,md,mm;
+function matchNew(){mr=shuffle([0,1,2]);ms=null;md=[];mm='';matchDraw()}
+function matchDraw(){$('match').innerHTML=`<div class="opt">${MT.map((m,i)=>`<button data-a="${i}" ${md.includes(i)?'disabled':''} aria-pressed="${ms===i}">${m[0]}</button>`).join('')}</div><div class="opt">${mr.map(i=>`<button data-b="${i}" ${md.includes(i)?'disabled':''}>${MT[i][1]}</button>`).join('')}</div><div aria-live="polite">${mm}</div>${md.length===3?'<button data-n>שוב</button>':''}`}
+$('match').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('n'in d)return matchNew();if(d.a)ms=+d.a;else if(ms===null)mm='<p>קודם בוחרים ספירה בשורה העליונה.</p>';else{const b=+d.b;if(b===ms){md.push(b);mm=fb(1,`${MT[b][0]} מתחילה באירוע: ${MT[b][1]}.`);ms=null}else mm=fb(0,`${MT[b][1]} היא נקודת המוצא של ${MT[b][0]}. נסו שוב.`)}matchDraw()};
+function fb(ok,t){return`<div class="fb ${ok?'y':'n'}"><p><b>${ok?'נכון!':'לא נכון.'}</b> ${t}</p></div>`}
+matchNew();
 
-/* משפטי השלמה */
-const S12=[
- mcEn("My little sister is ___ of big dogs.",["afraid","glad","famous","popular"]),
- mcEn("I'm ___ you can come to my party!",["glad","afraid","still","clever"]),
- mcEn("Japan is made of many ___s.",["island","mountain","team","reason"]),
- mcEn("More than 126 ___ people live in Japan.",["million","several","about","still"]),
- mcEn("Let's ___ a pizza for dinner.",["order","hit","leave","return"]),
- mcEn("Pizza is very ___. Everybody loves it.",["popular","afraid","clever","still"]),
- mcEn("Our basketball ___ won the game!",["team","reason","nature","island"]),
- mcEn("Monkeys are ___ animals. They can learn new things.",["clever","afraid","still","several"]),
- mcEn("Mount Fuji is a ___ mountain in Japan.",["famous","afraid","glad","several"]),
- mcEn("Tell me the ___. Why are you late?",["reason","team","nature","island"]),
- mcEn("It's 8:00 and you're ___ in bed!",["still","about","several","anything"]),
- mcEn("We ___ home at 7:30 every morning.",["leave","order","pick","hit"]),
- mcEn("There are about one hundred ___ snow monkeys in Japan.",["thousand","million","several","about"]),
- mcEn("Snow monkeys can live in ___.",["the cold","the reason","the team","anything"]),
- mcEn("Yesterday I ___ a snow monkey at the zoo.",["saw","return","leave","decide"]),
- mcEn("I'm not hungry. I don't want ___.",["anything","several","million","about"]),
-];
-const S22=[
- mcEn("Please be ___ – the floor is wet!",["careful","dirty","fat","busy"]),
- mcEn("Wash your hands. They are ___!",["dirty","clean","quiet","strong"]),
- mcEn("The library is very ___. Nobody talks.",["quiet","funny","busy","strong"]),
- mcEn("A cheetah is very ___. It runs fast.",["quick","thin","dirty","sad"]),
- mcEn("This book is very ___. I want to read it again.",["interesting","dirty","fat","quiet"]),
- mcEn("My dad is very ___. He can carry the heavy box.",["strong","thin","quiet","sad"]),
- mcEn("Mom can't talk now. She is ___.",["busy","clean","quick","funny"]),
- mcEn("The new park is so ___ – full of flowers!",["beautiful","dirty","busy","sad"]),
- {t:"mc",q:`מה ההפך של ${en("<b>clean</b>")}?`,o:["dirty","quiet","busy","nice"],enOpts:true},
- {t:"mc",q:`מה ההפך של ${en("<b>fat</b>")}?`,o:["thin","strong","big","quick"],enOpts:true},
- {t:"mc",q:`מה ההפך של ${en("<b>happy</b>")}?`,o:["sad","funny","glad","friendly"],enOpts:true},
- {t:"mc",q:`מה ההפך של ${en("<b>quiet</b>")}?`,o:["noisy","quick","clean","careful"],enOpts:true},
-];
-const S34=[
- mcEn("Our class won the singing ___!",["competition","pocket","message","model"]),
- mcEn("I don't like tea. Can I have juice ___?",["instead","only","against","so"]),
- mcEn("This cake is very ___. Can I have more?",["tasty","against","perfect","only"]),
- mcEn("You got 100 on the test! It's ___!",["perfect","tasty","against","instead"]),
- mcEn("My brother likes to ___ stamps from all over the world.",["collect","mean","could","join"]),
- mcEn("I sent you a ___ on WhatsApp.",["message","pocket","competition","soap"]),
- mcEn("He keeps his phone in his ___.",["pocket","message","project","dream"]),
- mcEn("Our team played ___ the best team in the city.",["against","instead","only","so"]),
- mcEn("I have ___ one brother – no sisters.",["only","so","against","instead"]),
- mcEn("He talks on the phone ___ – day and night!",["all the time","instead","against","only"]),
- mcEn("When I was five, I ___ swim.",["could","mean","collect","join"]),
- mcEn("It was raining, ___ we stayed at home.",["so","instead","against","only"]),
- mcEn("What does this word ___?",["mean","collect","could","order"]),
-];
-const S54=[
- mcEn("I don't like to be ___. I like to be with friends.",["alone","online","most","while"]),
- mcEn("___ of the kids in my class have a phone.",["Most","Alone","While","Each"]),
- mcEn("You can buy this book ___ – on the internet.",["online","alone","instead","while"]),
- mcEn("Please ___ me to call Grandma tonight.",["remind","join","grow up","collect"]),
- mcEn("Wash your hands with ___ and water.",["soap","pocket","piece","dream"]),
- mcEn("I listen to music ___ I do my homework.",["while","most","alone","except for"]),
- mcEn("Everybody came to the party ___ Dan. He was sick.",["except for","all sorts of","while","instead"]),
- mcEn("When I ___, I want to be a doctor.",["grow up","pick up","join","remind"]),
- mcEn("Do you want to ___ our football team?",["join","remind","grow up","imagine"]),
- mcEn("There are ___ animals in the zoo: lions, monkeys, birds...",["all sorts of","except for","most","while"]),
- mcEn("Mom ___ me ___ from school every day at 2:00.",["picks … up","grows … up","joins … in","reminds … of"]),
- mcEn("Let's go for a ___ in the park.",["walk","job","soap","reading"]),
- mcEn("My sister's ___ is in a bank. She works there.",["job","walk","soap","reading"]),
-];
-const S62=[
- mcEn("An elephant is ___. It's very, very big!",["huge","each","during","spare"]),
- mcEn("I fell asleep ___ the movie.",["during","each","huge","as"]),
- mcEn("___ student has a book.",["Each","During","Huge","Very much"]),
- mcEn("What ___ are your shoes? – 36.",["size","dream","piece","model"]),
- mcEn("We are doing a science ___ about the sun.",["project","helicopter","pocket","piece"]),
- mcEn("A ___ can fly up and down, but it has no wings.",["helicopter","model","police officer","project"]),
- mcEn("Can I have a ___ of cake, please?",["piece","size","dream","walk"]),
- mcEn("The ___ helped the old woman cross the street.",["police officer","helicopter","model","project"]),
- mcEn("In my ___ time I play football.",["spare","huge","each","only"]),
- mcEn("I love you ___!",["very much","each","during","huge"]),
- mcEn("My brother is ___ tall ___ my dad.",["as … as","so … so","very … much","each … each"]),
- mcEn("___ you can fly like a bird!",["Imagine","Remind","Collect","Join"]),
- mcEn("Last night I had a strange ___.",["dream","size","piece","pocket"]),
- mcEn("He built a ___ of a ship with 500 pieces.",["model","size","walk","soap"]),
-];
+/* מאות */
+function how(y){const a=Math.abs(y),c=century(y),m=millen(y),E=y<0?' לפנה״ס':'',f=Math.floor(a/100),g=Math.floor(a/1000);
+ return`<p><b>מאה:</b> ${a%100?`נשאר ${f}, ועוד 1 הם ${c}`:`נשאר ${f}. שנה עגולה, לא מוסיפים 1`}. <b>המאה ה־${c}${E}</b>.</p><p><b>אלף:</b> ${a%1000?`נשאר ${g}, ועוד 1 הם ${m}`:`נשאר ${g}. שנה עגולה, לא מוסיפים 1`}. <b>האלף ${MIL[m]}${E}</b>.</p>`}
+function calc(){const a=Math.floor(+$('cY').value);if(!(a>=1&&a<=4000)){$('cD').textContent='';$('cR').textContent='כתבו שנה בין 1 ל־4000.';return}
+ const y=a*+$('cE').value,s=String(a);$('cD').innerHTML=s.slice(0,-2)+`<span>${s.slice(-2)}</span>`;$('cR').innerHTML=how(y)+`<p class="soft">המאה הזאת: השנים ${(century(y)-1)*100+1} עד ${century(y)*100}${y<0?' לפנה״ס':''}</p>`}
+$('cY').oninput=$('cE').onchange=calc;calc();
+const rnd=n=>1+Math.floor(Math.random()*n);
+/* שליש מהשנים עגולות, שליש לפני הספירה */
+function rndY(){const y=Math.random()<.35?rnd(20)*100:rnd(2100);return Math.random()<.35?-Math.min(y,2000):y}
+let D={ok:0,n:0};
+function drill(){const near=c=>{const s=new Set([c,c+1]);for(const x of shuffle([c-1,c+1,c+2,c-2,c+3]))if(x>0&&s.size<4)s.add(x);return shuffle([...s])};
+ const y=rndY();
+ D.y=y;D.a=D.b=null;D.co=near(century(y));D.mo=[1,2,3];drillDraw()}
+function drillDraw(){const{y,a,b}=D,c=century(y),m=millen(y),E=y<0?' לפנה״ס':'';$('dS').textContent=D.n?`${D.ok} נכונות מתוך ${D.n}`:'בוחרים מאה ואלף לשנה שמופיעה כאן.';
+ const btn=(k,x,sel,cor,t)=>`<button data-${k}="${x}" ${sel!==null?'disabled':''} style="${sel!==null&&x===cor?'background:var(--okbg);border-color:var(--ok);color:var(--ink)':sel===x?'background:var(--nobg);border-color:var(--no);color:var(--ink)':''}">${t}</button>`;
+ $('dr').innerHTML=`<p class="big" style="margin-bottom:14px">${ERA(y)}</p><b>באיזו מאה?</b><div class="opt">${D.co.map(x=>btn('c',x,a,c,'המאה ה־'+x+E)).join('')}</div><b>באיזה אלף?</b><div class="opt">${D.mo.map(x=>btn('m',x,b,m,'האלף '+MIL[x]+E)).join('')}</div><div aria-live="polite">${a!==null&&b!==null?`<div class="fb ${a===c&&b===m?'y':'n'}"><p><b>${a===c&&b===m?'נכון!':'לא נכון.'}</b></p>${how(y)}</div>`:''}</div><button class="go" data-n>${a!==null&&b!==null?'שנה נוספת':'דלגו לשנה אחרת'}</button>`}
+$('dr').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('n'in d)return drill();if(d.c){D.a=+d.c;D.n++;D.ok+=D.a===century(D.y)}else{D.b=+d.m;D.n++;D.ok+=D.b===millen(D.y)}drillDraw()};
+drill();
 
-/* ================= איות – 30 המילים המודגשות ================= */
-const MIS={afraid:["afriad","afraed","afrade"],leave:["leev","laeve","leve"],team:["teem","taem","tem"],about:["abaut","abowt","abuot"],famous:["famus","famos","faimous"],
- reason:["reeson","raeson","reasen"],thousand:["thausand","thousend","tousand"],beautiful:["beutiful","beautifull","beatiful"],careful:["carefull","carful","caerful"],
- clean:["cleen","clen","claen"],dirty:["durty","dirtey","derty"],interesting:["intresting","interisting","intersting"],quiet:["quite","qiuet","queit"],quick:["qwick","quik","kwick"],
- strong:["strang","stronge","srtong"],competition:["compitition","competision","competetion"],instead:["insted","instaed","instid"],perfect:["perfeckt","purfect","perfekt"],
- tasty:["tastey","taisty","tastie"],alone:["alon","allone","aloan"],most:["moast","mosst","moste"],online:["onlain","onlin","onnline"],remind:["remaind","rimind","remined"],
- soap:["sope","soop","saop"],while:["wile","whiel","whyle"],during:["doring","durring","juring"],each:["eech","eatch","aech"],huge:["hudge","huje","hiuge"],
- project:["progect","projekt","prodject"],size:["sise","saiz","syze"]};
-const TIP={afraid:"ai באמצע – כמו rain",leave:"ea = \"אי\" ארוך, ובסוף e שקטה",team:"ea = \"אי\" ארוך",about:"ou = \"אאו\" – כמו out",famous:"ous בסוף – כמו in dangerous",
- reason:"ea = \"אי\" ארוך",thousand:"ou בהתחלה (thou) – כמו house",beautiful:"beau = \"ביו\": b-e-a-u, ו-ful בסוף עם l אחת",careful:"care + ful – l אחת בלבד!",
- clean:"ea = \"אי\" ארוך",dirty:"ir = \"אר\" – כמו bird, girl",interesting:"inter + est + ing – אל תדלגו על e",quiet:"qu-i-e-t (שקט). לא quite (די, למדי)!",
- quick:"qu בהתחלה ו-ck בסוף",strong:"str + ong",competition:"com-pe-ti-tion – tion בסוף נשמע \"שן\"",instead:"in + stead – ea נשמע \"אֶ\"",perfect:"per + fect",
- tasty:"taste בלי e + y",alone:"a + lone – e שקטה בסוף",most:"m-o-s-t, בלי a",online:"on + line – שתי מילים מוכרות!",remind:"re + mind (מוח) – \"להחזיר למוח\"",
- soap:"oa = \"או\" – כמו boat",while:"wh בהתחלה, ו-e שקטה בסוף",during:"dur + ing – r אחת",each:"ea + ch",huge:"h-u-g-e – e שקטה בסוף (בלי e זה hug = חיבוק!)",
- project:"pro + ject – j ולא g",size:"z ולא s! ו-e שקטה בסוף"};
-const SPELL_HE=Object.fromEntries(STAR.map(([e,h])=>[bare(e),h]));
-const SPELL_WORDS=Object.keys(MIS);
-function spellMC(w){w=w||pick(SPELL_WORDS);return {t:"mc",q:`איזו מילה כתובה נכון? <b>${SPELL_HE[w]}</b> ${spk(w)}`,o:[w,...MIS[w]],enOpts:true,ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
-function maskWord(w){const idx=[...w].map((c,i)=>i).filter(i=>i>0);const vow=idx.filter(i=>"aeiou".includes(w[i]));const n=Math.min(w.length>6?3:2,idx.length);
-  const hide=new Set(sample(vow.length>=n?vow:idx,n));return [...w].map((c,i)=>hide.has(i)?"_":c).join(" ");}
-function spellFill(w){w=w||pick(SPELL_WORDS);return {t:"type",q:`השלימו את האותיות החסרות וכתבו את כל המילה: <b>${SPELL_HE[w]}</b>`,mask:maskWord(w),a:[w],ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
-function spellDict(w){w=w||pick(SPELL_WORDS);return {t:"type",dict:w,q:`הכתבה: הקשיבו וכתבו את המילה <span style="color:var(--muted);font-size:16px">(רמז: ${SPELL_HE[w]})</span>`,a:[w],ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
-const SPELL_SENT=[["The elephant is ___ (ענק).","huge"],["Be ___ (זהיר) when you cross the street.","careful"],["Our class won the ___ (תחרות)!","competition"],["The soup is very ___ (טעימה).","tasty"],
- ["I don't like to be ___ (לבד).","alone"],["Please ___ (תזכיר) me to buy milk.","remind"],["Wash your hands with ___ (סבון).","soap"],["I fell asleep ___ (במהלך) the movie.","during"],
- ["___ (כל) student has a book.","Each"],["What ___ (מידה) are your shoes?","size"],["My little brother is ___ (מפחד) of the dark.","afraid"],["Tom Cruise is a ___ (מפורסם) actor.","famous"],
- ["The library is ___ (שקט).","quiet"],["Your room is ___ (מלוכלך)! Clean it!","dirty"],["Can I have juice ___ (במקום) tea?","instead"],["You got 100 – it's ___ (מושלם)!","perfect"],
- ["___ (רוב) kids like pizza.","Most"],["I listen to music ___ (בזמן ש) I study.","while"],["I buy books ___ (ברשת).","online"],["There were about a ___ (אלף) people at the concert.","thousand"],
- ["We are doing a science ___ (פרויקט).","project"],["What a ___ (יפה) flower!","beautiful"],["What's the ___ (סיבה)? Why are you sad?","reason"],["The cheetah is very ___ (מהיר).","quick"],
- ["Our ___ (קבוצה) won the game.","team"],["We ___ (יוצאים) home at 7:30.","leave"],["It's ___ (בערך) 5 km from here.","about"],["My dad is very ___ (חזק).","strong"],
- ["This book is very ___ (מעניין).","interesting"],["Wash the dishes. They must be ___ (נקיים).","clean"]];
-function spellSent(){const [s,w]=pick(SPELL_SENT);return {t:"type",q:`השלימו במילה החסרה:<br>${en("<b>"+esc(s)+"</b>")}`,a:[w],ex:"💡 "+TIP[w.toLowerCase()],ans:s.replace(/___ \(.*?\)/,w),skey:w.toLowerCase(),ci:true};}
+/* טווחים */
+let R;const ORD=(k,n,E)=>k?'האלף '+MIL[n]+E:'המאה ה־'+n+E;
+function rgNew(){const k=+(Math.random()<.3),b=Math.random()<.35;R={k,n:k?rnd(b?2:3):rnd(b?20:21),b,x:'',y:'',d:0};rgDraw()}
+function rgDraw(){const u=R.k?1000:100,lo=(R.n-1)*u+1,hi=R.n*u,E=R.b?' לפנה״ס':'',v=[+R.x,+R.y].sort((a,b)=>a-b),ok=v[0]===lo&&v[1]===hi;
+ $('rg').innerHTML=`<p class="big" style="margin-bottom:12px">${ORD(R.k,R.n,E)}</p><div class="row"><label>בין <input type="number" id="rX" inputmode="numeric" value="${R.x}" ${R.d?'disabled':''}></label><label>ל־ <input type="number" id="rY" inputmode="numeric" value="${R.y}" ${R.d?'disabled':''}></label></div><div aria-live="polite">${R.d===1?fb(ok,ok?`${lo} עד ${hi}${E}.`:`${v[0]===lo-1&&v[1]===hi-1?'כמעט! צריך להוסיף 1 לשני המספרים. ':''}${ORD(R.k,R.n,E)}: <b>${lo} עד ${hi}${E}</b>. מתחילים בשנה שמסתיימת ב־1 וגומרים בשנה עגולה.`):R.w?'<p>כותבים מספר בשני המקומות.</p>':''}</div><br><button class="go" ${R.d?'data-n':'data-k'}>${R.d?'טווח נוסף':'בדיקה'}</button>`}
+$('rg').oninput=e=>{R[e.target.id==='rX'?'x':'y']=e.target.value.replace(/\D/g,'')};
+$('rg').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('n'in d)return rgNew();R.w=!R.x||!R.y;R.d=R.w?0:1;rgDraw()};
+rgNew();
+/* נכון או לא נכון */
+let F;function tfNew(){const y=rndY(),k=+(Math.random()<.35),c=k?millen(y):century(y),t=Math.random()<.5,w=k&&c===3?2:c+1;F={y,k,c,s:t?c:y%100||c===1||k?w:shuffle([c+1,c-1])[0],a:null,f:null};F.o=shuffle([...new Set([c,F.s,c+1,c-1,c+2])].filter(n=>n>0).slice(0,3));tfDraw()}
+function tfDraw(){const{y,k,c}=F,E=y<0?' לפנה״ס':'',T0=F.s===c,In=n=>k?'באלף '+MIL[n]+E:'במאה ה־'+n+E,fix=F.a===0&&!T0,end=F.a!==null&&(!fix||F.f!==null);
+ $('tf').innerHTML=`<p class="big" style="font-size:26px;margin-bottom:14px">${ERA(y).replace(/^/,'שנת ')} נמצאת ${In(F.s)}.</p><div class="row">${[[1,'נכון'],[0,'לא נכון']].map(([v,t])=>`<button data-a="${v}" ${F.a!==null?'disabled':''} aria-pressed="${F.a===v}">${t}</button>`).join('')}</div><div aria-live="polite">${fix&&!end?`<p style="margin-top:14px"><b>יפה, המשפט לא נכון.</b> איפה היא כן נמצאת?</p><div class="row">${F.o.filter(n=>n!==F.s).map(n=>`<button data-f="${n}">${In(n)}</button>`).join('')}</div>`:''}${end?(()=>{const ok=fix?F.f===c:F.a===1&&T0;return`<div class="fb ${ok?'y':'n'}"><p><b>${ok?'נכון!':'לא נכון.'}</b> ${T0?'המשפט נכון.':`התיקון: שנת ${ERA(y)} נמצאת ${In(c)}.`}</p>${how(y)}</div><button class="go" data-n>משפט נוסף</button>`})():''}</div>`}
+$('tf').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('n'in d)return tfNew();if(d.a)F.a=+d.a;if(d.f)F.f=+d.f;tfDraw()};
+tfNew();
 
-/* ================= הבנת הנקרא ================= */
-const TEXT1={title:"The Great Cookie Competition",paras:[
- ["Every year, the school in Kfar Saba has a baking competition.","This year, twenty kids joined the competition.","Each kid had two hours to bake something tasty."],
- ["Noa Levi, 12, made chocolate cookies.","\"My grandmother taught me,\" she said.","\"She reminds me all the time to be careful with the oven.\"","Instead of sugar, Noa used honey.","The judges said her cookies were perfect."],
- ["Tom, 11, wanted to make a huge cake, but during the competition his cake fell on the floor!","He was sad, but he didn't leave.","He decided to make small cupcakes instead.","\"They were not beautiful, but they were very tasty,\" he said, and laughed."],
- ["At the end, Noa won first prize: a big box of baking things.","Tom won a prize for \"the best team player\" because he helped other kids while he was baking."],
- ["\"Next year I want to win,\" Tom said.","\"I'm not afraid to try again!\""]]};
-const TEXT2={title:"Email: My New Project",paras:[
- ["Dear Grandpa,"],
- ["How are you?","I'm writing to tell you about my new project.","I'm building a model helicopter!","It's a police helicopter, blue and white, just like the one we saw at the air show."],
- ["The model has 250 pieces.","Some pieces are very small – only the size of a grain of rice (גרגר אורז)!","I work on it during my spare time, after my homework.","It's not easy, but I love it very much."],
- ["Dad helps me sometimes, but most of the time I work alone.","When I can't find a piece, my little sister helps me look for it.","She is very clever!"],
- ["When the helicopter is ready, it will be about as big as a shoebox.","I want to put it on the shelf in my room."],
- ["I can imagine myself flying a real helicopter one day.","Maybe I'll be a police officer, or a pilot.","It's my dream!"],
- ["Love,","Daniel"]]};
-const TEXT3={title:"KIDS AT WORK",paras:[
- ["Most kids get pocket money from their parents.","But some kids earn (מרוויחים) their own money.","Here are two of them."],
- {sec:"Maya, 12, from Haifa"},
- ["Maya makes soap.","She collects flowers from her garden and puts them in the soap.","\"Each soap has a different smell,\" she says.","Maya sells all sorts of soaps online and at the market on Fridays.","\"I'm saving money for a new computer,\" she explains."],
- {sec:"Ben, 13, from Tel Aviv"},
- ["Ben has a job too: he walks dogs.","Every afternoon, he picks up three dogs from his neighbors and takes them for a long walk in the park.","\"I love animals, so it's the perfect job for me,\" he says.","On rainy days, Ben doesn't go alone – his older brother joins him.","While he walks, Ben listens to music."],
- {sec:"Is it a good idea?"},
- ["Some parents are against it.","\"Kids need time to play and to read, not to work,\" says one mother.","But Maya and Ben say their jobs are fun.","\"And I learn a lot,\" says Maya.","\"When I grow up, I want to have a big soap company!\""]]};
-const R1=[
- {t:"tfpick",s:"Twenty kids joined the competition.",a:true,pick:["This year, twenty kids joined the competition."]},
- mcEn("How long did each kid have to bake?",["two hours","one hour","all day","twenty minutes"]),
- {t:"tfpick",s:"Noa used sugar in her cookies.",a:false,pick:["Instead of sugar, Noa used honey."]},
- {t:"open",q:"Who taught Noa to bake?",keys:["grandmother|grandma"],model:"Her grandmother taught her."},
- mcEn("What happened to Tom's cake?",["It fell on the floor.","It was perfect.","It won first prize.","Noa ate it."]),
- {t:"tfpick",s:"Tom left the competition.",a:false,pick:["He was sad, but he didn't leave."]},
- {t:"open",q:"What did Tom make instead of the cake?",keys:["cupcake"],model:"He made small cupcakes."},
- {t:"open",q:"Why did Tom win a prize?",keys:["help"],model:"Because he helped other kids while he was baking."},
- {t:"mc",q:`מה פירוש המילה ${en("<b>perfect</b>")} במשפט ${en("The judges said her cookies were perfect.")}?`,o:["מושלם","טעים","גדול","מצחיק"]},
- mcEn("What can we learn about Tom?",["He doesn't give up.","He is afraid of competitions.","He doesn't like cakes.","He is angry with Noa."]),
-];
-const R2=[
- mcEn("Who is Daniel writing to?",["his grandpa","his dad","his sister","a police officer"]),
- mcEn("What is Daniel's new project?",["a model police helicopter","a real helicopter","a shoebox","a school project about pilots"]),
- {t:"tfpick",s:"The model has 250 pieces.",a:true,pick:["The model has 250 pieces."]},
- {t:"tfpick",s:"Daniel works on the model in the morning, before school.",a:false,pick:["I work on it during my spare time, after my homework."]},
- {t:"tfpick",s:"Dad helps Daniel all the time.",a:false,pick:["Dad helps me sometimes, but most of the time I work alone."]},
- {t:"open",q:"How does Daniel's sister help him?",keys:["look|find|search"],model:"She helps him look for pieces when he can't find them."},
- {t:"open",q:"Where will Daniel put the helicopter?",keys:["shelf"],model:"He will put it on the shelf in his room."},
- mcEn("How big will the model be?",["about as big as a shoebox","as big as a real helicopter","as small as a grain of rice","as big as his room"]),
- {t:"open",q:"What is Daniel's dream?",keys:["fly|pilot|police"],model:"His dream is to fly a real helicopter – to be a pilot or a police officer."},
- {t:"mc",q:`מה פירוש ${en("<b>spare time</b>")} בטקסט?`,o:["זמן פנוי","שעורי בית","זמן קשה","בוקר"]},
-];
-const R3=[
- mcEn("Where does Maya sell her soap?",["online and at the market","only at school","only to her family","in a big shop in Tel Aviv"]),
- {t:"open",q:"What does Maya put in her soap?",keys:["flower"],model:"She puts flowers from her garden in the soap."},
- {t:"open",q:"Why is Maya saving money?",keys:["computer"],model:"She is saving money for a new computer."},
- {t:"tfpick",s:"Ben walks five dogs every afternoon.",a:false,pick:["Every afternoon, he picks up three dogs from his neighbors and takes them for a long walk in the park."]},
- {t:"open",q:"Why is walking dogs the perfect job for Ben?",keys:["love|animal"],model:"Because he loves animals."},
- {t:"tfpick",s:"Ben's brother joins him on rainy days.",a:true,pick:["On rainy days, Ben doesn't go alone – his older brother joins him."]},
- mcEn("What does Ben do while he walks?",["He listens to music.","He reads a book.","He makes soap.","He talks on the phone."]),
- {t:"open",q:"Why are some parents against kids working?",keys:["play|read|time"],model:"Because kids need time to play and to read, not to work."},
- {t:"tfpick",s:"All parents think it's a good idea for kids to work.",a:false,pick:["Some parents are against it."]},
- mcEn("What does Maya want to do when she grows up?",["have a big soap company","walk dogs","be a teacher","sell computers"]),
- {t:"mc",q:`מה פירוש המילה ${en("<b>Most</b>")} במשפט ${en("Most kids get pocket money.")}?`,o:["רוב","כל","מעט","אף אחד"]},
-];
+/* אירועים */
+const A0=-2000,A1=2000,TOL=150,SHEET=[70,1948,-538,1450,1492],ap=v=>(v-A0)/(A1-A0)*100,ET=['מניחים על הציר','מסדרים לפי הסדר','ממיינים לתקופות'];let et=0,E={};
+const axis=(marks='')=>`<div class="ax"><div class="b">${[[A0,476],[476,1492],[1492,A1]].map((p,i)=>`<span style="width:${ap(p[1])-ap(p[0])}%;background:${CN[i]}"><span class="lg">${PN[i]}</span><span class="sm">${['העת העתיקה','ביניים','חדשה'][i]}</span></span>`).join('')}</div>${[-1500,-1000,-500,0,500,1000,1500].map(v=>`<i style="inset-inline-start:${ap(v)}%${v?'':';width:5px;height:20px;top:40px'}"></i>`).join('')}${[[-2000,'2000 לפנה״ס'],[-1000,'1000 לפנה״ס'],[0,'0'],[1000,'1000 לספירה'],[2000,'2000 לספירה']].map(([v,t],i)=>`<em class="${v%2000?'z':''}" style="inset-inline-start:${ap(v)}%;${i===0?'transform:none':i===4?'transform:translateX(100%)':''}">${t}</em>`).join('')}${marks}</div>`;
+const mark=(v,c='')=>`<u class="${c}" style="inset-inline-start:${ap(v)}%"></u>`;
+function tabs(){$('eTabs').innerHTML=ET.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===et}">${t}</button>`).join('')}
+$('eTabs').onclick=e=>{if(e.target.dataset.i){et=+e.target.dataset.i;evNew()}};
+function evNew(){tabs();if(et===0)E={q:[...shuffle(EVENTS.filter(x=>SHEET.includes(x[0]))),...shuffle([[160,'שנת 160'],[1090,'שנת 1090'],...EVENTS.filter(x=>!SHEET.includes(x[0]))])],i:0,ok:0,v:-1300,d:0};
+ if(et===1){let p;do p=shuffle(EVENTS).slice(0,6);while(p.filter(x=>x[0]<0).length<2);E={p,s:Array(6).fill(null),sel:null,d:0}}
+ if(et===2)E={q:shuffle(EVENTS.filter(x=>x[0]!==476&&x[0]!==1492)),i:0,ok:0,a:null};evDraw()}
+function evDraw(){const x=$('ev'),done=E.q&&E.i>=E.q.length;
+ if(done){x.innerHTML=`<h3>סיימתם</h3><p class="big">${E.ok} מתוך ${E.q.length}</p><br><button class="go" data-r>סיבוב נוסף</button>`;return}
+ if(et===0){const[y,n]=E.q[E.i],hit=Math.abs(E.v-y)<=TOL;x.innerHTML=`<p class="soft">${E.i+1} מתוך ${E.q.length}. גוררים את העיגול למקום המתאים. לפני הספירה מימין ל־0, לספירה משמאל.</p><h3>${/^שנת/.test(n)?ERA(y):n+', '+ERA(y)}</h3>${axis(`<u id="mk" style="inset-inline-start:${ap(E.v)}%"></u>`+(E.d?mark(y,'t'):''))}<input type="range" id="ex" min="${A0}" max="${A1}" step="10" value="${E.v}" ${E.d?'disabled':''} aria-label="מיקום על הציר"><div aria-live="polite">${E.d?fb(hit,(hit?'':(E.v<0)!==(y<0)?`שימו לב לצד: ${y<0?'לפנה״ס נמצא מימין ל־0':'לספירה נמצא משמאל ל־0'}. הקו הירוק מראה את המקום. `:`בחרתם בערך ${ERA(E.v||1)}. הקו הירוק מראה את המקום. `)+`${ERA(y)} היא ב${PN[period(y)].replace(/^העת/,'עת')}${y<0?', לפני הולדת ישו ולכן מימין לה':''}.`):''}</div><button class="go" ${E.d?'data-x':'data-k'}>${E.d?'הבא':'בדיקה'}</button>`;
+  const r=$('ex');r.oninput=()=>{E.v=+r.value;$('mk').style.insetInlineStart=ap(E.v)+'%'}}
+ if(et===1){const left=E.p.filter(p=>!E.s.includes(p)),right=[...E.p].sort((a,b)=>a[0]-b[0]),all=!left.length;
+  x.innerHTML=`<p>לוחצים על אירוע ואז על המקום שלו, מהקדום ביותר למאוחר ביותר. לחיצה על אירוע ששובץ מחזירה אותו.</p><div class="two"><div><h3>אירועים</h3><ul class="sl">${left.map(p=>`<li><button data-p="${E.p.indexOf(p)}" aria-pressed="${E.sel===p}"><span>${p[1]}</span><span>${ERA(p[0])}</span></button></li>`).join('')||'<li>כל האירועים שובצו.</li>'}</ul></div><div><h3>הציר</h3><ol class="sl">${E.s.map((p,i)=>`<li><button data-s="${i}" ${E.d?'disabled':''} class="${p?(E.d?(p===right[i]?'y':'n'):''):'e'}" style="color:var(--ink)"><span>${p?p[1]:i===0?'הקדום ביותר':i===5?'המאוחר ביותר':'מקום '+(i+1)}</span><span>${p?ERA(p[0]):''}</span></button></li>`).join('')}</ol></div></div><div aria-live="polite">${E.d?(right.every((p,i)=>p===E.s[i])?fb(1,'כל האירועים בסדר הנכון.'):fb(0,'הסדר הנכון: '+right.map(p=>`${p[1]} (${ERA(p[0])})`).join(' ← ')+'. זכרו: לפני הספירה המספר הגדול הוא הקדום.')):''}</div><br><button class="go" ${E.d?'data-r':'data-k'} ${all?'':'disabled style="opacity:.5"'}>${E.d?'אירועים חדשים':'בדיקה'}</button>`}
+ if(et===2){const[y,n]=E.q[E.i],c=period(y);x.innerHTML=`<p class="soft">${E.i+1} מתוך ${E.q.length}. לאיזו תקופה שייך האירוע?</p><h3>${n}, ${ERA(y)}</h3><div class="opt">${PN.map((t,i)=>`<button data-t="${i}" ${E.a!==null?'disabled':''} style="background:${CN[i]};color:#fff;border-color:${CN[i]};min-height:64px;${E.a!==null&&i!==c?'opacity:.35':''}">${t}</button>`).join('')}</div><div aria-live="polite">${E.a!==null?fb(E.a===c,`${ERA(y)}: ${['לפני נפילת רומא ב־476','בין נפילת רומא ב־476 לגילוי אמריקה ב־1492','אחרי גילוי אמריקה ב־1492'][c]}, ולכן ${PN[c]}.`):''}</div>${E.a!==null?'<button class="go" data-x>הבא</button>':''}`}}
+$('ev').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+ if('r'in d)return evNew();if('x'in d){E.i++;E.d=0;E.a=null;E.v=-1300}
+ if('k'in d){E.d=1;if(et===0)E.ok+=Math.abs(E.v-E.q[E.i][0])<=TOL}
+ if(d.p)E.sel=E.p[d.p];if(d.s){if(E.s[d.s]&&!E.sel)E.s[d.s]=null;else if(E.sel){E.s[d.s]=E.sel;E.sel=null}}
+ if(d.t){E.a=+d.t;E.ok+=E.a===period(E.q[E.i][0])}evDraw()};
+evNew();
 
-/* ================= תרגול מהחוברת – טקסטים מקוריים בסגנון החוברת האפורה ================= */
-const mcB=(q,o,ex)=>({t:"mc",q:en(esc(q)),o,enOpts:true,ex,ans:q+" → "+o[0]});
-const tfB=(st,a,pickS)=>({t:"tfpick",s:st,a,pick:Array.isArray(pickS)?pickS:[pickS]});
-const opB=(q,keys,model)=>({t:"open",q,keys,model,need:/two/i.test(q)?Math.min(2,keys.length):keys.length});
-const perB=(q,need)=>({t:"personal",q,need});
-const vocB=(w,sent,o)=>({t:"mc",q:`מה פירוש ${en("<b>"+esc(w)+"</b>")} במשפט ${en(esc(sent))}?`,o});
-const BOOK=[
- {text:{title:"AMAZING WHALES",paras:[{sec:"A  Big and Strong"},
-   ["Humpback whales are huge sea animals.","An adult humpback whale is about as long as a bus!","Every year, they swim thousands of kilometers.","In the summer, they stay in cold water and eat a lot of small fish.","In the winter, they swim to warm water, and they eat almost nothing."],
-   {sec:"B  Singers of the Sea"},
-   ["Humpback whales are famous for their songs.","The songs are long and beautiful.","Sometimes a whale sings for several hours!","Scientists still don't know the reason for all the songs."],
-   {sec:"C  Clever Hunters"},
-   ["Humpback whales are very clever.","Sometimes a group of whales swims around the fish in a circle.","They make lots of bubbles (בועות) in the water.","The fish are afraid of the bubbles, so they stay in the middle.","Then the whales swim up and eat them!"]]},
-  qs:[
-  mcB("How long is an adult humpback whale?",["about as long as a bus","about as long as a car","about as long as a pencil","about as long as a city"]),
-  tfB("Humpback whales eat a lot in the winter.",false,"In the winter, they swim to warm water, and they eat almost nothing."),
-  mcB("Where do humpback whales stay in the summer?",["in cold water","in warm water","in rivers","on the beach"]),
-  tfB("Humpback whales sometimes sing for several hours.",true,"Sometimes a whale sings for several hours!"),
-  opB("Do scientists know why whales sing?",["no|don't|do not|still"],"No, they don't. Scientists still don't know the reason for all the songs."),
-  {t:"order",q:"סדרו לפי הסדר: איך הלווייתנים צדים דגים? (חלק C)",items:["A group of whales swims around the fish in a circle.","They make lots of bubbles in the water.","The fish are afraid and stay in the middle.","The whales swim up and eat the fish."]},
-  opB("Why do the fish stay in the middle?",["afraid|scared|bubble"],"Because they are afraid of the bubbles."),
-  vocB("famous","Humpback whales are famous for their songs.",["מפורסמים","גדולים","שקטים","מפחדים"]),
-  vocB("still","Scientists still don't know the reason.",["עדיין","שקט","אף פעם","גם"]),
-  perB("Do you want to see a humpback whale? Why?",true),
- ]},
- {text:{title:"Fun Facts About Finland",paras:[{sec:"A  The Land of Saunas"},
-   ["Finland is a small country in the north of Europe.","About five and a half million people live there.","Finland is famous for its saunas (סאונות).","There are about three million saunas in the country!","Most families go to the sauna every week."],
-   {sec:"B  Summer and Winter"},
-   ["In the north of Finland, the winter is long and very cold.","In some places, the sun doesn't come up for several weeks.","But in the summer, the sun is in the sky almost all the time – even at midnight!","People call it \"the Midnight Sun\"."],
-   {sec:"C  Starting School"},
-   ["Children in Finland start school when they are seven years old.","Before that, they play and learn in kindergarten.","Many people think the schools in Finland are some of the best in the world."]]},
-  qs:[
-  mcB("Where is Finland?",["in the north of Europe","in the south of Asia","in America","near Israel"]),
-  mcB("How many saunas are there in Finland?",["about three million","about three thousand","about five and a half million","about seven"]),
-  tfB("Most families in Finland go to the sauna every week.",true,"Most families go to the sauna every week."),
-  tfB("The winter in the north of Finland is short and warm.",false,"In the north of Finland, the winter is long and very cold."),
-  opB("What is \"the Midnight Sun\"?",["sun|midnight|summer"],"In the summer, the sun is in the sky almost all the time – even at midnight."),
-  mcB("How old are children in Finland when they start school?",["seven","five","six","ten"]),
-  opB("What do children in Finland do before they start school? Write two things.",["play","learn","kindergarten"],"They play and learn in kindergarten."),
-  {t:"cols",q:"באיזה חלק של הטקסט (A, B או C) מופיע המידע?",cols:["A","B","C"],rows:[["How many people live in Finland",0],["When kids start school",2],["The sun at midnight",1],["Saunas",0]]},
-  vocB("most","Most families go to the sauna every week.",["רוב","כל","מעט","אף אחת"]),
-  perB("Do you want to visit Finland in the winter? Why?",true),
- ]},
- {text:{title:"NEW at Mario's Pizza: The Pizza Party Package!",paras:[
-   ["Are you planning a birthday party?","Let us make it perfect!"],
-   ["The Pizza Party Package gives you:","* 5 big pizzas – you can pick the toppings (תוספות)","* 20 cups of juice or lemonade","* a pizza-making game for the kids","* 30 balloons"],
-   ["The package does not include a birthday cake."],
-   ["The Pizza Party Package costs only 250 shekels for 15 kids."],
-   ["You can order it online at our website, or call us at 099-1234567.","We are open every day from 12:00 to 23:00, except for Saturday."]]},
-  qs:[
-  mcB("How much does the Pizza Party Package cost?",["250 shekels","25 shekels","150 shekels","500 shekels"]),
-  mcB("How many kids is the package for?",["15","5","20","30"]),
-  tfB("The package includes a birthday cake.",false,"The package does not include a birthday cake."),
-  tfB("You can pick the toppings for the pizzas.",true,"* 5 big pizzas – you can pick the toppings (תוספות)"),
-  opB("Write two ways to order the package.",["online|website","call|phone"],"You can order it online at the website, or call."),
-  tfB("Mario's Pizza is open on Saturday.",false,"We are open every day from 12:00 to 23:00, except for Saturday."),
-  {t:"cols",q:"מה מקבלים בחבילה? סמנו YES או NO:",cols:["YES","NO"],rows:[["pizzas",0],["a birthday cake",1],["balloons",0],["juice",0],["a clown",1]]},
-  vocB("except for","We are open every day except for Saturday.",["חוץ מ...","רק","גם","במקום"]),
-  perB("Do you want a pizza party for your birthday? Why?",true),
- ]},
- {text:{title:"Kenji's Blog – Welcome to Tokyo!",paras:[
-   ["Hi! I'm Kenji, and I'm 12 years old.","I live in Tokyo, the capital city of Japan.","Tokyo is huge – more than thirteen million people live here!"],
-   ["My favorite place is Shibuya.","It has one of the most famous street crossings in the world.","Thousands of people cross the street at the same time.","It's busy and noisy, but I love it."],
-   ["On Sundays, my family goes to a sushi train restaurant.","The food goes around on a little train, and you pick the plates you want.","I always pick salmon sushi. It's so tasty!"],
-   ["Baseball is very popular in Japan.","I'm on my school's baseball team.","We practice every Tuesday after school."],
-   ["Tokyo is a great city to visit. Come and see!"]]},
-  qs:[
-  mcB("Where does Kenji live?",["in Tokyo","in Shibuya village","in Finland","in America"]),
-  tfB("More than thirteen million people live in Tokyo.",true,"Tokyo is huge – more than thirteen million people live here!"),
-  tfB("Shibuya is a quiet place.",false,"It's busy and noisy, but I love it."),
-  mcB("What happens at the Shibuya crossing?",["Thousands of people cross the street at the same time.","Trains go around a restaurant.","Kids play baseball.","People eat sushi."]),
-  opB("How does the food come to you at the sushi train restaurant?",["train|goes around"],"The food goes around on a little train, and you pick the plates you want."),
-  mcB("What does Kenji always pick?",["salmon sushi","pizza","rice","ice cream"]),
-  {t:"cols",q:"Where can Kenji...? סמנו את המקום הנכון:",cols:["Shibuya","the restaurant","school"],rows:[["eat tasty sushi",1],["practice baseball",2],["see thousands of people",0],["pick plates from a train",1]]},
-  opB("When does Kenji's team practice?",["tuesday"],"They practice every Tuesday after school."),
-  vocB("huge","Tokyo is huge.",["ענקית","שקטה","יפה","קטנה"]),
-  perB("Would you like to visit Tokyo? Why or why not?",true),
- ]},
- {text:{title:"Green Hills School News: Class 6A Builds Robots!",paras:[
-   ["Last month, two students from Class 6A, Noa Peretz and Yoav Mizrahi, started a new robotics club (חוג רובוטיקה)."],
-   ["\"We love building things,\" says Noa.","\"There wasn't a robotics club at our school, so we decided to start one.\""],
-   ["Each group in the club builds a robot from small pieces.","Then they write a computer program, so the robot can move.","\"It's hard work,\" says Yoav.","\"Sometimes the robot doesn't move at all! But we always have fun.\""],
-   ["The club meets every Sunday and Thursday during the long break.","Twelve kids from grades 5 and 6 are already in the club."],
-   ["Next month, the club will join its first competition in Haifa.","Good luck, robot builders!"]]},
-  qs:[
-  mcB("Who started the robotics club?",["Noa and Yoav","the teacher","Kenji","the principal"]),
-  mcB("When did they start the club?",["last month","last year","yesterday","next month"]),
-  opB("Why did Noa and Yoav start the club? Write two reasons.",["love|building","wasn't|was not|no robotics|no club"],"Because they love building things, and there wasn't a robotics club at their school."),
-  {t:"order",q:"סדרו לפי הסדר: מה עושים בחוג?",items:["Each group builds a robot from small pieces.","They write a computer program.","The robot can move."]},
-  tfB("Yoav thinks building robots is easy.",false,"\"It's hard work,\" says Yoav."),
-  mcB("When does the club meet?",["every Sunday and Thursday during the long break","every day after school","only on Fridays","once a month"]),
-  tfB("Kids from grade 4 are in the club.",false,"Twelve kids from grades 5 and 6 are already in the club."),
-  opB("What will the club do next month?",["competition|haifa"],"The club will join its first competition in Haifa."),
-  vocB("each","Each group builds a robot.",["כל אחת","אף אחת","רק אחת","שתיים"]),
-  perB("Do you want to join a robotics club? Why?",true),
- ]},
- {text:{title:"Summer Jobs for Kids",paras:[{sec:"A  Dog Walker"},
-   ["My name is Ruth.","I work long hours, and my dog Max is alone all day.","I need someone to take him for a walk every afternoon at 16:00.","Max is big but very friendly.","Call me at 099-5551234."],
-   {sec:"B  Plant Helper"},
-   ["Hi, I'm Mr. Levi.","My family is going on a trip for two weeks in August.","I need someone to water the plants in my garden while we are away.","You also need to collect the letters from the mailbox (תיבת דואר).","Send me a message at 099-5555678."],
-   {sec:"C  Bike Cleaner"},
-   ["Do you like bikes?","I have a bike shop, and all sorts of dirty bikes come in every day.","I need someone to clean them with soap and water every Friday morning.","You can't do this job alone – you work with my son, Tom.","Come to the shop at 7 Rose Street."]]},
-  qs:[
-  mcB("A – Why does Ruth need a dog walker?",["She works long hours and Max is alone all day.","Max is afraid of other dogs.","She is going on a trip.","She has a bike shop."]),
-  tfB("Max is not friendly.",false,"Max is big but very friendly."),
-  mcB("B – How long is Mr. Levi's trip?",["two weeks","two days","one month","all summer"]),
-  opB("Write two things the plant helper needs to do.",["water|plants","letter|mailbox|collect"],"Water the plants and collect the letters from the mailbox."),
-  tfB("The bike cleaner works alone.",false,"You can't do this job alone – you work with my son, Tom."),
-  mcB("C – When does the bike cleaner work?",["every Friday morning","every afternoon at 16:00","in August","every day"]),
-  {t:"cols",q:"איזו עבודה? A = Dog Walker, B = Plant Helper, C = Bike Cleaner",cols:["A","B","C"],rows:[["You work with soap and water.",2],["You work every afternoon.",0],["The family is on a trip.",1],["You send a message to get the job.",1],["You go to a shop to get the job.",2],["You work with an animal.",0]]},
-  vocB("while","Water the plants while we are away.",["בזמן ש...","אחרי ש...","כי","לכן"]),
-  perB("Which job do you want? Why?",true),
- ]},
- {text:{title:"Two Short Texts",paras:[{sec:"A  The Toy Store"},
-   ["Hi, I'm Lily.","I'm in a big toy store in Tel Aviv.","I see cars, dolls and games.","I love the teddy bears.","My brother loves the cars.","It's the best toy store in the city!"],
-   {sec:"B  Sam's Hobby"},
-   ["Sam has a fun hobby.","He builds models of planes.","His big plane has 500 pieces.","His small plane has 100 pieces.","Sam builds his models in his spare time.","He loves his hobby very much."]]},
-  qs:[
-  mcB("A – Where is Lily?",["in a toy store","at school","at a farm","at home"]),
-  mcB("What does Lily love?",["the teddy bears","the cars","the games","the dolls"]),
-  mcB("Who loves the cars?",["Lily's brother","Lily","Lily's sister","Sam"]),
-  tfB("The toy store is in Haifa.",false,"I'm in a big toy store in Tel Aviv."),
-  mcB("B – What is Sam's hobby?",["He builds models of planes.","He flies planes.","He plays with cars.","He reads books."]),
-  mcB("How many pieces does the big plane have?",["500","100","50","1,000"]),
-  tfB("Sam builds his models in his spare time.",true,"Sam builds his models in his spare time."),
-  vocB("pieces","His big plane has 500 pieces.",["חלקים, חתיכות","מטוסים","דגמים","מכוניות"]),
- ]},
-];
+/* כרטיסיות */
+let K;const chips=(sel)=>['הכול',...TOPICS].map((t,i)=>`<button data-f="${i-1}" aria-pressed="${i-1===sel}">${t}</button>`).join('');
+function cardsNew(f){K={f,q:shuffle(CARDS.map((_,i)=>i).filter(i=>f<0||CARDS[i][0]===f)),b:0,k:0};K.n=K.q.length;cardsDraw()}
+function cardsDraw(){$('kF').innerHTML=chips(K.f);if(!K.q.length){$('kd').innerHTML=`<div class="box"><h3>ידעתם את כל ${K.n} הכרטיסיות</h3><button class="go" data-r>שוב מההתחלה</button></div>`;return}
+ const c=CARDS[K.q[0]];$('kd').innerHTML=`<p class="soft">${K.k} מתוך ${K.n} כבר ידעתם</p><button class="card ${K.b?'b':''}" data-b><small>${TOPICS[c[0]]}</small><strong>${c[1+K.b]}</strong><small>${K.b?'לחיצה חוזרת למושג':'לחיצה הופכת'}</small></button><div class="row" style="margin-top:14px">${K.b?'<button class="go" data-y>ידעתי</button><button data-z>עוד לא, תחזירו לי</button>':'<button data-z>לדלג, תחזירו לי</button>'}</div>`}
+$('kF').onclick=e=>{if(e.target.dataset.f)cardsNew(+e.target.dataset.f)};
+$('kd').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('r'in d)return cardsNew(K.f);if('b'in d)K.b=1-K.b;if('y'in d){K.q.shift();K.k++;K.b=0}if('z'in d){K.q.push(K.q.shift());K.b=0}cardsDraw()};
+cardsNew(-1);
 
-/* ================= נושאים ================= */
-const VOC=(id,icon,title,desc,list,sents)=>({id,group:"א. אוצר מילים – לדעת את הפירוש",icon,title,desc,words:list,
-  levels:[()=>genEnHe(list,10),()=>genHeEn(list,10),()=>shuffle([...sample(sents,8),...genEnHe(list,2)])]});
-const TOPICS=[
- VOC("w12","🗾","יחידה 1 – A Trip to Japan & Snow Monkeys","עמ' 12 ו-20 · 26 מילים",W12,S12),
- VOC("w22","🎨","שמות תואר","עמ' 22 · 17 מילים",W22,S22),
- VOC("w34","🏭","Made in Japan","עמ' 34 · 13 מילים",W34,S34),
- VOC("w54","🧒","Kids at Work","עמ' 54 · 14 מילים",W54,S54),
- VOC("w62","🚁","A Model Builder","עמ' 62 · 14 מילים",W62,S62),
- {id:"spell",group:"ב. כתיבה – 30 המילים המודגשות",icon:"✍️",title:"איות: 30 המילים שצריך לדעת לכתוב",desc:"בחירה ← השלמת אותיות ← הכתבה",spell:true,
-  levels:[()=>sample(SPELL_WORDS,10).map(spellMC),()=>shuffle([...sample(SPELL_WORDS,7).map(spellFill),spellSent(),spellSent(),spellSent()]),()=>shuffle([...sample(SPELL_WORDS,7).map(spellDict),spellSent(),spellSent(),spellSent()])]},
- {id:"read",group:"ג. הבנת הנקרא",icon:"📖",title:"הבנת הנקרא",desc:"3 טקסטים חדשים ברמת יחידות 1–2",levelNames:["טקסט 1","טקסט 2","טקסט 3"],
-  levels:[()=>R1.map(q=>({...q,text:TEXT1})),()=>R2.map(q=>({...q,text:TEXT2})),()=>R3.map(q=>({...q,text:TEXT3}))]},
-];
-TOPICS.push({id:"book",group:"ג. הבנת הנקרא",icon:"📒",title:"תרגול טקסטים",desc:"7 טקסטים ותרגולים בסגנון החוברת האפורה – הכול באתר",
-  levelNames:BOOK.map((b,i)=>"תרגול "+(i+1)),levels:BOOK.map(b=>()=>b.qs.map(q=>({...q,text:b.text})))});
-TOPICS.forEach(t=>{ if(t.words){ t.levels[3]=()=>genEnHe(t.words,999); t.levels[4]=()=>genHeEn(t.words,999);} });
-TOPICS[5].levels[3]=()=>shuffle(SPELL_WORDS).map(spellDict);
-const LVL=["קל","בינוני","קשה","כל המילים: אנגלית ← עברית","כל המילים: עברית ← אנגלית"];
-const FINAL={id:"final",title:"מבחן מסכם",icon:"🎯",levels:[]};
-FINAL.levels[0]=()=>{const tx=pick([[TEXT1,R1],[TEXT2,R2],[TEXT3,R3]]);return [
-  ...genEnHe(sample(ALLW,40),5),...genHeEn(sample(ALLW,40),3),...sample([...S12,...S22,...S34,...S54,...S62],4),
-  spellMC(),spellFill(),spellDict(),spellDict(),spellSent(),spellSent(),
-  ...sample(tx[1],7).map(q=>({...q,text:tx[0]}))];};
-FINAL.levels[1]=()=>shuffle([...genEnHe(ALLW.slice(26),10),...genHeEn(ALLW.slice(26),5),...sample([...S34,...S54,...S62],10)]);
-FINAL.levels[2]=()=>shuffle(SPELL_WORDS).map(spellDict);
-const FIN_NAMES=["מבחן מסכם","מבחן מילים – החומר החדש","הכתבה – כל 30 המילים"];
+/* שאלות: תצוגה משותפת */
+function qHTML(q,always){const x=q.a!==null;return`<h3>${q.q}</h3><div class="ans">${q.o.map((o,i)=>`<button data-o="${i}" ${x?'disabled':''} class="${x&&i===q.c?'y':x&&i===q.a?'n':''}"><span>${L[i]}.</span><span>${o}</span></button>`).join('')}</div><div aria-live="polite">${x?(q.a===q.c?fb(1,always?q.e:''):`<div class="fb n"><p><b>לא נכון.</b> התשובה הנכונה: <b>${q.o[q.c]}</b></p><p>${q.e}</p></div>`):''}</div>`}
+let P;function pNew(f){const l=shuffle(PRACTICE.filter(q=>f<0||q[0]===f));P={f,q:build(l),i:0};pDraw()}
+function pDraw(){$('pF').innerHTML=chips(P.f);const n=P.q.length,r=P.q.filter(q=>q.a===q.c).length;
+ $('pr').innerHTML=P.i>=n?`<div class="box"><h3>עניתם נכון על ${r} מתוך ${n}</h3><div class="row"><button class="go" data-r>שוב, בסדר אחר</button><a href="#quiz">למבחן</a></div></div>`:`<div class="q"><p class="soft">שאלה ${P.i+1} מתוך ${n}, ${TOPICS[P.q[P.i].t]}</p>${qHTML(P.q[P.i],1)}${P.q[P.i].a!==null?'<button class="go" data-n>הבא</button>':''}</div>`}
+$('pF').onclick=e=>{if(e.target.dataset.f)pNew(+e.target.dataset.f)};
+$('pr').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('r'in d)return pNew(P.f);if(d.o){P.q[P.i].a=+d.o;pDraw();$('pr').querySelector('[data-n]').focus();return}if('n'in d)P.i++;pDraw()};
+pNew(-1);
 
-/* ================= הסברים ================= */
-const SEC=(t,b)=>`<div class="ex-sec"><h3>${t}</h3>${b}</div>`;
-const KEY=h=>`<div class="key">⭐ ${h}</div>`;
-function wordList(list){return `<div class="wordlist">${list.map(([e,h])=>{const s=e.includes("*"),E=clean(e);return `<div><span class="w ${s?"star":""}">${esc(E)}${s?" ✍️":""}</span><span>${esc(h)}</span>${spk(E)}</div>`;}).join("")}</div>`;}
-const STAR_NOTE=`<p style="font-size:15px;color:var(--muted)">✍️ = מילה מודגשת – צריך לדעת גם <b>לכתוב</b> אותה.</p>`;
-const EXPLAIN={
- w12:()=>SEC("המילים – עמ' 12 ו-20",STAR_NOTE+wordList(W12))+SEC("מילים שקל להתבלבל ביניהן",`<table class="rt"><tr><th>מילה</th><th>שימו לב</th></tr>
-   <tr><td class="e">afraid of</td><td>תמיד עם <b>of</b>: afraid of dogs</td></tr><tr><td class="e">glad / happy</td><td>שתיהן \"שמח\": I'm glad you came.</td></tr>
-   <tr><td class="e">famous / popular</td><td>famous = הרבה <b>מכירים</b>. popular = הרבה <b>אוהבים</b>.</td></tr><tr><td class="e">leave ↔ return</td><td>הפכים: לצאת ↔ לחזור</td></tr>
-   <tr><td class="e">about</td><td>בערך (about 100) או \"על\" (a movie about Japan)</td></tr><tr><td class="e">still</td><td>עדיין: You're still in bed!</td></tr>
-   <tr><td class="e">saw</td><td>העבר של see: I saw a monkey yesterday.</td></tr><tr><td class="e">thousand / million</td><td>1,000 / 1,000,000 · thousands of = אלפי</td></tr></table>`),
- w22:()=>SEC("שמות התואר – עמ' 22",STAR_NOTE+wordList(W22))+SEC("זוגות של הפכים",`<table class="rt"><tr><th>מילה</th><th>הפך</th></tr>
-   ${[["clean","dirty"],["happy","sad"],["fat","thin"],["quiet","noisy"],["quick","slow"],["strong","weak"],["big","small"],["interesting","boring"]].map(([a,b])=>`<tr><td class="e">${a}</td><td class="e">${b}</td></tr>`).join("")}</table>
-   ${KEY("שם תואר בא <b>לפני</b> שם העצם (הפוך מעברית): a <b>quiet</b> room = חדר <b>שקט</b>.")}`),
- w34:()=>SEC("המילים – עמ' 34 (Made in Japan)",STAR_NOTE+wordList(W34))+SEC("מילים עם כמה משמעויות",`<table class="rt"><tr><th>מילה</th><th>דוגמאות</th></tr>
-   <tr><td class="e">so</td><td>It was raining, <b>so</b> we stayed home. (לכן) · It's <b>so</b> tasty! (כל כך)</td></tr>
-   <tr><td class="e">to mean</td><td>What does this word <b>mean</b>? (מה פירוש) · I didn't <b>mean</b> it. (לא התכוונתי)</td></tr>
-   <tr><td class="e">could</td><td>העבר של can: When I was 5, I <b>could</b> swim. · <b>Could</b> you help me? (בקשה מנומסת)</td></tr>
-   <tr><td class="e">instead / instead of</td><td>Juice <b>instead of</b> tea. · I stayed home <b>instead</b>.</td></tr>
-   <tr><td class="e">against</td><td>We played <b>against</b> Haifa. · I'm <b>against</b> the idea. (נגד)</td></tr></table>`),
- w54:()=>SEC("המילים – עמ' 54 (Kids at Work)",STAR_NOTE+wordList(W54))+SEC("שימו לב",`<table class="rt"><tr><th>מילה</th><th>דוגמה</th></tr>
-   <tr><td class="e">to pick up</td><td>Mom <b>picks</b> me <b>up</b> from school. (אוספת) · <b>Pick up</b> your bag. (הרם) – המילה הנוספת יכולה לבוא באמצע!</td></tr>
-   <tr><td class="e">most</td><td><b>Most</b> kids like pizza. (רוב) · the <b>most</b> beautiful (הכי)</td></tr>
-   <tr><td class="e">while</td><td>I listen to music <b>while</b> I study. (בזמן ש) – שני דברים בו זמנית</td></tr>
-   <tr><td class="e">except for</td><td>Everyone came <b>except for</b> Dan. (חוץ מ)</td></tr>
-   <tr><td class="e">to grow up</td><td>When I <b>grow up</b>, I want to be a pilot. (כשאגדל)</td></tr>
-   <tr><td class="e">reading (n) / a walk (n)</td><td>(n) = noun, שם עצם: I love <b>reading</b>. Let's go for <b>a walk</b>.</td></tr></table>`),
- w62:()=>SEC("המילים – עמ' 62 (A Model Builder)",STAR_NOTE+wordList(W62))+SEC("שימו לב",`<table class="rt"><tr><th>מילה</th><th>דוגמה</th></tr>
-   <tr><td class="e">as ... as</td><td>Dan is <b>as</b> tall <b>as</b> his dad. = דן גבוה <b>כמו</b> אבא שלו. שם התואר באמצע!</td></tr>
-   <tr><td class="e">during</td><td><b>during</b> the movie = במהלך הסרט (אחריה שם עצם)</td></tr>
-   <tr><td class="e">each</td><td><b>Each</b> student has a book. = לכל תלמיד יש ספר (כל אחד בנפרד)</td></tr>
-   <tr><td class="e">spare time</td><td>In my <b>spare time</b> I build models. = בזמני הפנוי</td></tr>
-   <tr><td class="e">very much</td><td>I love it <b>very much</b>. – בסוף המשפט</td></tr></table>`),
- spell:()=>SEC("30 המילים שצריך לדעת לכתוב",`<table class="rt"><tr><th>מילה</th><th>פירוש</th><th>טריק לאיות</th></tr>${SPELL_WORDS.map(w=>`<tr><td class="e">${w} ${spk(w)}</td><td>${SPELL_HE[w]}</td><td>${TIP[w]}</td></tr>`).join("")}</table>`)+
-  SEC("כללי איות שחוזרים",`${KEY("<b>e שקטה בסוף</b> מאריכה את התנועה: hug ← hug<b>e</b>, lon ← alon<b>e</b>, siz<b>e</b>, whil<b>e</b>, leav<b>e</b>.")}
-   ${KEY("<b>ea</b> נשמע לרוב \"אִי\": t<b>ea</b>m, cl<b>ea</b>n, r<b>ea</b>son, l<b>ea</b>ve, <b>ea</b>ch. (חריג: inst<b>ea</b>d = \"אֶ\").")}
-   ${KEY("<b>oa</b> = \"אוֹ\": s<b>oa</b>p, b<b>oa</b>t. <b>ou</b> = \"אַאוּ\": ab<b>ou</b>t, th<b>ou</b>sand. <b>ai</b> = \"אֵיי\": afr<b>ai</b>d.")}
-   ${KEY("<b>ful</b> בסוף מילה – תמיד עם <b>l אחת</b>: careful, beautiful.")}
-   ${KEY("<b>quiet</b> (שקט) ≠ <b>quite</b> (די). שימו לב לסדר: qu-<b>i-e</b>-t.")}
-   ${KEY("מילים שמורכבות ממילים מוכרות: <b>on+line</b>, <b>re+mind</b>, <b>in+stead</b>, <b>care+ful</b>.")}`)+
-  SEC("איך מתאמנים על איות?",`<ol><li>מסתכלים על המילה ואומרים אותה בקול.</li><li>מכסים אותה וכותבים מהזיכרון.</li><li>בודקים – ומתקנים.</li><li>חוזרים על המילים שטעיתם בהן מחר שוב.</li></ol>
-   <p>בתרגול: <b>קל</b> = בחירת הכתיב הנכון · <b>בינוני</b> = השלמת אותיות חסרות · <b>קשה</b> = הכתבה עם 🔊.</p>`),
- book:()=>SEC("מה יש בתרגול הטקסטים?",`<p>7 טקסטים חדשים, באותם סוגים כמו בחוברת האפורה: כתבה במגזין, מודעה, בלוג, עיתון בית הספר, מודעות דרושים וטקסטים קצרים – עם אותם סוגי שאלות. הטקסט מופיע מעל כל שאלה.</p>
-   ${KEY("בשאלות TRUE/FALSE לוחצים על המשפט בטקסט שמוכיח את התשובה. במבחן צריך <b>להעתיק</b> אותו!")}`)+
-  SEC("סוגי השאלות בחוברת – כמו במבחן",`<table class="rt"><tr><th>שאלה</th><th>מה עושים</th></tr>
-   <tr><td class="e">Circle true or false. Then copy.</td><td>מקיפים, ומעתיקים את המשפט המוכיח – <b>מילה במילה</b>.</td></tr>
-   <tr><td class="e">Tick the correct columns.</td><td>מסמנים ✔ בעמודה הנכונה בכל שורה.</td></tr>
-   <tr><td class="e">Number the pictures / sentences in the correct order.</td><td>ממספרים לפי הסדר בטקסט (1, 2, 3...).</td></tr>
-   <tr><td class="e">Write two things / Write two reasons.</td><td>כותבים <b>שני</b> דברים – לא אחד!</td></tr>
-   <tr><td class="e">Complete the sentences.</td><td>משלימים לפי הטקסט.</td></tr>
-   <tr><td class="e">Do you want to...? Why?</td><td>שאלה אישית: עונים <b>Yes, I do / No, I don't</b> ואז <b>because...</b> – אין תשובה \"נכונה\".</td></tr></table>`),
- read:()=>SEC("איך עונים על שאלות הבנת הנקרא",`<ol><li>קוראים את הכותרת – על מה הטקסט?</li><li>קוראים את השאלות <b>לפני</b> הטקסט.</li><li>מחפשים בטקסט את המילים מהשאלה.</li><li>עונים ב<b>משפט שלם</b> באנגלית, עם אות גדולה ונקודה.</li></ol>`)+
-  SEC("סוגי שאלות",`<table class="rt"><tr><th>שאלה</th><th>איך עונים</th></tr>
-   <tr><td>TRUE / FALSE + Copy the sentence</td><td>מקיפים, ומעתיקים <b>בדיוק</b> את המשפט שמוכיח – גם כשהתשובה FALSE.</td></tr>
-   <tr><td class="e">Who / What / Where / When</td><td>מי / מה / איפה / מתי – מחפשים בטקסט ועונים במשפט.</td></tr>
-   <tr><td class="e">Why?</td><td>מתחילים ב-<b>Because...</b></td></tr><tr><td class="e">How many / How long</td><td>כמה / כמה זמן – מספר.</td></tr>
-   <tr><td>מילה בהקשר</td><td>קוראים את כל המשפט ומנחשים מההקשר.</td></tr></table>
-   ${KEY("משתמשים במילים מהשאלה בתשובה: <b>Why did Tom win a prize?</b> ← <b>Tom won a prize because...</b>")}`),
-};
+/* מבחן */
+let T=null,ro='bad';
+function tNew(q){T={q:q||draw20(),i:0,re:!!q};ro='bad';tDraw()}
+function tDraw(){const z=$('qz');if(!T){let b=0;try{b=+localStorage.getItem('hist6-best')||0}catch{}
+  z.innerHTML=`<h2>מבחן של 20 שאלות</h2><p>שאלות מכל שבעת הנושאים, 5 נקודות לשאלה. אחרי כל תשובה רואים אם היא נכונה, ואם לא, מופיע הסבר. בסוף מקבלים ציון מ־0 עד 100. בכל מבחן השאלות והתשובות מתערבבות מחדש.</p>${b?`<p>הציון הגבוה ביותר שלכם עד עכשיו: <b>${b}</b></p>`:''}<button class="go" data-s>מתחילים</button>`;return}
+ const n=T.q.length,q=T.q[T.i];if(q){const a=T.q.filter(x=>x.a!==null).length;z.innerHTML=`<div class="q"><p class="soft" style="margin:0">שאלה ${T.i+1} מתוך ${n}</p><div class="pg"><i style="width:${a/n*100}%"></i></div>${qHTML(q)}${q.a!==null?`<button class="go" data-n>${T.i+1<n?'לשאלה הבאה':'לציון'}</button>`:''}</div>`;return}
+ const good=T.q.filter(x=>x.a===x.c),bad=T.q.filter(x=>x.a!==x.c),s=Math.round(good.length/n*100);
+ const by=TOPICS.map((t,i)=>{const l=T.q.filter(x=>x.t===i);return{t,i,n:l.length,g:l.filter(x=>x.a===x.c).length}}).filter(x=>x.n).sort((a,b)=>a.g/a.n-b.g/b.n);
+ const list=ro==='bad'?bad:ro==='good'?good:T.q;
+ z.innerHTML=`<h2>${T.re?'סיימתם את החזרה':'הציון שלכם'}</h2><div class="score">${s}</div><p>${good.length} תשובות נכונות מתוך ${n}. ${s===100?'מושלם, אתם מוכנים.':s>=80?'מצוין. חזרו על הטעויות ואתם מוכנים.':s>=60?'בסיס טוב. כדאי לחזור על הטעויות ולנסות שוב.':'כדאי לחזור להסברים ואז לנסות שוב.'}</p>
+ <div class="row"><button class="go" data-s>מבחן חדש</button>${bad.length?'<button data-w>לתרגל רק את הטעויות</button>':''}</div>
+ <details class="box"><summary><b>פירוט לפי נושאים</b></summary>${by.map(b=>`<div class="tb"><a href="#t${b.i}">${b.t}</a><div class="pg"><i style="width:${b.g/b.n*100}%"></i></div><b>${b.g} מ־${b.n}</b></div>`).join('')}<p class="soft" style="margin:12px 0 0">לחיצה על נושא פותחת את ההסבר שלו.</p></details>
+ <h3>התשובות שלכם</h3><div class="row" style="margin-bottom:14px"><button data-v="bad" aria-pressed="${ro==='bad'}">טעויות (${bad.length})</button><button data-v="good" aria-pressed="${ro==='good'}">נכונות (${good.length})</button><button data-v="all" aria-pressed="${ro==='all'}">כל השאלות (${n})</button></div>
+ ${list.map(x=>`<div class="rv"><p class="soft">${TOPICS[x.t]}</p><p><b>${x.q}</b></p>${x.a!==x.c?`<p style="color:var(--no)">עניתם: ${x.o[x.a]}</p>`:''}<p style="color:var(--ok)">התשובה הנכונה: ${x.o[x.c]}</p>${x.a!==x.c?`<p>${x.e}</p>`:''}</div>`).join('')||'<p>אין שאלות ברשימה הזאת.</p>'}`;}
+$('qz').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('s'in d)tNew();else if('w'in d)tNew(build(shuffle(T.q.filter(x=>x.a!==x.c).map(x=>[...QUIZ].find(q=>q[1]===x.q)))));
+ else if(d.o){T.q[T.i].a=+d.o;tDraw();$('qz').querySelector('[data-n]').focus();return}
+ else if('n'in d){T.i++;if(T.i===T.q.length&&!T.re)try{const s=T.q.filter(x=>x.a===x.c).length*5;if(s>(+localStorage.getItem('hist6-best')||0))localStorage.setItem('hist6-best',s)}catch{}}
+ else if(d.v){ro=d.v;tDraw();return}tDraw();scrollTo(0,0)};
+tDraw();route(true);
 
-/* ================= בדיקת תשובות ================= */
-const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
-
-/* ================= מסכים ================= */
-let S=null; const app=$("#app");
-function stars(p){return p>=90?3:p>=70?2:p>=50?1:0;}
-function home(){
-  S=null; const prog=loadProg(), m=loadW();
-  let h=`<header class="top"><div><h1>מבחן 2 באנגלית – כיתה ו' 🇬🇧</h1><p class="sub">מחצית א' · אוצר מילים, כתיבה והבנת הנקרא</p></div><div class="chip-date">📅 יום ד' 6.1.2027</div></header>
-  <div class="howto">בכל נושא: <b>📘 הסבר</b> עם כל המילים, ותרגול ב-3 שלבים: <b style="color:var(--easy)">קל</b> ← <b style="color:var(--mid)">בינוני</b> ← <b style="color:var(--hard)">קשה</b>. בנוסף – <b>30 המילים המודגשות</b> לתרגול כתיבה, ומבחנים מסכמים בסוף.</div>`;
-  let g="";
-  TOPICS.forEach((t,ti)=>{
-    if(t.group!==g){ if(g) h+=`</div>`; g=t.group; h+=`<div class="section-title">${g}</div><div class="grid">`; }
-    h+=`<div class="topic"><div class="t-head"><div class="icon">${t.icon}</div><div><h3>${t.title}</h3><p>${t.desc}</p></div></div>
-     <button class="exbtn" onclick="explain(${ti})">📘 הסבר ומילים</button><div class="levels ${t.id==="book"?"book":""}">`;
-    (t.id==="book"?BOOK.map((x,i)=>i):[0,1,2]).forEach(l=>{const b=prog[t.id+"_"+l];const st=b==null?"":"★".repeat(stars(b))+"☆".repeat(3-stars(b));
-      h+=`<button class="lvl l${l}" onclick="start(${ti},${l})">${(t.levelNames||LVL)[l]}<span class="stars">${st}</span></button>`;});
-    h+=`</div>`;
-    if(t.words){const n=t.words.length, eh=t.words.filter(w=>m["eh:"+clean(w[0])]).length, he=t.words.filter(w=>m["he:"+clean(w[0])]).length;
-      h+=`<div class="wstat"><div class="wbar"><div style="width:${Math.round(eh/n*100)}%"></div></div>✅ יודע: ${eh}/${n} (אנגלית ← עברית) · ${he}/${n} (עברית ← אנגלית)</div>
-       <div class="allrow"><button class="allbtn" onclick="start(${ti},3)">כל המילים: אנגלית ← עברית</button><button class="allbtn" onclick="start(${ti},4)">עברית ← אנגלית</button></div>`;}
-    if(t.spell){const sp=SPELL_WORDS.filter(w=>m["sp:"+w]).length;
-      h+=`<div class="wstat"><div class="wbar"><div style="width:${Math.round(sp/30*100)}%"></div></div>✍️ כתב נכון: ${sp}/30 מילים</div>
-       <div class="allrow"><button class="allbtn" onclick="start(${ti},3)">🎧 הכתבה של כל 30 המילים</button></div>`;}
-    h+=`</div>`;
-  });
-  h+=`</div><div class="section-title">🎯 מבחנים</div>`;
-  FIN_NAMES.forEach((n,i)=>{const b=prog["final_"+i]; h+=`<button class="bigbtn" onclick="start(-1,${i})">🎯 ${n}${i===0?" – כמו במבחן: מילים, כתיבה והבנת הנקרא":""}${b!=null?`<br><span style="font-size:15px">שיא: ${b}%</span>`:""}</button>`;});
-  h+=`<div class="resetall"><button class="linkbtn" onclick="if(confirm('לאפס את כל ההתקדמות?')){saveProg({});try{localStorage.removeItem(WK)}catch(e){};home();}">איפוס התקדמות</button></div>`;
-  app.innerHTML=h; scrollTo(0,0);
+/* שומר מבחן באמצע אם הדף מתעדכן */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({T,P,K,R,F,y:$('yr').value,c:$('cY').value,e:$('cE').value}));
+hot?.ready?.(d=>{if(!d?.P)return;T=d.T;P=d.P;K=d.K;if(d.R){R=d.R;rgDraw()}if(d.F){F=d.F;tfDraw()}$('yr').value=d.y;$('cY').value=d.c;$('cE').value=d.e;years();calc();tDraw();pDraw();cardsDraw()});
 }
-function explain(ti){
-  const t=TOPICS[ti]; S=null;
-  app.innerHTML=`<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">📘 הסבר</div></div>
-  <div class="ex-head"><h2>${t.icon} ${t.title}</h2></div>${EXPLAIN[t.id]()}
-  <div class="ex-start">${(t.id==="book"?BOOK.map((x,i)=>i):[0,1,2]).map(l=>`<button class="lvl l${t.id==="book"?0:l}" onclick="start(${ti},${l})">לתרגול – ${(t.levelNames||LVL)[l]}</button>`).join("")}</div>`;
-  scrollTo(0,0);
-}
-function explainModal(){
-  if(!S||S.ti<0) return; const t=S.topic; const m=document.createElement("div"); m.className="modal";
-  m.innerHTML=`<div class="inner"><div class="ex-head"><h2>📘 ${t.title}</h2><button class="btn" id="mclose">חזרה לתרגול ✕</button></div>${EXPLAIN[t.id]()}</div>`;
-  m.onclick=e=>{if(e.target===m)m.remove();}; document.body.appendChild(m); $("#mclose",m).onclick=()=>m.remove();
-}
-function start(ti,l){ const t=ti<0?FINAL:TOPICS[ti]; S={ti,l,topic:t,qs:t.levels[l](),i:0,score:0,mistakes:[]}; S.max=S.qs.length; showQ(); }
-function lvlName(){ if(S.ti<0) return FIN_NAMES[S.l]; if(S.topic.spell&&S.l===3) return "הכתבה – 30 מילים"; if(S.topic.id==="book") return S.topic.levelNames[S.l]; return S.topic.levelNames&&S.l<3?S.topic.levelNames[S.l]:LVL[S.l]; }
-function head(){
-  const t=S.topic,pct=Math.round(S.i/S.qs.length*100);
-  return `<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">${t.icon} ${t.title}<span class="badge ${S.l<3&&S.ti>=0?"l"+S.l:""}">${lvlName()}</span></div>${S.ti>=0?`<button class="back" onclick="explainModal()">📘 הסבר</button>`:""}</div>
-  <div class="progress"><div style="width:${pct}%"></div></div>`;
-}
-function textHTML(T){
-  let h=`<h4>${T.title} ${spk(T.paras.filter(Array.isArray).flat().join(" ").replace(/\([^)]*\)/g,""))}</h4>`;
-  T.paras.forEach(p=>{ if(p.sec){h+=`<div class="sec">${p.sec}</div>`;return;} h+=`<p>`+p.map(s=>`<span class="s" data-s="${esc(s)}">${esc(s)}</span>`).join(" ")+`</p>`; });
-  return `<details class="rtg" open><summary>📄 הטקסט (לחצו להסתרה/הצגה)</summary><div class="reading" id="reading">${h}</div></details>`;
-}
-function showQ(){
-  const q=S.qs[S.i];
-  let h=head()+`<div class="card">`+(q.text?textHTML(q.text):"")+`<div class="qnum">שאלה ${S.i+1} מתוך ${S.qs.length}</div>`;
-  if(q.t==="mc"){ const o=q.keep?["TRUE","FALSE"].filter(x=>q.o.includes(x)):shuffle(q.o); h+=`<div class="qtext">${q.q}</div><div class="opts">${o.map(x=>`<button class="opt ${q.enOpts?"en-opt":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`; }
-  if(q.t==="type"){ h+=`<div class="qtext">${q.q}</div>`+(q.mask?`<div class="mask">${q.mask}</div>`:"")+(q.dict?`<button class="bigspeak" onclick="speak('${q.dict}')">🔊 השמע את המילה</button>`:"")+
-     `<input class="ans" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here..."><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
-  if(q.t==="open"){ h+=`<div class="qtext">${en(esc(q.q))}</div><div class="hint">ענו במשפט שלם באנגלית. מותר להעתיק מהטקסט.</div><textarea class="ans" id="inp" spellcheck="false" placeholder="Write a full sentence..."></textarea><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
-  if(q.page) h=h.replace(`<div class="qnum">`,`<div class="bookbar">📒 פתחו את החוברת האפורה בעמוד ${en(q.page)} – ${en(esc(q.bname))}</div><div class="qnum">`);
-  if(q.t==="cols"){ h+=`<div class="qtext">${q.q}</div><table class="cols"><tr><th></th>${q.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${q.rows.map((r,i)=>`<tr><td class="e">${esc(r[0])}</td>${q.cols.map((c,j)=>`<td><input type="radio" name="r${i}" value="${j}"></td>`).join("")}</tr>`).join("")}</table><div class="row"><button class="btn" id="chk" disabled>בדיקה</button></div>`; }
-  if(q.t==="order"){ const it=shuffle(q.items.map((x,i)=>i)); h+=`<div class="qtext">${q.q}</div><div class="hint">לחצו על המשפטים לפי הסדר. לחיצה על משפט שנבחר מחזירה אותו.</div><div class="ozone" id="zone"></div><div class="olist" id="bank">${it.map(i=>`<button class="oitem" data-i="${i}">${esc(q.items[i])}</button>`).join("")}</div><div class="row"><button class="btn" id="chk" disabled>בדיקה</button></div>`; }
-  if(q.t==="personal"){ h+=`<div class="qtext">${en(esc(q.q))}</div><div class="hint">שאלה אישית – אין תשובה אחת נכונה. ענו בשני משפטים באנגלית.</div><textarea class="ans" id="inp" spellcheck="false" placeholder="Yes, I do. ... because ..."></textarea><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
-  if(q.t==="tfpick"){ h+=`<div class="qtext">${en(esc(q.s))}</div><div class="step">א. TRUE או FALSE?</div><div class="tf"><button class="opt" data-v="true">TRUE</button><button class="opt" data-v="false">FALSE</button></div><div id="step2"></div>`; }
-  h+=`<div id="fb"></div></div>`; app.innerHTML=h; scrollTo(0,0); wire(q);
-  if(q.dict) setTimeout(()=>speak(q.dict),350);
-}
-function wire(q){
-  if(q.t==="mc") document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-    const ok=b.dataset.v===q.o[0]; if(q.mkey) markWord(q.mkey,ok); if(q.skey&&!ok) markWord("sp:"+q.skey,false);
-    document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.v===q.o[0])x.classList.add("ok");}); if(!ok)b.classList.add("bad");
-    finish(ok?1:0,ok?"נכון! ✔️":"לא נכון. התשובה הנכונה מסומנת בירוק.",q.ex,q.ans||strip(q.q)+" ← "+q.o[0]);});
-  if(q.t==="type"){ const inp=$("#inp"); inp.focus(); const go=()=>{ const v=inp.value; if(!v.trim()) return; inp.disabled=true; $("#chk").disabled=true;
-      const ok=q.a.some(a=>norm(a)===norm(v)); if(q.skey) markWord("sp:"+q.skey,ok);
-      finish(ok?1:0,ok?"נכון! ✔️":`לא בדיוק. כותבים: <b class="en">${esc(q.a[0])}</b>${q.skey?" "+spk(q.a[0]):""}`,q.ex,q.ans,ok?"":`<div class="model">כתבת: <span class="en" style="text-decoration:line-through">${esc(v)}</span></div>`); };
-    $("#chk").onclick=go; inp.onkeydown=e=>{if(e.key==="Enter")go();}; }
-  if(q.t==="open") $("#chk").onclick=()=>{ const v=$("#inp").value.trim(); if(!v) return; $("#inp").disabled=true; $("#chk").disabled=true; const low=v.toLowerCase();
-    const got=q.keys.filter(k=>k.split("|").some(a=>low.includes(a))).length; const need=q.need||q.keys.length; const sc=got>=need?1:got?0.5:0;
-    const tips=[]; if(v.split(/\s+/).length<3) tips.push("ענו במשפט שלם, לא רק במילה."); if(!/^[A-Z]/.test(v)) tips.push("משפט מתחיל באות גדולה."); if(!/[.!?]$/.test(v)) tips.push("משפט מסתיים בנקודה.");
-    finish(sc,sc===1?"התשובה נכונה ✔️":sc?"חלק מהמידע חסר.":"התשובה לא מתאימה לטקסט.",null,q.q+" ← "+q.model,`${tips.length?`<ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<div class="model">תשובה לדוגמה: ${en("<b>"+esc(q.model)+"</b>")}</div>`,sc===1&&!tips.length?"ok":sc?"warn":"bad"); };
-  if(q.t==="cols"){ const ins=document.querySelectorAll(".cols input"); ins.forEach(x=>x.onchange=()=>{ $("#chk").disabled=q.rows.some((r,i)=>!document.querySelector(`input[name=r${i}]:checked`)); });
-    $("#chk").onclick=()=>{ $("#chk").disabled=true; let ok=0; q.rows.forEach((r,i)=>{ const v=+document.querySelector(`input[name=r${i}]:checked`).value; const tds=document.querySelectorAll(".cols tr")[i+1].querySelectorAll("td");
-      tds[r[1]+1].classList.add("ok"); if(v===r[1]) ok++; else tds[v+1].classList.add("bad"); }); ins.forEach(x=>x.disabled=true);
-      const sc=ok/q.rows.length; finish(sc,ok===q.rows.length?"הכול נכון! ✔️":`${ok} מתוך ${q.rows.length} נכונים. התשובות הנכונות בירוק.`,null,ok<q.rows.length?"Tick the columns – "+q.rows.filter((r,i)=>+document.querySelector(`input[name=r${i}]:checked`).value!==r[1]).map(r=>r[0]+" → "+q.cols[r[1]]).join("; "):null,"",ok===q.rows.length?"ok":"warn"); }; }
-  if(q.t==="order"){ const zone=$("#zone"),bank=$("#bank"); let ord=[];
-    const render=()=>{ zone.innerHTML=ord.map((i,k)=>`<button class="oitem" data-k="${k}"><span class="n">${k+1}</span>${esc(q.items[i])}</button>`).join("");
-      bank.querySelectorAll(".oitem").forEach(b=>b.classList.toggle("used",ord.includes(+b.dataset.i)));
-      zone.querySelectorAll(".oitem").forEach(b=>b.onclick=()=>{ord.splice(+b.dataset.k,1);render();}); $("#chk").disabled=ord.length<q.items.length; };
-    bank.querySelectorAll(".oitem").forEach(b=>b.onclick=()=>{ord.push(+b.dataset.i);render();});
-    $("#chk").onclick=()=>{ $("#chk").disabled=true; let ok=0; zone.querySelectorAll(".oitem").forEach((b,k)=>{b.onclick=null;const g=ord[k]===k;b.classList.add(g?"ok":"bad");if(g)ok++;});
-      const sc=ok/q.items.length; finish(sc,sc===1?"הסדר מושלם! ✔️":`${ok} מתוך ${q.items.length} במקום הנכון.`,null,sc<1?"סדר הסיפור":null,sc<1?`<div class="model">הסדר הנכון:<ol class="en" style="text-align:left">${q.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:"",sc===1?"ok":"warn"); }; render(); }
-  if(q.t==="personal") $("#chk").onclick=()=>{ const v=$("#inp").value.trim(); if(!v) return; $("#inp").disabled=true; $("#chk").disabled=true; const low=" "+v.toLowerCase()+" ";
-    const sents=v.split(/(?<=[.!?])\s+/).filter(Boolean);
-    const checks=[[/\b(yes|no)\b/.test(low),"פתחת ב-Yes / No"],[!q.need||/because/.test(low),"הסברת למה – because..."],[sents.every(x=>/^[A-Z]/.test(x)),"כל משפט מתחיל באות גדולה"],[/[.!?]$/.test(v),"יש נקודה בסוף"],[!/(^|\s)i(\s|'|$)/.test(v),"המילה I כתובה באות גדולה"],[v.split(/\s+/).length>=6,"תשובה מלאה (לפחות 6 מילים)"]];
-    const pass=checks.filter(c=>c[0]).length, sc=pass===checks.length?1:pass>=checks.length-2?.5:0;
-    finish(sc,sc===1?"תשובה מצוינת! ✔️":"כמעט – בדקו:",null,null,`<ul>${checks.map(c=>`<li>${c[0]?"✅":"❌"} ${c[1]}</li>`).join("")}</ul><div class="model">דוגמה: ${en("Yes, I do. I want to go to school in Finland because the students sit on the floor and they don't get a lot of homework.")}</div>`,sc===1?"ok":"warn"); };
-  if(q.t==="tfpick"){ let s1=0;
-    document.querySelectorAll(".tf .opt").forEach(b=>b.onclick=()=>{
-      const ok=(b.dataset.v==="true")===q.a; s1=ok?.5:0;
-      document.querySelectorAll(".tf .opt").forEach(x=>{x.disabled=true;if((x.dataset.v==="true")===q.a)x.classList.add("ok");}); if(!ok)b.classList.add("bad");
-      $("#step2").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"נכון!":"לא נכון – התשובה היא "+(q.a?"TRUE":"FALSE")+"."}</div><div class="step">ב. ${en("Copy the sentence that shows this")} – לחצו על המשפט בטקסט 👆</div>`;
-      const rd=$("#reading"); rd.closest("details").open=true; rd.classList.add("picking"); rd.scrollIntoView({behavior:"smooth",block:"start"});
-      rd.querySelectorAll(".s").forEach(sp=>sp.onclick=()=>{ rd.classList.remove("picking"); rd.querySelectorAll(".s").forEach(x=>x.onclick=null);
-        const ok2=q.pick.includes(sp.dataset.s); if(!ok2) sp.classList.add("bad"); rd.querySelectorAll(".s").forEach(x=>{if(q.pick.includes(x.dataset.s))x.classList.add("ok");});
-        const sc=s1+(ok2?.5:0);
-        finish(sc,sc===1?"מצוין! ✔️":ok2?"המשפט נכון 👍":"המשפט הנכון מסומן בירוק.",null,`${q.s} → ${q.a?"TRUE":"FALSE"}: "${q.pick[0]}"`,`<div class="model">בתשובה כותבים: ${en(`<b>${q.a?"TRUE":"FALSE"}</b> – "${esc(q.pick[0])}"`)}</div>`,sc===1?"ok":sc?"warn":"bad"); }); }); }
-}
-function strip(s){return String(s).replace(/<button[\s\S]*?<\/button>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
-function finish(pts,msg,ex,review,extra="",cls){
-  S.score+=pts; if(pts<1&&review) S.mistakes.push(review);
-  const last=S.i===S.qs.length-1;
-  $("#fb").innerHTML=`<div class="fb ${cls||(pts>=1?"ok":"bad")}"><b>${msg}</b>${ex?`<div class="model">${ex.startsWith("💡")?ex:"💡 "+ex}</div>`:""}${extra}</div>
-  <div class="row"><button class="btn" id="next">${last?"לסיכום 🏁":"הבא ←"}</button></div>`;
-  const nx=$("#next"); nx.onclick=next; setTimeout(()=>nx.focus({preventScroll:true}),50); $("#fb").scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function next(){S.i++; if(S.i<S.qs.length) showQ(); else summary();}
-function summary(){
-  const pct=Math.round(S.score/S.max*100),st=stars(pct); const prog=loadProg(),key=S.topic.id+"_"+S.l;
-  if(prog[key]==null||pct>prog[key]){prog[key]=pct;saveProg(prog);}
-  const msg=pct>=90?"מעולה! אתה מוכן! 🏆":pct>=70?"יפה מאוד! עוד קצת תרגול ⭐":pct>=50?"התחלה טובה – נסה שוב 💪":"כדאי לחזור על ההסבר ולנסות שוב 📘";
-  const nextL=S.ti>=0&&S.topic.id!=="book"&&S.l<2&&pct>=70?`<button class="btn" onclick="start(${S.ti},${S.l+1})">ל${S.topic.levelNames?S.topic.levelNames[S.l+1]:"שלב ה"+LVL[S.l+1]} ←</button>`:"";
-  app.innerHTML=`<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">${S.topic.icon} ${S.topic.title}<span class="badge">${lvlName()}</span></div></div>
-  <div class="card sum"><div class="bigstars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="score">${pct}%</div><div style="font-size:20px;font-weight:700">${msg}</div>
-  <div class="row" style="justify-content:center;margin-top:18px">${nextL}<button class="btn ghost" onclick="start(${S.ti},${S.l})">שוב 🔁</button><button class="btn ghost" onclick="home()">לכל הנושאים</button></div>
-  ${S.mistakes.length?`<div class="mist"><h4>כדאי לחזור על:</h4><ul>${S.mistakes.map(m=>`<li><bdi>${esc(m)}</bdi></li>`).join("")}</ul></div>`:""}</div>`;
-  scrollTo(0,0);
-}
-home();
 </script>
 </body>
 </html>
